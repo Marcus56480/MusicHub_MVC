@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace Musichub_MVC.Models;
 
-public partial class Adm
+public partial class Administrador
 {
-    public int Id_Adm { get; set; }
+    public int Id_Admin { get; set; }
 
     public string NIF { get; set; } = null!;
 
