@@ -1,15 +1,14 @@
+@using Musichub_MVC.ViewModels;
+
+@model LoginViewModel
+
 @{
     ViewData["Title"] = "Login";
 }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MusicHub - Login</title>
-    <link rel="stylesheet" href="login.css">
-    <link rel="stylesheet" href="../styles/global.css">
-    <link rel="shortcut icon" href="../imgs/music_hub_icone.png" type="image/x-icon">
-</head>
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css" />
+}
 
 <body>
 
@@ -87,4 +86,6 @@
     <script src="login.js"></script>
 </body>
 
-</html>
+@section Scripts {
+    <script src="~/js/login.js"></script>
+}
