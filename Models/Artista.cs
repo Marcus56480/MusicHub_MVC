@@ -9,7 +9,7 @@ public partial class Artista
 
     public int Id_Usuario { get; set; }
 
-    public string NomeArtistico { get; set; } = null!;
+    public string? NomeArtistico { get; set; }
 
     public int Id_Genero { get; set; }
 

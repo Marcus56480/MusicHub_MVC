@@ -17,9 +17,17 @@ public partial class Usuario
 
     public DateTime? DataCadastro { get; set; }
 
-    public virtual ICollection<Adm> Adm { get; set; } = new List<Adm>();
+    public string? CaminhoFoto { get; set; }
+
+    public bool? Excluido { get; set; }
+
+    public virtual ICollection<Administrador> Administrador { get; set; } = new List<Administrador>();
 
     public virtual ICollection<Artista> Artista { get; set; } = new List<Artista>();
 
     public virtual ICollection<Ouvinte> Ouvinte { get; set; } = new List<Ouvinte>();
+
+    public virtual ICollection<Playlist> Playlist { get; set; } = new List<Playlist>();
+
+    public virtual ICollection<Musica> Id_Musica { get; set; } = new List<Musica>();
 }

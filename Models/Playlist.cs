@@ -11,5 +11,9 @@ public partial class Playlist
 
     public int Id_Musica { get; set; }
 
+    public int Id_Usuario { get; set; }
+
     public virtual Musica Id_MusicaNavigation { get; set; } = null!;
+
+    public virtual Usuario Id_UsuarioNavigation { get; set; } = null!;
 }

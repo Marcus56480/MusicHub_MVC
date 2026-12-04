@@ -12,7 +12,7 @@ public partial class AppDbContext : DbContext
     {
     }
 
-    public virtual DbSet<Adm> Adm { get; set; }
+    public virtual DbSet<Administrador> Administrador { get; set; }
 
     public virtual DbSet<Album> Album { get; set; }
 
@@ -30,19 +30,19 @@ public partial class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Adm>(entity =>
+        modelBuilder.Entity<Administrador>(entity =>
         {
-            entity.HasKey(e => e.Id_Adm).HasName("PK__Adm__51977C4F8977FDDE");
+            entity.HasKey(e => e.Id_Admin).HasName("PK__Administ__3F48CD79E44999AA");
 
-            entity.HasIndex(e => e.NIF, "UQ__Adm__C7DEC330BBBA6A15").IsUnique();
+            entity.HasIndex(e => e.NIF, "UQ__Administ__C7DEC330018B6FAA").IsUnique();
 
-            entity.HasIndex(e => e.Nivel_Acesso, "UQ__Adm__FFF281CDBCD9329B").IsUnique();
+            entity.HasIndex(e => e.Nivel_Acesso, "UQ__Administ__FFF281CDF15A50B5").IsUnique();
 
             entity.Property(e => e.NIF)
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.Id_UsuarioNavigation).WithMany(p => p.Adm)
+            entity.HasOne(d => d.Id_UsuarioNavigation).WithMany(p => p.Administrador)
                 .HasForeignKey(d => d.Id_Usuario)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Usuario_Admin");
@@ -50,7 +50,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Album>(entity =>
         {
-            entity.HasKey(e => e.Id_Album).HasName("PK__Album__8B44909078B2B7D7");
+            entity.HasKey(e => e.Id_Album).HasName("PK__Album__8B449090E3077293");
 
             entity.Property(e => e.NomeAlbum)
                 .HasMaxLength(200)
@@ -74,7 +74,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Artista>(entity =>
         {
-            entity.HasKey(e => e.Id_Artista).HasName("PK__Artista__A5A5FDD565499365");
+            entity.HasKey(e => e.Id_Artista).HasName("PK__Artista__A5A5FDD56FF424D4");
 
             entity.Property(e => e.NomeArtistico)
                 .HasMaxLength(100)
@@ -93,7 +93,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Genero>(entity =>
         {
-            entity.HasKey(e => e.Id_Genero).HasName("PK__Genero__E76DD66E60E28651");
+            entity.HasKey(e => e.Id_Genero).HasName("PK__Genero__E76DD66E0CE8F7FD");
 
             entity.Property(e => e.Nome_Genero)
                 .HasMaxLength(100)
@@ -102,7 +102,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Musica>(entity =>
         {
-            entity.HasKey(e => e.Id_Musica).HasName("PK__Musica__85BCED1C87FEC4B0");
+            entity.HasKey(e => e.Id_Musica).HasName("PK__Musica__85BCED1C2DA7598D");
 
             entity.Property(e => e.NomeMusica)
                 .HasMaxLength(255)
@@ -121,7 +121,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Ouvinte>(entity =>
         {
-            entity.HasKey(e => e.Id_Ouvinte).HasName("PK__Ouvinte__A11082FD5FD043AE");
+            entity.HasKey(e => e.Id_Ouvinte).HasName("PK__Ouvinte__A11082FD3D7A4F09");
 
             entity.HasOne(d => d.Id_UsuarioNavigation).WithMany(p => p.Ouvinte)
                 .HasForeignKey(d => d.Id_Usuario)
@@ -131,7 +131,7 @@ public partial class AppDbContext : DbContext
 
         modelBuilder.Entity<Playlist>(entity =>
         {
-            entity.HasKey(e => e.Id_Playlist).HasName("PK__Playlist__8ABFAA9C62B8BDCD");
+            entity.HasKey(e => e.Id_Playlist).HasName("PK__Playlist__8ABFAA9C11525A4F");
 
             entity.Property(e => e.NomePlaylist)
                 .HasMaxLength(100)
@@ -141,24 +141,33 @@ public partial class AppDbContext : DbContext
                 .HasForeignKey(d => d.Id_Musica)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Playlist_Musica");
+
+            entity.HasOne(d => d.Id_UsuarioNavigation).WithMany(p => p.Playlist)
+                .HasForeignKey(d => d.Id_Usuario)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Playlist_Usuario");
         });
 
         modelBuilder.Entity<Usuario>(entity =>
         {
-            entity.HasKey(e => e.Id_Usuario).HasName("PK__Usuario__63C76BE2E4EDF208");
+            entity.HasKey(e => e.Id_Usuario).HasName("PK__Usuario__63C76BE29D4BBB6D");
 
-            entity.HasIndex(e => e.Telefone, "UQ__Usuario__4EC504B6D3C45F72").IsUnique();
+            entity.HasIndex(e => e.Telefone, "UQ__Usuario__4EC504B6A3711651").IsUnique();
 
-            entity.HasIndex(e => e.Senha, "UQ__Usuario__7ABB9731BAAD8EC5").IsUnique();
+            entity.HasIndex(e => e.Senha, "UQ__Usuario__7ABB973128BFCD94").IsUnique();
 
-            entity.HasIndex(e => e.Email, "UQ__Usuario__A9D10534C6AEA4FF").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ__Usuario__A9D10534B167317B").IsUnique();
 
+            entity.Property(e => e.CaminhoFoto)
+                .HasMaxLength(255)
+                .IsUnicode(false);
             entity.Property(e => e.DataCadastro)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
             entity.Property(e => e.Email)
                 .HasMaxLength(100)
                 .IsUnicode(false);
+            entity.Property(e => e.Excluido).HasDefaultValue(false);
             entity.Property(e => e.Nome)
                 .HasMaxLength(50)
                 .IsUnicode(false);
@@ -168,6 +177,22 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Telefone)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+
+            entity.HasMany(d => d.Id_Musica).WithMany(p => p.Id_Usuario)
+                .UsingEntity<Dictionary<string, object>>(
+                    "FAVORITA",
+                    r => r.HasOne<Musica>().WithMany()
+                        .HasForeignKey("Id_Musica")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_Favorita_Musica"),
+                    l => l.HasOne<Usuario>().WithMany()
+                        .HasForeignKey("Id_Usuario")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_Favorita_Usuario"),
+                    j =>
+                    {
+                        j.HasKey("Id_Usuario", "Id_Musica").HasName("PK__FAVORITA__BB9CA5339204450C");
+                    });
         });
 
         OnModelCreatingPartial(modelBuilder);
