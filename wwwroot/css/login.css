@@ -1,19 +1,36 @@
 /* ===== Estrutura da página ===== */
+
+/* O body vira uma coluna: header (futuro) + conteúdo + footer (futuro).
+   O conteúdo ocupa todo o espaço que sobrar entre eles, seja qual for
+   a altura do header e do footer. */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 .conteudo {
+    /* Tamanhos principais: ajuste aqui para aumentar ou diminuir tudo de uma vez */
+    --margem-lateral: 5%;
+    --altura-campo: 52px;
+    --largura-card: clamp(480px, 32vw, 620px);
+    --largura-apresentacao: clamp(480px, 38vw, 720px);
+
     background-image: url(../imgs/Fundo-Login.svg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 
-    min-height: 100vh;
+    flex: 1;
     width: 100%;
 
     display: flex;
-    justify-content: center;
+    /* um lado em cada ponta: apresentação na esquerda, cartão na direita */
+    justify-content: space-between;
     align-items: center;
-    gap: clamp(40px, 8vw, 250px);
+    gap: 40px;
 
-    padding: 40px 5%;
+    padding: 40px var(--margem-lateral);
 
     font-family: 'Baloo 2', cursive;
 }
@@ -28,16 +45,26 @@
 .Apresentacao-login {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 
     width: 100%;
-    max-width: 480px;
+    max-width: var(--largura-apresentacao);
 }
 
 /* só a logo grande, sem afetar o ícone do botão Premium */
 .Apresentacao-login > img {
     width: 90%;
+    max-width: 560px;
     height: auto;
+}
+
+.Apresentacao-login h1 {
+    font-size: clamp(1.9rem, 2.2vw, 2.75rem);
+    line-height: 1.2;
+}
+
+.Apresentacao-login p {
+    font-size: clamp(1.05rem, 1.1vw, 1.3rem);
 }
 
 .premium {
@@ -46,9 +73,9 @@
     justify-content: center;
     gap: 20px;
 
-    width: 200px;
-    height: 50px;
-    margin-top: 30px;
+    width: 220px;
+    height: 56px;
+    margin-top: 24px;
 
     border: none;
     border-radius: 10px;
@@ -56,7 +83,7 @@
     background-color: var(--verde-claro);
     color: var(--branco);
 
-    font-size: 1.2em;
+    font-size: 1.3em;
     font-weight: 400;
 
     transition: transform 0.2s, background-color 0.2s;
@@ -69,8 +96,8 @@
 }
 
 .premium img {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
 }
 
 /* ===== Cartão de login (lado direito) ===== */
@@ -81,16 +108,22 @@
     background-color: #f1f1f1;
 
     width: 100%;
-    max-width: 520px;
+    max-width: var(--largura-card);
 
     border-radius: 30px;
-    padding: 25px 50px;
+    padding: 26px 55px;
 
     gap: 15px;
 }
 
+/* logo centralizada */
+.img-cabecalho {
+    display: flex;
+    justify-content: center;
+}
+
 .img-cabecalho img {
-    width: 100px;
+    width: 110px;
     height: auto;
 }
 
@@ -99,7 +132,7 @@
     display: flex;
     justify-content: center;
     gap: 15px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .categorias-login button {
@@ -117,8 +150,8 @@
     border: 1px solid var(--preto);
     border-radius: 10px;
 
-    padding: 10px 12px;
-    font-size: 1em;
+    padding: 11px 12px;
+    font-size: 1.05em;
     cursor: pointer;
 
     transition: transform 0.2s, background-color 0.2s;
@@ -131,8 +164,8 @@
 }
 
 .categorias-login button img {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
 }
 
 .categorias-login button.active {
@@ -145,13 +178,13 @@
 .campo-login {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 .caixas {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
 }
 
 .campo {
@@ -162,13 +195,13 @@
 
 .campo label {
     color: var(--preto);
-    font-size: 1em;
+    font-size: 1.05em;
     font-weight: 700;
 }
 
 .campo input {
     width: 100%;
-    height: 50px;
+    height: var(--altura-campo);
     padding: 0 20px;
 
     border: 1px solid var(--preto);
@@ -176,7 +209,7 @@
 
     background-color: var(--branco);
 
-    font-size: 1em;
+    font-size: 1.05em;
     outline: none;
 }
 
@@ -199,7 +232,7 @@
 .erro,
 .erro-geral {
     color: #c0392b;
-    font-size: 0.85em;
+    font-size: 0.9em;
 }
 
 .erro-geral ul {
@@ -217,7 +250,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.9em;
+    font-size: 1em;
     font-weight: 400;
 }
 
@@ -244,7 +277,7 @@
 .campo-login a {
     color: var(--verde-claro);
     text-decoration: none;
-    font-size: 0.9em;
+    font-size: 1em;
     font-weight: 400;
     text-align: right;
 }
@@ -252,9 +285,9 @@
 /* ===== Botões de ação ===== */
 .botao-entrar {
     width: 100%;
-    height: 50px;
+    height: var(--altura-campo);
 
-    margin-top: 10px;
+    margin-top: 8px;
 
     border: none;
     border-radius: 10px;
@@ -262,7 +295,7 @@
     background-color: var(--verde-claro);
     color: var(--branco);
 
-    font-size: 1.2em;
+    font-size: 1.25em;
     font-weight: 700;
     text-transform: uppercase;
 
@@ -279,11 +312,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 1em;
 }
 
 .botao-google {
     width: 100%;
-    height: 50px;
+    height: var(--altura-campo);
 
     border: none;
     border-radius: 10px;
@@ -291,7 +325,7 @@
     background-color: var(--branco);
     color: var(--preto);
 
-    font-size: 1.2em;
+    font-size: 1.25em;
 
     display: flex;
     align-items: center;
@@ -317,6 +351,8 @@
 @media (max-width: 900px) {
     .conteudo {
         flex-direction: column;
+        justify-content: center;
+        gap: 40px;
     }
 
     .login {

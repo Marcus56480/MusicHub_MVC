@@ -8,8 +8,12 @@
 
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body class="pagina-login">
+    @* HEADER: colocar aqui quando estiver pronto (ex.: <partial name="_Header" />) *@
+
     @RenderBody()
+
+    @* FOOTER: colocar aqui quando estiver pronto (ex.: <partial name="_Footer" />) *@
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
