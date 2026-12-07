@@ -1,11 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace MUSICHUB_MVC_ViewModels;
+namespace Musichub_MVC.ViewModels;
 
 
 public class Perfil
 {
-    public int IdUsuario { get; set; }
+    public int Id_Usuario { get; set; }
 
     [Required(ErrorMessage = "Informe o nome completo.")]
  
@@ -18,8 +18,6 @@ public class Perfil
 
     [MinLength(6, ErrorMessage = "A senha deve possuir pelo menos 6 caracteres.")]
     public string? Senha { get; set; }
-
-    public string TipoUsuario { get; set; } = string.Empty;
 
     [StringLength(20)]
     public string? Celular { get; set; }
