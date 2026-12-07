@@ -1,52 +1,16 @@
-@model Perfil
+@model PerfilViewModel
 
 @{
     ViewData["Title"] = "Perfil";
-
-
-    
+        ViewData["BodyClass"] = "pagina-perfil"; 
 }
-
-<body class="pagina-perfil">
-    <aside class="menu-lateral">
-        <div class="topo-menu">
-            <button class="botao-voltar">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-
-        </div>
-        <nav class="menu-navegacao">
-            <img src="/imgs/IconeMusicHub_Transparente_4.svg" alt="">
-
-            <a href="#" class="item-menu">
-                <i class="fa-solid fa-user"></i>
-                <span>PERFIL</span>
-            </a>
-
-            <a href="#" class="item-menu">
-
-                <i class="fa-brands fa-itunes"></i>
-                <span>MUSICA DISPONIVEIS</span>
-            </a>
-
-            <a href="#" class="item-menu">
-                <i class="fa-brands fa-napster"></i>
-                <span>FAVORITOS</span>
-            </a>
-        </nav>
-
-        <!-- Sair -->
-        <a href="#" class="botao-sair">
-            <i class="fa-solid fa-up-right-from-square"></i>
-            <span>SAIR</span>
-        </a>
-    </aside>
+@section Scripts {<link rel="stylesheet" href="~/css/Perfil.css">}
 
 
     <main class="conteudo-perfil">
         <section class="cabecalho-perfil">
             <h1>Editar Perfil</h1>
-            <p>Atualize as informaçoes</p>
+            @* <p>Atualize as informaçoes</p> *@
         </section>
 
         <!-- Card-Principal -->
@@ -57,19 +21,22 @@
         
                 <h2>Digite seusDados</h2>
                 <div class="campo-busca">
-                    <input type="text" placeholder="Digite o seu nome..">
+                    <input asp-for = "Nome" type="Nome" placeholder="Digite o seu nome..">
+                    <span asp-validation-for="Nome"></span>
                 </div>
 
                 <div class="campo-busca">
-                    <input type="text" placeholder="Digite o seu e-mail..">
+                    <input asp-for="Email" type="Email" placeholder="Digite o seu e-mail..">
+                    <span asp-validation-for="Email"></span>
                 </div>
 
                 <div class="campo-busca">
-                    <input type="password" placeholder="Digite sua nova senha..">
+                    <input asp-for="Senha" placeholder="Digite sua nova senha..">
+                    <span asp-validation-for="Senha"></span>
                 </div>
 
                 <div class="campo-busca">
-                    <input type="password" placeholder="Digite sua senha novamente..">
+                    <input  asp-for = "Senha" type="password" placeholder="Digite sua senha novamente..">
                 </div>
                 <div class="btn">
                  <a href="" class="botao">Salvar</a>
@@ -82,6 +49,6 @@
 
 
 
-</body>
+
 
 </html>
