@@ -211,7 +211,7 @@ namespace Musichub_MVC.Controllers
 
             TempData["Sucesso"] = "Novo usuario cadastrado com sucesso";
 
-            return View("Cadastrar");   
+            return View("Index");   
         }
 
         [HttpGet]
