@@ -207,11 +207,11 @@ namespace Musichub_MVC.Controllers
                 _context.Administrador.Add(administrador);
             }
 
-            await _context.SaveChangesAsync(); 
+            await _context.SaveChangesAsync();
 
             TempData["Sucesso"] = "Novo usuario cadastrado com sucesso";
 
-            return View("Index");   
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
@@ -256,7 +256,17 @@ namespace Musichub_MVC.Controllers
                 .OrderBy(u => u.Nome)
                 .ToListAsync();
 
-            return View(usuarios);
+            var viewModel = new ListarUsuariosViewModel
+            {
+                Usuarios = usuarios,
+                Busca = Busca,
+                TipoUsuario = tipoUsuario,
+                PaginaAtual = 1,
+                TamanhoPagina = 5,
+                TotalUsuarios = usuarios.Count
+            };
+
+            return View(viewModel);
         }
     }
 }
