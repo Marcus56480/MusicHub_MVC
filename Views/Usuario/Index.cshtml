@@ -1,0 +1,65 @@
+@using Musichub_MVC.Models
+@model List<Usuario>
+
+@{
+    ViewData["Title"] = "Listagem de Usuarios";
+}
+
+<main class="conteudo-listagem">
+    
+    <section>
+        <div class="CampoBusca">
+            <label for="">Buscar Usuario</label>
+            <input type="text">
+        </div>
+
+        <div class="filtro">
+            <button><i class="fa-solid fa-filter"></i></button>
+            <h3>Filtros</h3>
+        </div>
+
+
+        <div class="tabela">
+            <h3></h3>
+            <h3>Nome</h3>
+            <h3>Email</h3>
+            <h3>Telefone</h3>
+            <h3>Tipo</h3>
+        </div>
+
+        <article class="Usuarios">
+            @foreach (Usuario usuario in Model)
+            {
+                var tipo = usuario.Administrador != null
+                    ? "Administrador"
+                    : usuario.Artista != null
+                    ? "Artista"
+                    : usuario.Ouvinte != null
+                    ? "Ouvinte"
+                    : "Sem Perfil";
+
+                var iniciais = string.Concat(usuario.Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Take(2)
+                .Select(n => n[0])
+                ).ToUpper();
+
+                <article class="usuario-mostra">
+                    <div class="Identificador-usuario">
+                        @if(!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
+                        {
+                            <img class="Foto-Usuario" src="@Url.Content(usuario.CaminhoFoto)"" alt="Foto do Usuario" />
+                        }
+
+                        else
+                        {
+                            <div class="Iniciais">@iniciais</div>
+                        }
+                    </div>
+                </article>
+
+            }
+
+        </article>
+
+    </section>
+</main>
