@@ -1,139 +1,163 @@
+/* ===== Estrutura da página ===== */
 .conteudo {
     background-image: url(../imgs/Fundo-Login.svg);
     background-size: cover;
-    height: 90vh;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
     width: 100%;
+
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: clamp(40px, 8vw, 250px);
+
+    padding: 40px 5%;
+
     font-family: 'Baloo 2', cursive;
-    gap: 250px;
 }
 
-.login {
+/* botões e inputs não herdam a fonte sozinhos */
+.conteudo button,
+.conteudo input {
+    font-family: inherit;
+}
+
+/* ===== Lado esquerdo (apresentação) ===== */
+.Apresentacao-login {
     display: flex;
     flex-direction: column;
-    background-color: #f1f1f1;
-    width: 35%;
-    
-    border-radius: 30px;
+    gap: 20px;
 
-    padding: 50px 100px;
-
-    gap: 15px;
-
-
-}
-
-.cabecalho {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
-    height: 10vh;
-    padding: 10px 40px;
-    background-color: var(--preto);
-}
-
-.cabecalho .navegacao {
-    display: flex;
-    grid-column: 3;
-    justify-self: end;
-    align-items: center;
-    gap: 24px;
-    font-family: "baloo 2";
-    font-size: 1.2em;
-    text-transform: uppercase;
-}
-
-.cabecalho .navegacao a {
-    color: var(--branco);
-    text-decoration: none;
-}
-
-.cabecalho a:hover {
-    color: var(--verde-agua);
-}
-
-.logo {
-    display: block;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    width: 226px;
-    max-width: 100%;
-}
-
-.logo img {
-    display: block;
     width: 100%;
+    max-width: 480px;
+}
+
+/* só a logo grande, sem afetar o ícone do botão Premium */
+.Apresentacao-login > img {
+    width: 90%;
     height: auto;
 }
 
-.cabecalho .botao-menu {
+.premium {
     display: flex;
-    grid-column: 1;
-    grid-row: 1;
-
-    justify-self: start;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 20px;
 
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
+    width: 200px;
+    height: 50px;
+    margin-top: 30px;
 
     border: none;
-    background: transparent;
+    border-radius: 10px;
+
+    background-color: var(--verde-claro);
     color: var(--branco);
+
+    font-size: 1.2em;
+    font-weight: 400;
+
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.premium:hover {
     cursor: pointer;
+    background-color: var(--fundo-pagina);
+    transform: translateY(-3px);
 }
 
-.botao-menu span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    border-radius: 2px;
-    background-color: currentColor
+.premium img {
+    width: 30px;
+    height: 30px;
 }
 
-.cabecalho .botao-menu:hover {
-    color: var(--verde-agua);
-}
-
-.img-cabecalho {
+/* ===== Cartão de login (lado direito) ===== */
+.login {
     display: flex;
     flex-direction: column;
-    align-items: center;
 
-    gap: 5px;
+    background-color: #f1f1f1;
+
+    width: 100%;
+    max-width: 520px;
+
+    border-radius: 30px;
+    padding: 25px 50px;
+
+    gap: 15px;
 }
 
 .img-cabecalho img {
-    margin-bottom: 15px;
+    width: 100px;
+    height: auto;
 }
 
-.img-cabecalho h1 {
-    font-size: 1.5em;
+/* ===== Escolha de categoria ===== */
+.categorias-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
 }
 
-.img-cabecalho p {
-    font-size: 1em;
-}
+.categorias-login button {
+    flex: 1;
 
-form {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 
+    background-color: var(--branco);
+    color: var(--preto);
+
+    border: 1px solid var(--preto);
+    border-radius: 10px;
+
+    padding: 10px 12px;
+    font-size: 1em;
+    cursor: pointer;
+
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.categorias-login button:hover {
+    background-color: var(--branco);
+    color: var(--verde-claro);
+    transform: translateY(-3px);
+}
+
+.categorias-login button img {
+    width: 20px;
+    height: 20px;
+}
+
+.categorias-login button.active {
+    background-color: var(--branco) !important;
+    color: var(--verde-claro) !important;
+    border: 1px solid var(--verde-claro) !important;
+}
+
+/* ===== Formulário ===== */
+.campo-login {
+    display: flex;
+    flex-direction: column;
     gap: 20px;
+}
+
+.caixas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .campo {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .campo label {
@@ -143,9 +167,9 @@ form {
 }
 
 .campo input {
-
     width: 100%;
     height: 50px;
+    padding: 0 20px;
 
     border: 1px solid var(--preto);
     border-radius: 10px;
@@ -153,8 +177,12 @@ form {
     background-color: var(--branco);
 
     font-size: 1em;
-
     outline: none;
+}
+
+.campo input:focus {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(67, 166, 99, 0.25);
 }
 
 .campo input::placeholder {
@@ -167,26 +195,66 @@ form {
     position: relative;
 }
 
-.botao-olho {
-    position: absolute;
-
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-
-    border: none;
-
-    background: transparent;
-
-    cursor: pointer;
-    color: #00000050;
+/* ===== Mensagens de erro (validação do ASP.NET) ===== */
+.erro,
+.erro-geral {
+    color: #c0392b;
+    font-size: 0.85em;
 }
 
+.erro-geral ul {
+    list-style: none;
+}
+
+/* ===== Lembrar de mim / Esqueceu a senha ===== */
+.abaixo-senha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.lembrar-senha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+.lembrar-senha input[type="checkbox"] {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+
+    border: 1px solid var(--preto);
+    border-radius: 5px;
+    background-color: var(--branco);
+
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+
+    transition: 300ms;
+}
+
+.lembrar-senha input[type="checkbox"]:checked {
+    background-color: var(--verde-claro);
+}
+
+.campo-login a {
+    color: var(--verde-claro);
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 400;
+    text-align: right;
+}
+
+/* ===== Botões de ação ===== */
 .botao-entrar {
     width: 100%;
     height: 50px;
 
-    margin-top: 30px;
+    margin-top: 10px;
 
     border: none;
     border-radius: 10px;
@@ -196,16 +264,21 @@ form {
 
     font-size: 1.2em;
     font-weight: 700;
-
     text-transform: uppercase;
 
-    transition: transform o.2s;
+    transition: transform 0.2s, background-color 0.2s;
 }
 
 .botao-entrar:hover {
     cursor: pointer;
     background-color: var(--fundo-pagina);
     transform: translateY(-3px);
+}
+
+.ou {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .botao-google {
@@ -216,17 +289,16 @@ form {
     border-radius: 10px;
 
     background-color: var(--branco);
-    color: var(--azul-escuro);
+    color: var(--preto);
 
     font-size: 1.2em;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 20px;
 
-    transition: transform o.2s;
+    transition: transform 0.2s;
 
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
@@ -241,156 +313,13 @@ form {
     height: 30px;
 }
 
-.Apresentacao-login {
-    display: flex;
-    flex-direction: column;
+/* ===== Telas menores: empilha os dois lados ===== */
+@media (max-width: 900px) {
+    .conteudo {
+        flex-direction: column;
+    }
 
-    gap: 20px;
-
-    width: 35%;
-}
-
-.Apresentacao-login img {
-    width: 90%;
-    height: auto;
-}
-
-.img-cabecalho img {
-    width: 150px;
-    height: auto;
-}
-
-.campo-login {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    
-    height: 450px;
-}
-
-.premium {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    width: 200px;
-    height: 50px;
-    margin-top: 30px;
-    border: none;
-    border-radius: 10px;
-
-    background-color: var(--verde-claro);
-    color: var(--branco);
-
-    font-size: 1.2em;
-    font-weight: 400;
-
-    transition: transform o.2s;
-
-}
-
-.premium:hover {
-    cursor: pointer;
-    background-color: var(--fundo-pagina);
-    transform: translateY(-3px);
-}
-
-.premium img {
-    width: 30px;
-    height: 30px;
-}
-
-.campo-login a {
-    color: var(--verde-claro);
-    text-decoration: none;
-    font-size: 0.9em;
-    font-weight: 400;
-    text-align: right;
-}
-
-.lembrar-senha {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.9em;
-    font-weight: 400;
-}
-
-
-.campo-login .lembrar-senha input[type="checkbox"] {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-    max-width: 30px !important;
-    
-    border: 1px solid var(--preto);
-    border-radius: 5px;
-    background-color: var(--branco);
-
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-    display: inline-block;
-
-    transition: 300ms;
-}
-
-
-.campo-login .lembrar-senha input[type="checkbox"]:checked {
-    background-color: var(--verde-claro);
-    border: 1px solid var(--preto);
-}
-
-
-.abaixo-senha {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-}
-
-.categorias-login {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.categorias-login button {
-    background-color: var(--branco);
-    color: var(--preto);
-    border: 1px solid var(--preto);
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: transform 0.2s, background-color 0.2s;
-}
-
-.categorias-login button:hover {
-    background-color: var(--branco);
-    color: var(--verde-claro);
-    transform: translateY(-3px);
-}
-
-.categorias-login button img {
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
-}
-
-.categorias-login button.active {
-    background-color: var(--branco) !important;      
-    color: var(--verde-claro) !important;            
-    border: 1px solid var(--verde-claro) !important; 
-}
-
-.caixas input  {
-    padding: 0 20px;
-    margin-bottom: 10px;
-}
-
-.ou {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    .login {
+        padding: 25px 25px;
+    }
 }

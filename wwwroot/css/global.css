@@ -72,23 +72,7 @@ body {
 
 }
 
-/* menu-navegação */
-.menu-navegacao {
 
-    margin-top: 100px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-}
-
-.menu-navegacao a {
-    color: var(--branco);
-}
-
-.menu-navegacao img {
-    width: 78%;
-    margin-top: -50%;
-}
 
 .item-menu {
     display: flex;

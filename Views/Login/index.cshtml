@@ -1,91 +1,74 @@
-@using Musichub_MVC.ViewModels;
+@using Musichub_MVC.ViewModels
 
 @model LoginViewModel
 
 @{
     ViewData["Title"] = "Login";
+    Layout = "_LoginLayout";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/login.css" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 }
 
-<body>
+<main class="conteudo">
+    <article class="Apresentacao-login">
+        <img src="~/imgs/music_hub_escrita.png" alt="MusicHub">
+        <h1>Acesse sua conta para utilizar todos os nossos recursos</h1>
+        <p>Para uma experiência mais completa conheça nossos planos pagos.</p>
+        <button type="button" class="premium"><img src="~/imgs/Premium.svg" alt="">Seja Premium</button>
+    </article>
 
-    <header class="cabecalho">
+    <section class="login">
+        <div class="img-cabecalho">
+            <img src="~/imgs/music_hub_icone.png" alt="Logo MusicHub">
+        </div>
 
-        <button class="botao-menu" id="menu" type="button" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <div class="categorias-login">
+            <button type="button" class="ouvinte" id="ouvinte"><img src="~/imgs/Fone.svg" alt="">Ouvinte</button>
+            <button type="button" class="artista" id="artista"><img src="~/imgs/Microfone.svg" alt="">Artista</button>
+            <button type="button" class="administrador" id="administrador"><img src="~/imgs/ADM.svg" alt="">Administrador</button>
+        </div>
 
-        <a class="logo" href="#" aria-label="MusicHub, página inicial">
-            <img src="../imgs/music_hub_escrita_verde 2.svg" alt="Logo MusicHub">
-        </a>
+        <form class="campo-login" asp-controller="Login" asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="erro-geral"></div>
 
-        <nav class="navegacao">
-            <a href="#">Entrar</a>
-            <a href="#">Cadastre-se</a>
-        </nav>
-    </header>
-
-    <main class="conteudo">
-        <article class="Apresentacao-login">
-            <img src="../imgs/music_hub_escrita.png" alt="MusicHub">
-            <h1>Acesse sua conta para utilizar todos os nossos recursos</h1>
-            <p>Para uma experiência mais completa conheça nossos planos pagos.</p>
-            <button class="premium"><img src="../imgs/Premium.svg">Seja Premium</button>
-        </article>
-        <section class="login">
-
-            <div class="img-cabecalho">
-                <img src="../imgs/music_hub_icone.png" alt="Logo MusicHub">
-            </div>
-            <div class="categorias-login">
-                <button class="ouvinte" id="ouvinte"><img src="../imgs/Fone.svg" alt="">Ouvinte</button>
-                <button class="artista" id="artista"><img src="../imgs/Microfone.svg" alt="">Artista</button>
-                <button class="administrador" id="administrador"><img src="../imgs/ADM.svg" alt="">Administrador</button>
-            </div>
-            <form class="campo-login">
-                <article class="caixas">
+            <div class="caixas">
                 <div class="campo">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" placeholder="email@alunosenai.com">
+                    <label asp-for="Email">E-mail</label>
+                    <input asp-for="Email" type="email" placeholder="email@alunosenai.com" autocomplete="email">
+                    <span asp-validation-for="Email" class="erro"></span>
                 </div>
+
                 <div class="campo">
-                    <label for="senha">Senha</label>
-                    <div class="campo">
-                        <input type="password" id="senha" placeholder="********">
-                        <button type="button" id="mostrar-senha" class="botao-olho">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" class="lucide lucide-eye-icon lucide-eye">
-                                
-                            </svg>
-                        </button>   
+                    <label asp-for="Senha">Senha</label>
+                    <div class="campo-senha">
+                        <input asp-for="Senha" type="password" placeholder="********" autocomplete="current-password">
                     </div>
+                    <span asp-validation-for="Senha" class="erro"></span>
                 </div>
-            </article>
-                        <div class="abaixo-senha">
-                        <div class="lembrar-senha"><input type="checkbox" id="lembrar-senha"><label for="lembrar-senha">Lembre de mim</label></div>
-                        <a href="#">Esqueceu sua senha?</a>
-                        </div>
-                <button type="submit" class="botao-entrar">Continuar</button>
+            </div>
 
-                <p class="ou">ou logue-se com</p>
+            <div class="abaixo-senha">
+                <div class="lembrar-senha">
+                    <input type="checkbox" id="lembrar-senha">
+                    <label for="lembrar-senha">Lembre de mim</label>
+                </div>
+                <a href="#">Esqueceu sua senha?</a>
+            </div>
 
-                <button class="botao-google">
-                    <img src="../imgs/flat-color-icons_google.svg" alt="Logo google">
-                    <span>Continuar com Google</span>
-                </button>
+            <button type="submit" class="botao-entrar">Continuar</button>
 
-            </form>
-        </section>
-    </main>
-    <script src="login.js"></script>
-</body>
+            <p class="ou">ou logue-se com</p>
+
+            <button type="button" class="botao-google">
+                <img src="~/imgs/flat-color-icons_google.svg" alt="Logo Google">
+                <span>Continuar com Google</span>
+            </button>
+        </form>
+    </section>
+</main>
 
 @section Scripts {
-    <script src="~/js/login.js"></script>
+    <script src="~/js/login.js" asp-append-version="true"></script>
 }
