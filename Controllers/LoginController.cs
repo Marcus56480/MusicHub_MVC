@@ -83,14 +83,15 @@ public class LoginController : Controller
         // Verifica se o usuário está cadastrado como administrador
         // verifica dentro da tabela adm se o usuário possui registro
         // retorna true se existir pelo menos um registro que atende a condição informada.
-        bool administrador = await _context.Administrador
-            .AnyAsync(a => a.Id_Admin == usuario.Id_Usuario);
+        bool administrador = await _context.Administrador.AnyAsync(a => a.Id_Admin == usuario.Id_Usuario);
 
         // verifica se o usuário está cadastrado como aluno
         bool Ouvinte = await _context.Ouvinte.AnyAsync(a => a.Id_Ouvinte == usuario.Id_Usuario);
 
+        bool artista = await _context.Artista.AnyAsync(a => a.Id_Artista == usuario.Id_Usuario);
+
         // coloca o tipo do perfil de usuário na variavel tipoUsuario
-        string? tipoUsuario = administrador ? "Administrador" : Ouvinte ? "Ouvinte" : null;
+        string? tipoUsuario = administrador ? "Administrador" : Ouvinte ? "Ouvinte" : artista ? "Artista" : null;
 
         // Cria uma lista de Claims com as informações do usuário autenticado
         // claims -> são informações do usuário, que permitem identificar e controlar o acesso.
