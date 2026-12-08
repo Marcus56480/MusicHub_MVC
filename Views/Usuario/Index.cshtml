@@ -57,7 +57,7 @@
 
                     <section class="cartao">
 
-                        @* Busca + filtros (GET para manter na URL e funcionar com a paginação) *@
+                        
                         <form method="get" asp-action="Index" class="barra-busca">
                             <label class="campo-busca">
                                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -154,7 +154,7 @@
                             @* Rodapé: contador + paginação *@
                             <footer class="rodape-tabela">
                                 <span class="contador" id="contador-usuarios">
-                                    Mostrando 0 de @Model.TotalUsuarios Usuários
+                                    <p id="InformacaoPagina"></p>
                                 </span>
 
                                 <nav class="paginacao" id="paginacao" aria-label="Paginação">
@@ -181,6 +181,10 @@
 <script src="~/js/paginacao.js" asp-append-version="true"></script>
         </body>
 
-
+<style>
+    .cabecalho {
+        display: none;
+    }
+</style>
 
     </html>
