@@ -3,10 +3,6 @@
 @{
 
     ViewData["Title"] = "Listar Usuários";
-
-    // janela de até 5 números de página
-    @* var fim = Math.Min(Model.TotalPaginas, Math.Max(1, Model.PaginaAtual - 2) + 4);
-    var inicio = Math.Max(1, fim - 4); *@
 }
 
 <!DOCTYPE html>
@@ -61,7 +57,7 @@
                         <form method="get" asp-action="Index" class="barra-busca">
                             <label class="campo-busca">
                                 <i class="fa-solid fa-magnifying-glass"></i>
-                                <input type="text" name="busca" value="@Model.Busca"
+                                <input type="text" id="busca" name="busca" value="@Model.Busca"
                                        placeholder="Buscar Usuário por Nome, Email, Telefone ..." />
                             </label>
 
@@ -171,7 +167,7 @@
 
                                 </nav>
 
-                            </nav>
+                            
                             
                         </footer>
                     </section>
