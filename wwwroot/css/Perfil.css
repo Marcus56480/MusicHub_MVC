@@ -2,9 +2,7 @@
 .cabecalho-perfil{
     padding:20px;
     margin: 16px;
-    padding: 2%;
-    display: flex; 
-    justify-content: center;
+   
  
     
 }
@@ -16,7 +14,7 @@
     display: flex;
     align-items: center;
     margin-bottom: 20px;
-    /* background-color: var(--verde-acizenta); */
+    background-color: var(--verde-acizenta);
 }
 
 .campo-busca {
@@ -49,9 +47,9 @@
     border-radius:  30px;
     border-style: ridge;
     margin-top: auto;
-    /* margin-bottom: auto;
+    margin-bottom: auto;
     margin-left: auto;
-    margin-right: auto; */
+    margin-right: auto;
 
     height: 70%;
     width: 50%;
@@ -109,21 +107,21 @@
 .img-perfil{
     width: 250px;
 }
-/* .img-perfilAgua{
+.img-perfilAgua{
     width: 250px;
    
-} */
+}
 
 .conteudo-perfil{
      background: url(/imgs/marcaAguaRotacao2.png), url(/imgs/marcadAguaRotacao1.png);
      background-size: 500px;
      padding: 1%;
      /* display: flex;  */
-    /* justify-content: center; */
+     /* justify-content: center; */
      
   
-    /* background-position: center ; */
-    /* background-repeat: no-repeat;  */
+    background-position: center ;
+    background-repeat: no-repeat; 
 }
 
 /* Botao */

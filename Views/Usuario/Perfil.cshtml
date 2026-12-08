@@ -2,51 +2,66 @@
 
 @{
     ViewData["Title"] = "Perfil";
-        ViewData["BodyClass"] = "pagina-perfil"; 
+    ViewData["BodyClass"] = "pagina-perfil";
+    @* Layout = null; *@
 }
-@section Scripts {<link rel="stylesheet" href="~/css/Perfil.css">}
+@section Scripts {
+    <link rel="stylesheet" href="~/css/Perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+}
 
 
-    <main class="conteudo-perfil">
-        <section class="cabecalho-perfil">
-            <h1>Editar Perfil</h1>
-            @* <p>Atualize as informaçoes</p> *@
-        </section>
+<partial name="_MenuLateral" />
 
-        <!-- Card-Principal -->
-        <section class="card-perfil">
 
-            <div class="area-busca">
-                <img src="/imgs/fotoperfil01.png" class="img-perfil" alt="fotoPerfil">
+
+<main class="conteudo-perfil">
+    <section class="cabecalho-perfil">
+        <h1>Editar Perfil</h1>
+        <p>Atualize as informaçoes</p>
+    </section>
+
+    <!-- Card-Principal -->
+    <section class="card-perfil">
+        <form asp-controller="Usuario" asp-action="Editar" method="post">
+            
+
+            < <div class="area-busca">
+                <label class >
+                <img src="~/imgs/Usuario-foto.svg" class="img-perfil" alt="fotoPerfil">
+                  <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+                </label>
         
                 <h2>Digite seusDados</h2>
                 <div class="campo-busca">
-                    <input asp-for = "Nome" type="Nome" placeholder="Digite o seu nome..">
-                    <span asp-validation-for="Nome"></span>
+                    <input type="text" placeholder="Digite o seu nome..">
                 </div>
 
                 <div class="campo-busca">
-                    <input asp-for="Email" type="Email" placeholder="Digite o seu e-mail..">
-                    <span asp-validation-for="Email"></span>
+                    <input type="text" placeholder="Digite o seu e-mail..">
                 </div>
 
                 <div class="campo-busca">
-                    <input asp-for="Senha" placeholder="Digite sua nova senha..">
-                    <span asp-validation-for="Senha"></span>
+                    <input type="password" placeholder="Digite sua nova senha..">
                 </div>
 
                 <div class="campo-busca">
-                    <input  asp-for = "Senha" type="password" placeholder="Digite sua senha novamente..">
+                    <input type="password" placeholder="Digite sua senha novamente..">
                 </div>
                 <div class="btn">
-                 <a href="" class="botao">Salvar</a>
+                    <a href="" class="botao">Salvar</a>
                 </div>
 
             </div>
-            </div>
-        </section>
-    </main>
-
+        </div>
+    </form>
+</section>
+</main>
+<style>
+    .cabecalho {
+        display: none;
+    }
+</style>
 
 
 
