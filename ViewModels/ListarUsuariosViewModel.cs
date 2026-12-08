@@ -14,7 +14,4 @@ public class ListarUsuariosViewModel
     public int PaginaAtual { get; set; } = 1;
     public int TamanhoPagina { get; set; } = 5;
     public int TotalUsuarios { get; set; }
-
-    public int TotalPaginas =>
-        (int)Math.Ceiling(TotalUsuarios / (double)TamanhoPagina);
 }
