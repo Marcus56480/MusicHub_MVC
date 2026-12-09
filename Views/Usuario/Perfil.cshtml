@@ -5,7 +5,8 @@
     ViewData["BodyClass"] = "pagina-perfil";
     @* Layout = null; *@
 }
-@section Scripts {
+@section Styles{
+ 
     <link rel="stylesheet" href="~/css/Perfil.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 }
@@ -27,10 +28,12 @@
             
 
             < <div class="area-busca">
-                <label class >
-                <img src="~/imgs/Usuario-foto.svg" class="img-perfil" alt="fotoPerfil">
-                  <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+                
+                <label class="avatar" for="Foto" id="campo-foto" title="Clique para adicionar sua foto">
+                    <img src="~/imgs/Usuario-foto.svg" alt="Foto do usuário" class="avatar-user" id="foto-preview">
+                    <input asp-for="Foto" class = "foto"type="file" accept="image/*" form="form-usuario" hidden />
                 </label>
+                <span asp-validation-for="Foto" class="erro erro-foto"></span>
         
                 <h2>Digite seusDados</h2>
                 <div class="campo-busca">
@@ -62,7 +65,9 @@
         display: none;
     }
 </style>
-
+@section Scripts{
+    <script src="~/js/exibicao-foto.js"></script>
+}
 
 
 
