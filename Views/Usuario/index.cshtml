@@ -1,178 +1,200 @@
-
-@model List<Musichub_MVC.Models.Usuario>
+@model Musichub_MVC.ViewModels.ListarUsuariosViewModel
 
 @{
+
     ViewData["Title"] = "Listar Usuários";
-    ViewData["BodyClass"] = "pagina-listagem";
 }
+
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/listagem-usuarios.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/listagem.css" asp-append-version="true" />
 }
 
-<partial name="_MenuLateral" />
+<body>
+    <div class="layout">
 
-<main class="conteudo-listagem">
+        @* ---------- Menu lateral ---------- *@
+        <aside class="menu-lateral">
+            <a class="menu-lateral-logo" asp-controller="Home" asp-action="Index">
+                <img src="~/imgs/MusicHubTexto.svg" alt="Logo MusicHub" />
+            </a>
 
-    <section class="cabecalho-pagina">
-        <h1>Usuários do MusicHub</h1>
-        <p>Visualize, edite ou remova os usuários cadastrados na plataforma</p>
-    </section>
+            <nav class="menu-lateral-menu">
+                <a href="#" class="menu-item"><i class="fa-solid fa-microphone-lines"></i> Cadastrar Artista</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-headphones"></i> Cadastrar Música</a>
+                <a asp-controller="Usuario" asp-action="Cadastrar" class="menu-item"><i
+                    class="fa-solid fa-user-plus"></i> Cadastrar Usuário</a>
+                    <a asp-controller="Usuario" asp-action="Index" class="menu-item ativo"><i
+                        class="fa-solid fa-user-group"></i> Listar Usuários</a>
+                    </nav>
 
-    <section class="card-listagem">
+                    <a href="#" class="menu-lateral-sair"><i class="fa-solid fa-right-from-bracket"></i> sair</a>
+                </aside>
 
-        @if (TempData["Sucesso"] != null)
-        {
-            <div class="mensagem-sucesso">
-                <p>@TempData["Sucesso"]</p>
-            </div>
-        }
+                @* ---------- Conteúdo ---------- *@
+                <main class="conteudo">
+                    <header class="cabecalho-pagina">
+                        <h1>Listar Usuários</h1>
+                        <p>Visualize, edite ou remova um usuário</p>
+                    </header>
 
-        @if (TempData["Erro"] != null)
-        {
-            <div class="mensagem-erro">
-                <p>@TempData["Erro"]</p>
-            </div>
-        }
+                    @if (TempData["Sucesso"] is string mensagem)
+                    {
+                        <div class="alerta-sucesso">@mensagem</div>
+                    }
 
-        <div class="cabecalho-lista">
+                    <section class="cartao">
 
-            <p>Usuário</p>
-            <p>E-mail</p>
-            <p>Telefone</p>
-            <p>Cadastro</p>
-            <p>Status</p>
-            <p>Ações</p>
+                        
+                        <form method="get" asp-action="Index" class="barra-busca">
+                            <label class="campo-busca">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="busca" name="busca" value="@Model.Busca"
+                                       placeholder="Buscar Usuário por Nome, Email, Telefone ..." />
+                            </label>
 
-        </div>
-        <div class="lista-usuarios">
+                            <div class="filtro">
+                                <button type="button" class="btn-filtro" id="btn-filtro" aria-expanded="false">
+                                    <i class="fa-solid fa-sliders"></i> Filtros
+                                </button>
 
-            @foreach (var usuario in Model)
-            {
-                var iniciais = string.Concat(
-                    usuario.Nome
-                        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                        .Take(2)
-                        .Select(n => n[0])
-                ).ToUpper();
+                                <div class="painel-filtro" id="painel-filtro" hidden>
+                                    <label for="tipoUsuario">Tipo de usuário</label>
+                                    <select name="tipoUsuario" id="tipoUsuario">
+                                        <option value="" selected="@(string.IsNullOrEmpty(Model.TipoUsuario))">Todos</option>
+                                        <option value="Ouvinte" selected="@(Model.TipoUsuario == "Ouvinte")">Ouvinte</option>
+                                        <option value="Artista" selected="@(Model.TipoUsuario == "Artista")">Artista</option>
+                                        <option value="Administrador" selected="@(Model.TipoUsuario == "Administrador")">
+                                            Administrador</option>
+                                        </select>
+                                        <label for="Excluido">Status</label>
+                                        <select name="Excluido" id="Excluido">
+                                            <option value="" selected="@(Model.Excluido == null)">
+                                                Todos
+                                            </option>
 
-                <article class="usuario"
-                         data-nome="@usuario.Nome"
-                         data-email="@usuario.Email"
-                         data-telefone="@usuario.Telefone">
-                    <div class="identificacao-usuario">
+                                            <option value="false" selected="@(Model.Excluido == false)">
+                                                Ativo
+                                            </option>
 
-                        @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
-                        {
-                            <img
-                                class="foto-usuario"
-                                src="@Url.Content(usuario.CaminhoFoto)"
-                                alt="Foto de @usuario.Nome" />
-                        }
-                        else
-                        {
-                            <div class="iniciais-usuario">
-                                @iniciais
+                                            <option value="true" selected="@(Model.Excluido == true)">
+                                                Excluído
+                                            </option>
+                                        </select>
+                                        <button type="submit" class="btn-aplicar">Aplicar</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            @* Tabela *@
+                            <div class="tabela" id="lista-usuario">
+                                <div class="tabela-cabecalho">
+                                    <span>Nome</span>
+                                    <span>Email</span>
+                                    <span>Telefone</span>
+                                    <span>Tipo Usuário</span>
+                                    <span>Ações</span>
+                                </div>
+
+                                @foreach (var usuario in Model.Usuarios)
+                                {
+                                    var tipo = usuario.Administrador.Any() ? "Administrador"
+                                             : usuario.Artista.Any() ? "Artista"
+                                             : usuario.Ouvinte.Any() ? "Ouvinte"
+                                             : "Sem perfil";
+
+                                    var iniciais = string.Concat(
+                                        usuario.Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                                    .Take(2)
+                                                    .Select(n => n[0])).ToUpper();
+
+                                    <article class="linha-usuario @(usuario.Excluido ? "usuario-excluido" : "")">
+                                        <div class="col-nome">
+                                            @if (!string.IsNullOrWhiteSpace(usuario.CaminhoFoto))
+                                            {
+                                                <img class="foto-usuario" src="@Url.Content("~/" + usuario.CaminhoFoto)"
+                                                     alt="Foto de @usuario.Nome" />
+                                            }
+                                            else
+                                            {
+                                                <div class="iniciais">@iniciais</div>
+                                            }
+                                            <span>@usuario.Nome</span>
+                                        </div>
+
+                                        <span class="col-email">@usuario.Email</span>
+                                        <span class="col-telefone">@usuario.Telefone</span>
+                                        <span class="col-tipo">@tipo</span>
+
+                                        <div class="col-acoes">
+                                            @if (!usuario.Excluido)
+                                            {
+                                                <a asp-action="Editar" asp-route-id="@usuario.Id_Usuario" class="btn-acao editar"
+                                                   title="Editar">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </a>
+                                            }
+
+                                            <form asp-action="Excluir" method="post"
+                                                  onsubmit="return confirm('Deseja remover o usuário @usuario.Nome?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@usuario.Id_Usuario" />
+                                                <input type="hidden" name="busca" value="@Model.Busca" />
+                                                <input type="hidden" name="tipoUsuario" value="@Model.TipoUsuario" />
+                                                @* <input type="hidden" name="pagina" value="@Model.PaginaAtual" /> *@
+                                                <button type="submit" class="btn-acao excluir" title="Excluir">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </article>
+                                }
+
+                                @if (!Model.Usuarios.Any())
+                                {
+                                    <p class="sem-resultados">Nenhum usuário encontrado.</p>
+                                }
                             </div>
-                        }
 
-                        <p>@usuario.Nome</p>
+                            @* Rodapé: contador + paginação *@
+                            <footer class="rodape-tabela">
+                                <span class="contador" id="contador-usuarios">
+                                    <p id="InformacaoPagina"></p>
+                                </span>
 
-                    </div>
+                                <nav class="paginacao" id="paginacao" aria-label="Paginação">
 
-            
-                    <p class="email-usuario">@usuario.Email</p>
-                    <p class="telefone-usuario">@usuario.Telefone</p>
+                                    <button type="button" class="pag-seta" id="pagina-anterior" aria-label="Página anterior">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
 
-                    <p class="data-cadastro">
-                        @(usuario.DataCadastro?.ToString("dd/MM/yyyy") ?? "Não informado")
-                    </p>
+                                    <div id="numeros-paginas"></div>
 
-                    <div class="area-status">
+                                    <button type="button" class="pag-seta" id="proxima-pagina" aria-label="Próxima página">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
 
-                        @if (usuario.Excluido == true)
-                        {
-                            <span class="status-usuario inativo">Inativo</span>
-                        }
-                        else
-                        {
-                            <span class="status-usuario ativo">Ativo</span>
-                        }
+                                </nav>
 
-                    </div>
+                            
+                            
+                            </footer>
+                        </section>
+                    </main>
+                </div>
+                @section Scripts {
+                    <script src="~/js/paginacao.js" asp-append-version="true"></script>
+                    <script src="~/js/filtro.js"></script>
+                }
+            </body>
 
-            
-                    <div class="acoes-usuario">
+            <style>
+                .cabecalho {
+                    display: none;
+                }
+            </style>
 
-                        <a
-                            asp-controller="Usuario"
-                            asp-action="Editar"
-                            asp-route-id="@usuario.Id_Usuario"
-                            class="botao-acao botao-editar"
-                            title="Editar usuário">
-
-                            <i class="fa-solid fa-pen-to-square"></i>
-
-                        </a>
-
-                        <form
-                            asp-controller="Usuario"
-                            asp-action="Excluir"
-                            method="post"
-                            asp-route-id="@usuario.Id_Usuario">
-
-                            <button
-                                type="submit"
-                                class="botao-acao botao-excluir"
-                                disabled="@(usuario.Excluido == true)"
-                                onclick="return confirm('Deseja realmente excluir este usuário?')"
-                                title="Excluir usuário">
-
-                                <i class="fa-solid fa-trash"></i>
-
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </article>
-            }
-
-        </div>
-
-        <p id="mensagem-vazia"
-           class="mensagem-vazia"
-           style="display: @(Model.Count == 0 ? "block" : "none")">
-
-            Nenhum usuário encontrado.
-
-        </p>
-
-        <div class="paginacao">
-
-            <p id="informacao-paginacao"></p>
-
-            <div class="controles-paginacao">
-
-                <button type="button" id="pagina-anterior">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-
-                <span id="pagina-atual">1</span>
-
-                <button type="button" id="proxima-pagina">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-</main>
-
-@section Scripts {
-    <script src="~/js/listagem-usuarios.js"></script>
-}
+        </html>
