@@ -2,7 +2,6 @@
 
 @{
     ViewData["Title"] = "Cadastrar Música";
-
 }
 
 <!DOCTYPE html>
@@ -17,6 +16,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="~/css/cadastro.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
+    <style>
+
+    </style>
 
 </head>
 
@@ -32,7 +34,7 @@
                 <a href="#" class="menu-item">
                     <i class="fa-solid fa-microphone-lines"></i> Cadastrar Artista
                 </a>
-                <a hasp-controller="Cadastro" asp-action="Index" class="menu-item ativo">
+                <a asp-controller="Cadastro" asp-action="Index" class="menu-item ativo">
                     <i class="fa-solid fa-headphones"></i> Cadastrar Música
                 </a>
                 <a href="#" class="menu-item">
@@ -54,6 +56,11 @@
                 <p>Preencha os dados para adicionar uma nova música</p>
             </header>
 
+            @if (TempData["Sucesso"] is string mensagemSucesso)
+            {
+                <div class="alerta-sucesso" role="status">@mensagemSucesso</div>
+            }
+
             <section class="cartao">
                 <form asp-controller="Cadastro" asp-action="Index" method="post" enctype="multipart/form-data">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -71,27 +78,41 @@
                     </div>
 
                     <div class="campo">
-                        <label asp-for="Artista">Artista</label>
-                        <input asp-for="Artista" placeholder="Nome do artista..." />
-                        <span asp-validation-for="Artista" class="text-danger"></span>
+                        <label asp-for="NomeArtista">Artista</label>
+                        <input asp-for="NomeArtista" list="lista-artistas" autocomplete="off"
+                               placeholder="Nome do artista..." />
+                        <datalist id="lista-artistas">
+                            @foreach (var nome in Model.ArtistasSugeridos)
+                            {
+                                <option value="@nome"></option>
+                            }
+                        </datalist>
+                        <span asp-validation-for="NomeArtista" class="text-danger"></span>
                     </div>
-                    
+
                     <div class="campo">
                         <label asp-for="Letra">Letra</label>
-                        <input asp-for="Letra" placeholder="Letra da música..." />
+                        <textarea asp-for="Letra" rows="8" placeholder="Letra da música..."></textarea>
                         <span asp-validation-for="Letra" class="text-danger"></span>
                     </div>
 
                     <div class="campo">
-                        <label asp-for="Id_Genero">Gênero</label>
-                        <input asp-for="Id_Genero" placeholder="Gênero da música..." />
-                        <span asp-validation-for="Id_Genero" class="text-danger"></span>
+                        <label asp-for="Generos">Gênero</label>
+                        <input asp-for="Generos" placeholder="Nome do gênero..." />
+                        <span asp-validation-for="Generos" class="text-danger"></span>
                     </div>
 
                     <div class="campo">
                         <label asp-for="CapaMusica">Capa da Música</label>
                         <input asp-for="CapaMusica" type="file" accept=".jpg,.jpeg,.png,.webp" />
                         <span asp-validation-for="CapaMusica" class="text-danger"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="ArquivoAudio">Arquivo de Áudio</label>
+                        <input asp-for="ArquivoAudio" type="file" accept=".mp3,.wav,.ogg,.m4a,.flac,audio/*" />
+                        <small>Formatos: MP3, WAV, OGG, M4A ou FLAC (máx. 20 MB)</small>
+                        <span asp-validation-for="ArquivoAudio" class="text-danger"></span>
                     </div>
 
                     <button type="submit" class="btn-aplicar">Cadastrar</button>
@@ -105,6 +126,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script
     src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        (function () {
+            var max = 3;
+            var caixas = document.querySelectorAll('#lista-generos input[type=checkbox]');
+            var contador = document.getElementById('contador-generos');
+
+            function atualizar() {
+                var marcados = document.querySelectorAll('#lista-generos input:checked').length;
+                contador.textContent = '(' + marcados + '/' + max + ')';
+                caixas.forEach(function (c) { c.disabled = !c.checked && marcados >= max; });
+            }
+
+            caixas.forEach(function (c) { c.addEventListener('change', atualizar); });
+            atualizar();
+        })();
+    </script>
 
 </body>
 

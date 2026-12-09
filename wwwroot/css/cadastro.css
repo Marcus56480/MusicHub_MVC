@@ -109,11 +109,19 @@ body {
     font-weight: 700;
 }
 
-.campo input, .campo select {
+.campo textarea {
+
+    height: 100px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
     padding: 10px 12px;
     border: 1px solid #ccc;
     border-radius: 8px;
     font: inherit;
+    resize: none;
 }
 
 
@@ -152,7 +160,6 @@ body {
     border-radius: 28px;
     box-shadow: 0 3px 14px rgba(0, 0, 0, .15);
 }
-
 
 
 .btn-aplicar {
