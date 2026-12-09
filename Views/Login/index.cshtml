@@ -26,50 +26,73 @@
         </div>
 
         <div class="categorias-login">
-            <button type="button" class="ouvinte" id="ouvinte" data-user="ouvinte"><img src="~/imgs/Fone.svg" alt="">Ouvinte</button>
-            <button type="button" class="artista" id="artista" data-user="artista"><img src="~/imgs/Microfone.svg" alt="">Artista</button>
-            <button type="button" class="administrador" id="administrador" data-user="administrador"><img src="~/imgs/ADM.svg" alt="">Administrador</button>
-        </div>
-
-        <form class="campo-login" asp-controller="Login" asp-action="Index" method="post">
-            <div asp-validation-summary="ModelOnly" class="erro-geral"></div>
-
-            <div class="caixas">
-                <div class="campo">
-                    <label asp-for="Email">E-mail</label>
-                    <input asp-for="Email" type="email" placeholder="email@alunosenai.com" autocomplete="email">
-                    <span asp-validation-for="Email" class="erro"></span>
-                </div>
-
-                <div class="campo">
-                    <label asp-for="Senha">Senha</label>
-                    <div class="campo-senha">
-                        <input asp-for="Senha" type="password" placeholder="********" autocomplete="current-password">
+            <button type="button" class="ouvinte" id="ouvinte" data-user="Ouvinte"><img src="~/imgs/Fone.svg"
+                                                                                            alt="">Ouvinte</button>
+                <button type="button" class="artista" id="artista" data-user="Artista"><img src="~/imgs/Microfone.svg"
+                                                                                                alt="">Artista</button>
+                    <button type="button" class="administrador" id="administrador" data-user="Administrador"><img
+                        src="~/imgs/ADM.svg" alt="">Administrador</button>
                     </div>
-                    <span asp-validation-for="Senha" class="erro"></span>
-                </div>
-            </div>
 
-            <div class="abaixo-senha">
-                <div class="lembrar-senha">
-                    <input type="checkbox" id="lembrar-senha">
-                    <label for="lembrar-senha">Lembre de mim</label>
-                </div>
-                <a href="#">Esqueceu sua senha?</a>
-            </div>
+                    <span asp-validation-for="TipoUsuario" class="erro"></span>
 
-            <button type="submit" class="botao-entrar">Continuar</button>
+                    <form class="campo-login" asp-controller="Login" asp-action="Index" method="post">
+                        <input asp-for="TipoUsuario" type="hidden" />
 
-            <p class="ou">ou logue-se com</p>
+                        <div asp-validation-summary="ModelOnly" class="erro-geral"></div>
 
-            <button type="button" class="botao-google">
-                <img src="~/imgs/flat-color-icons_google.svg" alt="Logo Google">
-                <span>Continuar com Google</span>
-            </button>
-        </form>
-    </section>
-</main>
+                        <div class="caixas">
+                            <div class="campo">
+                                <label asp-for="Email">E-mail</label>
+                                <input asp-for="Email" type="email" placeholder="email@alunosenai.com" autocomplete="email">
+                                <span asp-validation-for="Email" class="erro"></span>
+                            </div>
 
-@section Scripts {
-    <script src="~/js/login.js" asp-append-version="true"></script>
-}
+                            <div class="campo">
+                                <label asp-for="Senha">Senha</label>
+                                <div class="campo-senha">
+                                    <input asp-for="Senha" type="password" placeholder="********" autocomplete="current-password">
+                                    <button type="button" class="botao-olho" id="botao-olho" aria-label="Mostrar senha"
+                                            title="Mostrar senha">
+                                        <svg class="icone-olho-aberto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                             width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                        <svg class="icone-olho-fechado oculto" xmlns="http://www.w3.org/2000/svg"
+                                             viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                            <line x1="1" y1="1" x2="23" y2="23" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <span asp-validation-for="Senha" class="erro"></span>
+                            </div>
+                        </div>
+
+                        <div class="abaixo-senha">
+                            <div class="lembrar-senha">
+                                <input type="checkbox" id="lembrar-senha">
+                                <label for="lembrar-senha">Lembre de mim</label>
+                            </div>
+                            <a href="#">Esqueceu sua senha?</a>
+                        </div>
+
+                        <button type="submit" class="botao-entrar">Continuar</button>
+
+                        <p class="ou">ou logue-se com</p>
+
+                        <button type="button" class="botao-google">
+                            <img src="~/imgs/flat-color-icons_google.svg" alt="Logo Google">
+                            <span>Continuar com Google</span>
+                        </button>
+                    </form>
+                </section>
+            </main>
+
+            @section Scripts {
+                <script src="~/js/login.js" asp-append-version="true"></script>
+            }

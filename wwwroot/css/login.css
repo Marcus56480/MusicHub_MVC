@@ -1,8 +1,3 @@
-/* ===== Estrutura da página ===== */
-
-/* O body vira uma coluna: header (futuro) + conteúdo + footer (futuro).
-   O conteúdo ocupa todo o espaço que sobrar entre eles, seja qual for
-   a altura do header e do footer. */
 .pagina-login {
     min-height: 100vh;
     display: flex;
@@ -10,7 +5,6 @@
 }
 
 .conteudo {
-    /* Tamanhos principais: ajuste aqui para aumentar ou diminuir tudo de uma vez */
     --margem-lateral: 5%;
     --altura-campo: 52px;
     --largura-card: clamp(480px, 32vw, 620px);
@@ -25,7 +19,7 @@
     width: 100%;
 
     display: flex;
-    /* um lado em cada ponta: apresentação na esquerda, cartão na direita */
+
     justify-content: space-between;
     align-items: center;
     gap: 40px;
@@ -35,13 +29,11 @@
     font-family: 'Baloo 2', cursive;
 }
 
-/* botões e inputs não herdam a fonte sozinhos */
 .conteudo button,
 .conteudo input {
     font-family: inherit;
 }
 
-/* ===== Lado esquerdo (apresentação) ===== */
 .Apresentacao-login {
     display: flex;
     flex-direction: column;
@@ -51,7 +43,6 @@
     max-width: var(--largura-apresentacao);
 }
 
-/* só a logo grande, sem afetar o ícone do botão Premium */
 .Apresentacao-login > img {
     width: 90%;
     max-width: 560px;
@@ -100,7 +91,6 @@
     height: 32px;
 }
 
-/* ===== Cartão de login (lado direito) ===== */
 .login {
     display: flex;
     flex-direction: column;
@@ -116,7 +106,6 @@
     gap: 15px;
 }
 
-/* logo centralizada */
 .img-cabecalho {
     display: flex;
     justify-content: center;
@@ -127,7 +116,6 @@
     height: auto;
 }
 
-/* ===== Escolha de categoria ===== */
 .categorias-login {
     display: flex;
     justify-content: center;
@@ -174,7 +162,6 @@
     border: 1px solid var(--verde-claro) !important;
 }
 
-/* ===== Formulário ===== */
 .campo-login {
     display: flex;
     flex-direction: column;
@@ -228,7 +215,6 @@
     position: relative;
 }
 
-/* ===== Mensagens de erro (validação do ASP.NET) ===== */
 .erro,
 .erro-geral {
     color: #c0392b;
@@ -239,7 +225,6 @@
     list-style: none;
 }
 
-/* ===== Lembrar de mim / Esqueceu a senha ===== */
 .abaixo-senha {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -282,7 +267,6 @@
     text-align: right;
 }
 
-/* ===== Botões de ação ===== */
 .botao-entrar {
     width: 100%;
     height: var(--altura-campo);
@@ -347,7 +331,6 @@
     height: 30px;
 }
 
-/* ===== Telas menores: empilha os dois lados ===== */
 @media (max-width: 900px) {
     .conteudo {
         flex-direction: column;
@@ -358,4 +341,35 @@
     .login {
         padding: 25px 25px;
     }
+}
+
+.campo-senha input {
+    padding-right: 56px;
+}
+
+.botao-olho {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+    border: none;
+    background: transparent;
+
+    color: #00000080;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.botao-olho:hover {
+    color: var(--verde-claro);
+}
+
+.botao-olho .oculto {
+    display: none;
 }

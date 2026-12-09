@@ -1,6 +1,6 @@
-const { act } = require("react");
-
 const botoes = document.querySelectorAll('.categorias-login button');
+
+const campoTipo = document.getElementById('TipoUsuario');
 
 function trocarIcone(botao, verde) {
     const img = botao.querySelector('img');
@@ -13,32 +13,39 @@ function trocarIcone(botao, verde) {
 
 botoes.forEach(botao => {
     botao.addEventListener('click', () => {
-        // Se o botão já estiver ativo, não faz nada
+
         if (botao.classList.contains('active')) return;
 
-        // 1. Antes de ativar o novo, reseta o botão que estava ativo
         const botaoAtivoAnterior = document.querySelector('.categorias-login button.active');
         if (botaoAtivoAnterior) {
             botaoAtivoAnterior.classList.remove('active');
             trocarIcone(botaoAtivoAnterior, false);
         }
 
-        // 2. Ativa o botão clicado
         botao.classList.add('active');
         trocarIcone(botao, true);
 
-    /* if (botao === 'active' && botao.dataset.user === 'ouvinte') {
-            //TODO: Só aceita o login de uma conta de ouvinte, recusando o login de contas de artista e administrador
-        }
-
-        if (botao === 'active' && botao.dataset.user === 'artista') {
-            //TODO: Só aceita o login de uma conta de artista, recusando o login de contas de ouvinte e administrador
-        }
-
-        if (botao === 'active' && botao.dataset.user === 'administrador') {
-            //TODO: Só aceita o login de uma conta de administrador, recusando o login de contas de ouvinte e artista
-        }  */
+        campoTipo.value = botao.dataset.user;
     });
 });
 
-// Alterna o ícone entre a versão preta (Fone.svg) e a verde (Fone-verde.svg)
+const campoSenha = document.getElementById('Senha');
+const botaoOlho = document.getElementById('botao-olho');
+
+if (campoSenha && botaoOlho) {
+    const olhoAberto = botaoOlho.querySelector('.icone-olho-aberto');
+    const olhoFechado = botaoOlho.querySelector('.icone-olho-fechado');
+
+    botaoOlho.addEventListener('click', () => {
+        const vaiMostrar = campoSenha.type === 'password';
+
+        campoSenha.type = vaiMostrar ? 'text' : 'password';
+
+        olhoAberto.classList.toggle('oculto', vaiMostrar);
+        olhoFechado.classList.toggle('oculto', !vaiMostrar);
+
+        const texto = vaiMostrar ? 'Ocultar senha' : 'Mostrar senha';
+        botaoOlho.setAttribute('aria-label', texto);
+        botaoOlho.title = texto;
+    });
+}
