@@ -30,7 +30,7 @@ public class CadastrarUsuarioViewModel
     [MinLength (6, ErrorMessage = "A senha deve conter pelo menos 6 caracteres.")]
     public string senha { get; set; } = string.Empty;
 
-    public string? NomeArtisico { get; set; }
+    public string? NomeArtistico { get; set; }
 
     [Compare(nameof(senha), ErrorMessage = "As senhas não conferem.")]
     public string ConfirmarSenha { get; set; } = string.Empty;
