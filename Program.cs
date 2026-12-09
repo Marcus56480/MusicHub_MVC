@@ -46,15 +46,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
-<<<<<<< HEAD
 app.UseAuthentication();
 app.UseAuthorization();
-=======
-
-app.UseAuthentication();
-app.UseAuthorization();
-
->>>>>>> f574ee95c3bbba888f38af998f92a709e3f9a466
 
 app.MapStaticAssets();
 
