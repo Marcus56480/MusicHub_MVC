@@ -7,68 +7,75 @@
     <link rel="stylesheet" href="~/css/cadastro.css">
 }
 
-<header class="page-header">
-    <h1>Cadastrar Usuário</h1>
-    <p>Preencha os dados abaixo para cadastrar um novo usuário.</p>
-</header>
+            <main>
 
-<main>
-        
-    <section class="card">
+                <section class="page-header">
+                    <h1>Cadastrar Usuário</h1>
+                    <p>Preencha os dados abaixo para cadastrar um novo usuário.</p>
+                </section>
 
+                <section class="card">
     
-        <label class="avatar" for="Foto" title="Clique para adicionar sua foto">
-            <img src="~/imgs/Usuario-foto.svg" alt="Foto do usuário" class="avatar-user" id="foto-preview">
-            <input asp-for="Foto" type="file" accept="image/*" form="form-usuario" hidden />
-        </label>
-        <span asp-validation-for="Foto" class="erro erro-foto"></span>
+                    <label class="avatar" for="Foto" id="campo-foto" title="Clique para adicionar sua foto">
+                        <img src="~/imgs/Usuario-foto.svg" alt="Foto do usuário" class="avatar-user" id="foto-preview">
+                        <input asp-for="Foto" class="foto" type="file" accept="image/*" form="form-usuario" hidden />
+                    </label>
+                    <span asp-validation-for="Foto" class="erro erro-foto"></span>
 
-        <form class="form" id="form-usuario" asp-controller="Usuario" asp-action="Cadastrar" method="post"
-              enctype="multipart/form-data">
-            <div asp-validation-summary="ModelOnly" class="erro"></div>
+                    <form class="form" id="form-usuario" asp-controller="Usuario" asp-action="Cadastrar" method="post"
+                          enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="erro"></div>
 
-            <div class="field">
-                <label asp-for="Nome">Nome</label>
-                <input asp-for="Nome" placeholder="Digite o nome completo" />
-                <span asp-validation-for="Nome" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="Nome">Nome</label>
+                            <input asp-for="Nome" placeholder="Digite o nome completo" />
+                            <span asp-validation-for="Nome" class="erro"></span>
+                        </div>
 
-            <div class="field">
-                <label asp-for="Email">E-mail</label>
-                <input asp-for="Email" type="email" placeholder="Digite o e-mail" />
-                <span asp-validation-for="Email" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="Email">E-mail</label>
+                            <input asp-for="Email" type="email" placeholder="Digite o e-mail" />
+                            <span asp-validation-for="Email" class="erro"></span>
+                        </div>
 
-            <div class="field">
-                <label asp-for="Telefone">Telefone</label>
-                <input asp-for="Telefone" type="tel" placeholder="Digite o telefone" />
-                <span asp-validation-for="Telefone" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="Telefone">Telefone</label>
+                            <input asp-for="Telefone" type="tel" placeholder="Digite o telefone" />
+                            <span asp-validation-for="Telefone" class="erro"></span>
+                        </div>
 
-            <div class="field">
-                <label asp-for="DataNascimento">Data de nascimento</label>
-                <input asp-for="DataNascimento" type="date" />
-                <span asp-validation-for="DataNascimento" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="DataNascimento">Data de nascimento</label>
+                            <input asp-for="DataNascimento" type="date" value="@DateTime.Now" />
+                            <span asp-validation-for="DataNascimento" class="erro"></span>
+                        </div>
 
-            <div class="field">
-                <label asp-for="senha">Senha</label>
-                <input asp-for="senha" type="password" placeholder="Digite a senha" />
-                <span asp-validation-for="senha" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="senha">Senha</label>
+                            <input asp-for="senha" type="password" placeholder="Digite a senha" />
+                            <span asp-validation-for="senha" class="erro"></span>
+                        </div>
 
-            <div class="field">
-                <label asp-for="ConfirmarSenha">Confirmar senha</label>
-                <input asp-for="ConfirmarSenha" type="password" placeholder="Confirme a senha" />
-                <span asp-validation-for="ConfirmarSenha" class="erro"></span>
-            </div>
+                        <div class="field">
+                            <label asp-for="ConfirmarSenha">Confirmar senha</label>
+                            <input asp-for="ConfirmarSenha" type="password" placeholder="Confirme a senha" />
+                            <span asp-validation-for="ConfirmarSenha" class="erro"></span>
+                        </div>
+            
+                        <input type="hidden" asp-for="TipoUsuario" value="Ouvinte" />
 
-            @* Tipo de usuário: o controller espera "Arista" (sic), "Administrador" ou "Ouvinte" *@
-            <input type="hidden" asp-for="TipoUsuario" value="Ouvinte" />
+                        <div class="actions">
+                            <button type="submit" class="btn-salvar">Salvar</button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        @section Scripts {
+            <script src="~/js/exibicao-foto.js"></script>
+        }
 
-            <div class="actions">
-                <button type="submit" class="btn-salvar">Salvar</button>
-            </div>
-        </form>
-    </section>
-</main>
+        <style>
+            .cabecalho {
+                display: none;
+            }
+        </style>
