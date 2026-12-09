@@ -1,24 +1,32 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Musichub_MVC.Data;
 using Musichub_MVC.Models;
+using Musichub_MVC.ViewModels;
 
-namespace Musichub_MVC.Controllers;
-
-public class CadastroController : Controller
+namespace Musichub_MVC.Controllers
 {
-    public IActionResult Index()
+    public class CadastroController : Controller
     {
-        return View();
-    }
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        public CadastroController(AppDbContext context, IWebHostEnvironment env)
+        {
+            _context = context;
+            _env = env;
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        // GET: /Cadastro
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var model = new CadastrarMusicaViewModel();
+
+            return View(model);
+        }
     }
 }
+
