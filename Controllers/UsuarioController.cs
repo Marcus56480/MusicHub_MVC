@@ -262,8 +262,6 @@ namespace Musichub_MVC.Controllers
                 Busca = Busca,
                 TipoUsuario = tipoUsuario,
                 PaginaAtual = 1,
-                TamanhoPagina = 5,
-                TotalUsuarios = usuarios.Count
             };
 
             return View(viewModel);
