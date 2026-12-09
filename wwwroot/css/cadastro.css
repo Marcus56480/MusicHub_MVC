@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde-escuro: #14502a;
+  --verde-medio: #23803f;
+  --verde-claro: #34b85c;
+  --verde-botao-1: #3fa965;
+  --verde-botao-2: #5bcf92;
+  --texto: #000;
+  --cinza-placeholder: #8a8a8a;
+}
+
+body {
+  font-family: "Baloo 2", sans-serif;
+  background: #fff;
+  color: var(--texto);
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--verde-escuro) 0%, var(--verde-escuro) 30%, var(--verde-medio) 70%, var(--verde-claro) 100%);
+  border-radius: 0 28px 28px 0;
+  padding: 60px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo img {
+  width: 125px;
+  height: auto;
+  display: block;
+}
+
+.menu {
+  margin-top: 90px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 8px 28px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 2px solid transparent;
+}
+
+.menu-item.active {
+  border-bottom-color: #4cc272;
+}
+
+.menu-item .icon,
+.menu-item .icon-bookmark {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.menu-item .icon-user {
+  width: 28px;
+  margin-left: -3px;
+}
+
+/* ---------- Conteúdo ---------- */
+.content {
+  flex: 1;
+  padding: 80px 30px 30px 60px;
+  min-width: 0;
+}
+
+.page-header h1 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.page-header p {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 400;
+  color: #333;
+}
+
+.card {
+  margin-top: 45px;
+  background: #fff;
+  border-radius: 38px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+  padding: 28px 40px 55px;
+}
+
+/* Avatar */
+.avatar {
+  position: relative;
+  width: 185px;
+  height: 185px;
+  margin: 0 auto 55px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar {
+  cursor: pointer;
+}
+
+.avatar-user {
+  display: block;
+  width: 110px;
+  height: 110px;
+}
+
+/* Quando o usuário escolhe uma foto, ela preenche o círculo */
+.avatar-user.com-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Formulário */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 5px;
+}
+
+.field label {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 15px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
+
+.field input::placeholder {
+  color: var(--cinza-placeholder);
+}
+
+.field input:focus {
+  border-color: var(--verde-botao-1);
+  box-shadow: 0 2px 6px rgba(63, 169, 101, 0.45);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.btn-salvar {
+  width: 250px;
+  height: 48px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--verde-botao-1), var(--verde-botao-2));
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: filter 0.2s;
+}
+
+.btn-salvar:hover {
+  filter: brightness(0.95);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-radius: 0 0 28px 28px;
+    padding: 30px 20px;
+  }
+
+  .menu {
+    margin-top: 30px;
+  }
+
+  .content {
+    padding: 40px 16px 24px;
+  }
+
+  .page-header h1 {
+    font-size: 36px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar {
+    margin-bottom: 70px;
+  }
+}
