@@ -123,14 +123,19 @@ namespace Musichub_MVC.Controllers
 
             if (model.TipoUsuario == "Artista")
             {
-                if (!string.IsNullOrWhiteSpace(model.NomeArtisico))
+                if (!string.IsNullOrWhiteSpace(model.NomeArtistico))
                 {
-                    bool nomeExiste = await _context.Artista.AnyAsync(a => a.NomeArtistico == model.NomeArtisico);
+                    bool nomeExiste = await _context.Artista.AnyAsync(a => a.NomeArtistico == model.NomeArtistico);
 
                     if (nomeExiste)
                     {
                         ModelState.AddModelError("NomeArtistico", "O nome artistico já está em uso");
                     }
+                }
+
+                if (model.Id_Genero == null)
+                {
+                    ModelState.AddModelError("Id_Genero", "Selecione o gênero");
                 }
             }
 
@@ -148,6 +153,7 @@ namespace Musichub_MVC.Controllers
 
             if (!ModelState.IsValid)
             {
+                await CarregarGeneros();
                 return View(model);
             }
 
@@ -188,14 +194,15 @@ namespace Musichub_MVC.Controllers
             {
                 Artista artista = new Artista
                 {
-                    NomeArtistico = model.NomeArtisico,
+                    Id_UsuarioNavigation = usuario,
+                    NomeArtistico = model.NomeArtistico,
                     Id_Genero = model.Id_Genero!.Value
                 };
 
                 _context.Artista.Add(artista);
             }
 
-            if (model.TipoUsuario == "Administrador")
+            else if (model.TipoUsuario == "Administrador")
             {
                 Administrador administrador = new Administrador
                 {
@@ -205,6 +212,14 @@ namespace Musichub_MVC.Controllers
                 };
 
                 _context.Administrador.Add(administrador);
+            }
+
+            else
+            {
+                _context.Ouvinte.Add(new Ouvinte
+                {
+                    Id_UsuarioNavigation = usuario
+                });
             }
 
             await _context.SaveChangesAsync();
@@ -220,11 +235,21 @@ namespace Musichub_MVC.Controllers
             var consulta = _context.Usuario
                 .Include(u => u.Ouvinte)
                 .Include(u => u.Administrador)
+                .Include(u => u.Artista)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(Busca))
             {
                 consulta = consulta.Where(u => u.Nome.Contains(Busca) || u.Email.Contains(Busca));
+            }
+
+            if (Excluido == true)
+            {
+                consulta = consulta.Where(u => u.Excluido == true);
+            }
+            else if (Excluido == false)
+            {
+                consulta = consulta.Where(u => u.Excluido == false);
             }
 
             if (IdUsuario.HasValue)
@@ -234,17 +259,17 @@ namespace Musichub_MVC.Controllers
 
             if (tipoUsuario == "Ouvinte")
             {
-                consulta = consulta.Where(u => u.Ouvinte != null);
+                consulta = consulta.Where(u => u.Ouvinte.Any());
             }
 
             else if (tipoUsuario == "Artista")
             {
-                consulta = consulta.Where(u => u.Artista != null);
+                consulta = consulta.Where(u => u.Artista.Any());
             }
 
             else if (tipoUsuario == "Administrador")
             {
-                consulta = consulta.Where(u => u.Administrador != null);
+                consulta = consulta.Where(u => u.Administrador.Any());
             }
 
             ViewBag.busca = Busca;
@@ -261,10 +286,38 @@ namespace Musichub_MVC.Controllers
                 Usuarios = usuarios,
                 Busca = Busca,
                 TipoUsuario = tipoUsuario,
-                PaginaAtual = 1,
+                Excluido = Excluido
             };
 
             return View(viewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Excluir(int id)
+        {
+            var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (idUsuarioLogado == id.ToString())
+            {
+                TempData["Erro"] = "Você não pode excluir sua propria conta";
+
+                return RedirectToAction("Index");
+            }
+
+            var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.Id_Usuario == id);
+
+            if (usuario == null)
+            {
+                return NotFound();
+            }
+
+            usuario.Excluido = true;
+
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Usuario excluido com sucesso";
+
+            return RedirectToAction("Index");
         }
     }
 }
