@@ -19,7 +19,7 @@ public partial class Usuario
 
     public string? CaminhoFoto { get; set; }
 
-    public bool? Excluido { get; set; }
+    public bool Excluido { get; set; } = false;
 
     public virtual ICollection<Administrador> Administrador { get; set; } = new List<Administrador>();
 
