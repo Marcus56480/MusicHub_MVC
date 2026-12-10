@@ -1,5 +1,6 @@
 const form = document.getElementById('form-cadastro');
 const inputNome = document.getElementById('nome');
+const inputNomeArtistico = document.getElementById('nomeArtistico'); // só existe no cadastro de artista
 const inputEmail = document.getElementById('email');
 const inputTelefone = document.getElementById('telefone');
 const inputSenha = document.getElementById('senha');
@@ -35,6 +36,10 @@ inputTelefone.addEventListener('input', (e) => {
 function validarNome(nome) {
   const partes = nome.trim().split(/\s+/);
   return partes.length >= 2 && partes.every(p => p.length >= 2);
+}
+
+function validarNomeArtistico(nome) {
+  return nome.trim().length >= 2;
 }
 
 function validarEmail(email) {
@@ -101,6 +106,10 @@ const campos = [
   { input: inputSenha, validar: validarSenha }
 ];
 
+if (inputNomeArtistico) {
+  campos.push({ input: inputNomeArtistico, validar: validarNomeArtistico });
+}
+
 campos.forEach(({ input, validar }) => {
   input.addEventListener('blur', () => {
     if (input.value.trim() === '') {
@@ -140,6 +149,7 @@ inputConfirmar.addEventListener('input', () => {
 function formEstaValido() {
   return (
     validarNome(inputNome.value) &&
+    (!inputNomeArtistico || validarNomeArtistico(inputNomeArtistico.value)) &&
     validarEmail(inputEmail.value) &&
     validarTelefone(inputTelefone.value) &&
     validarSenha(inputSenha.value) &&

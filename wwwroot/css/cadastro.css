@@ -254,3 +254,20 @@ body.pagina-login > .rodape {
   0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 125, 0.4); }
   50%      { box-shadow: 0 0 0 8px rgba(76, 175, 125, 0); }
 }
+
+.link-sou-artista {
+    position: absolute;
+    top: 96px;
+    right: 40px;
+    z-index: 10;
+    padding: 8px 20px;
+    border-radius: 20px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    text-decoration: none;
+    transition: 200ms;
+}
+
+.link-sou-artista:hover {
+    background-color: var(--verde-claro);
+}

@@ -11,11 +11,11 @@ public partial class Artista
 
     public string? NomeArtistico { get; set; }
 
-    public int Id_Genero { get; set; }
+    public int? Id_Genero { get; set; }
 
     public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
-    public virtual Genero Id_GeneroNavigation { get; set; } = null!;
+    public virtual Genero? Id_GeneroNavigation { get; set; }
 
     public virtual Usuario Id_UsuarioNavigation { get; set; } = null!;
 
