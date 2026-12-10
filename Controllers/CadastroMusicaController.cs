@@ -7,7 +7,7 @@ using Musichub_MVC.ViewModels;
 
 namespace Musichub_MVC.Controllers
 {
-    public class CadastroController : Controller
+    public class CadastroMusicaController : Controller
     {
         // Limites de upload
         private const long TamanhoMaxAudio = 20 * 1024 * 1024;       // 20 MB
@@ -22,9 +22,9 @@ namespace Musichub_MVC.Controllers
 
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
-        private readonly ILogger<CadastroController> _logger;
+        private readonly ILogger<CadastroMusicaController> _logger;
 
-        public CadastroController(AppDbContext context, IWebHostEnvironment env, ILogger<CadastroController> logger)
+        public CadastroMusicaController(AppDbContext context, IWebHostEnvironment env, ILogger<CadastroMusicaController> logger)
         {
             _context = context;
             _env = env;
