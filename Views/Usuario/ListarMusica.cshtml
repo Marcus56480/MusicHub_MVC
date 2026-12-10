@@ -1,0 +1,106 @@
+
+@model ListarMusicaViewModels
+
+@{
+    ViewData["Title"] = "ListarMusica";
+    ViewData["BodyClass"] = "pagina-ListarMusica";
+    @* Layout = null; *@
+}
+@section Styles{
+ 
+    <link rel="stylesheet" href="~/css/ListarMusica.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+}
+
+
+<partial name="_MenuLateral" />
+    
+
+
+    <main class="conteudo-perfil">
+        <section class="cabecalho-perfil">
+            <h1>Lista de Músicas</h1>
+            <p>Salve suas Músicas e ouça quando quiser</p>
+        </section>
+
+        <!-- Card-Principal -->
+        <section class="card-perfil">
+            <div class="area-busca">
+                <img src="/imgs/fotoperfil01.png" class="img-perfil" alt="fotoPerfil">
+            @foreach(var musica in  Model.Musica)
+            {
+                 <div class="todas-lista">
+                    <div class="lista">
+                        <ul class="lista-ul">
+                            <li>Música</li>
+                            <li>Artista</li>
+                            <li>Genero</li>
+                            <li>Tocar</li>
+                        </ul>
+                    </div>
+                    <div class="lista">
+                        <ul class="lista1-ul">
+                            <li>Liberdade Provisoria</li>
+                            <li>Henrique e Juliano</li>
+                            <li>Aguardando em Fila</li>
+                            <li><i class="fa-solid fa-play"></i></li>
+                        </ul>
+                    </div>
+
+                    <div class="lista">
+                        <ul class="lista2-ul">
+                            <li>Liberdade Provisoria</li>
+                            <li>Henrique e Juliano</li>
+                            <li>Aguardando em Fila</li>
+                            <li><i class="fa-solid fa-play"></i></li>
+                        </ul>
+
+                    </div>
+
+                    <div class="lista">
+                        <ul class="lista3-ul">
+                            <li>Liberdade Provisoria</li>
+                            <li>Henrique e Juliano</li>
+                            <li>Aguardando em Fila</li>
+                            <li><i class="fa-solid fa-play"></i></li>
+                        </ul>
+
+                    </div>
+
+                    <div class="lista">
+                        <ul class="lista4-ul">
+                            <li>Learning to fly</li>
+                            <li>Pink Floyd</li>
+                            <li>Aguardando em Fila</li>
+                            <li><i class="fa-solid fa-play"></i></li>
+                        </ul>
+                    </div>
+                    <div class="btn-play">
+                        <ul class="lista5">
+                            <li><i class="fa-solid fa-backward"></i></li>
+                            <li><i class="fa-solid fa-play"></i></li>
+                            <li><i class="fa-solid fa-forward"></i></li>
+                        </ul>
+                    </div>
+                </div>
+                
+            }
+
+               
+
+
+            </div>
+            </div>
+        </section>
+    </main>
+    <style>
+        .cabecalho{display: none;}
+    </style>
+    @section Scripts{
+    <script src="~/js/exibicao-foto.js"></script>
+}
+
+
+
+
+

@@ -264,17 +264,17 @@ namespace Musichub_MVC.Controllers
         public async Task<IActionResult> Perfil(int id)
         {
 
-            // var usuario = await _context.Usuario
-            // .Include(u => u.Artista)
-            // .Include(u => u.Ouvinte)
-            // .FirstOrDefaultAsync(u=> u.Id_Usuario == id);
+            var usuario = await _context.Usuario
+            .Include(u => u.Artista)
+            .Include(u => u.Ouvinte)
+            .FirstOrDefaultAsync(u=> u.Id_Usuario == id);
 
-            // //Verifica se usuário existe
+            //Verifica se usuário existe
 
-            // if(usuario == null)
-            // {
-            //     return NotFound();
-            // }
+            if(usuario == null)
+            {
+                return NotFound();
+            }
 
             // //Carrega as musicas Disponiveis
 
@@ -282,6 +282,41 @@ namespace Musichub_MVC.Controllers
           
       
             return View("Perfil");
+        }
+        [HttpGet]
+
+        public async Task<IActionResult> ListarMusica(int id)
+        {
+              var usuario = await _context.Usuario
+            .Include(u => u.Artista)
+            .Include(u => u.Ouvinte)
+            .FirstOrDefaultAsync(u=> u.Id_Usuario == id);
+
+            //Verifica se usuário existe
+
+            if(usuario == null)
+            {
+                return NotFound();
+            }
+
+
+
+
+            return View("ListarMusica");
+        }
+        
+        [HttpPost]
+        public async Task<IActionResult> ListarMusica(ListarMusicaViewModels model)
+        {
+
+            var musica = await _context.Musica.FirstAsync(u => u.Id_Musica == model.Id_Musica);
+            var artista = await _context.Musica.FirstAsync(u => u.Id_Artista == model.Id_Artista);
+            var genero = await _context.Musica.FirstAsync(u => u.Id_Genero == model.Id_Genero);
+            
+            
+
+            return View(model);
+            
         }
     }
 }
