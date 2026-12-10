@@ -64,7 +64,7 @@
 
                         <div class="field">
                             <label asp-for="DataNascimento">Data de nascimento</label>
-                            <input asp-for="DataNascimento" type="date" />
+                            <input asp-for="DataNascimento" type="date" value="@DateTime.Now"/>
                             <span asp-validation-for="DataNascimento" class="erro"></span>
                         </div>
 
