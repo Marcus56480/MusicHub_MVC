@@ -130,9 +130,7 @@ namespace Musichub_MVC.Controllers
                     CapaMusica = caminhoCapa,
                     ArquivoAudio = caminhoAudio
                 };
-
-                // Album.Id_Musica é obrigatório: ligamos pela navigation property
-                // e o EF grava tudo junto, na ordem correta.
+                
                 musica.Album.Add(new Album
                 {
                     NomeAlbum = nomeAlbum,
@@ -172,17 +170,6 @@ namespace Musichub_MVC.Controllers
                 .Select(a => a.NomeArtistico!)
                 .Distinct()
                 .OrderBy(n => n)
-                .ToListAsync();
-
-            // Gêneros disponíveis para marcar
-            model.Generos = await _context.Genero
-                .AsNoTracking()
-                .OrderBy(g => g.Nome_Genero)
-                .Select(g => new SelectListItem
-                {
-                    Value = g.Id_Genero.ToString(),
-                    Text = g.Nome_Genero
-                })
                 .ToListAsync();
         }
 

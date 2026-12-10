@@ -32,8 +32,8 @@ namespace Musichub_MVC.ViewModels
         [ValidateNever]
         public List<string> ArtistasSugeridos { get; set; } = new();
 
-        [BindNever]
-        [ValidateNever]
-        public List<SelectListItem> Generos { get; set; } = new();
+
+        [Required(ErrorMessage = "Informe o gênero da música.")]
+        public string genero { get; set; } = string.Empty;
     }
 }

@@ -16,9 +16,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="~/css/cadastro.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
-    <style>
-
-    </style>
 
 </head>
 
@@ -97,14 +94,15 @@
                     </div>
 
                     <div class="campo">
-                        <label asp-for="Generos">Gênero</label>
-                        <input asp-for="Generos" placeholder="Nome do gênero..." />
-                        <span asp-validation-for="Generos" class="text-danger"></span>
+                        <label asp-for="genero">Gênero</label>
+                        <input asp-for="genero" placeholder="Nome do gênero..." />
+                        <span asp-validation-for="genero" class="text-danger"></span>
                     </div>
 
                     <div class="campo">
                         <label asp-for="CapaMusica">Capa da Música</label>
                         <input asp-for="CapaMusica" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                        <small>Formatos: JPG, JPEG, PNG ou WEBP (máx. 5 MB)</small>
                         <span asp-validation-for="CapaMusica" class="text-danger"></span>
                     </div>
 
