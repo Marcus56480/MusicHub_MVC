@@ -1,3 +1,84 @@
+.cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    height: 80px;
+    padding: 12px 40px;
+    background-color: var(--preto);
+}
+
+.cabecalho .navegacao {
+    display: flex;
+    grid-column: 3;
+    justify-self: end;
+    align-items: center;
+    gap: 24px;
+    font-family: "baloo 2";
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+.cabecalho .navegacao a {
+    color: var(--branco);
+    text-decoration: none;
+        transition: 200ms;
+}
+
+.cabecalho a:hover {
+    color: var(--verde-agua);
+}
+
+.logo {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 226px;
+    max-width: 100%;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cabecalho .botao-menu {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-self: start;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+
+    border: none;
+    background: transparent;
+    color: var(--branco);
+    cursor: pointer;
+
+    transition: 250ms;
+}
+
+.botao-menu span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor
+}
+
+.cabecalho .botao-menu:hover {
+    color: var(--verde-agua);
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 * {
