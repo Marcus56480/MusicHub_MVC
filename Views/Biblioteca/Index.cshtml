@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "Playlist - Rock Brasileiro";
+
+    // Dados fixos por enquanto. Depois isso vira @model vindo do Controller.
+    var nomePlaylist = "Rock Brasileiro";
+    var capa = "~/img/capa.jpg";
+    var totalMusicas = 20;
+    var duracaoTotal = "1:30";
+
+    var musicas = new[]
+    {
+        new { Numero = 1, Titulo = "Só os Loucos Sabem", Artista = "Charlie Brown JR", Genero = "Rock Brasileiro", Duracao =
+"3:30" },
+        new { Numero = 2, Titulo = "Metamorfose Ambulante", Artista = "Raul Seixas", Genero = "Rock Brasileiro", Duracao ="3:50" },
+        new { Numero = 3, Titulo = "Céu Azul", Artista = "Charlie Brown JR", Genero = "Rock Brasileiro", Duracao = "3:17" },
+        new { Numero = 4, Titulo = "Ovelha Negra", Artista = "Rita Lee", Genero = "Rock Brasileiro", Duracao = "5:07" },
+        new { Numero = 5, Titulo = "Zólio de Lula", Artista = "Charlie Brown JR", Genero = "Rock Brasileiro", Duracao = "4:12" },
+        new { Numero = 6, Titulo = "Dias de Luta, Dias de Glória", Artista = "Charlie Brown JR", Genero = "Rock Brasileiro",
+Duracao = "2:25" },
+    };
+}
+
+@section Scripts {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="~/css/playlist.css" asp-append-version="true" />
+}
+
+<div class="playlist-page">
+
+    <section class="playlist-header">
+        <div class="playlist-cover">
+            <img src="@Url.Content(capa)" alt="Capa da playlist @nomePlaylist" />
+        </div>
+
+        <div class="playlist-info">
+            <span class="playlist-label">Playlist</span>
+            <h1 class="playlist-title">@nomePlaylist</h1>
+            <p class="playlist-meta">@totalMusicas Musicas - Duração : @duracaoTotal</p>
+        </div>
+    </section>
+
+    <button type="button" class="btn-play" id="btnPlay" aria-label="Reproduzir">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <section class="tracks">
+        <div class="tracks-head">
+            <span>#</span>
+            <span>Título</span>
+            <span>Artista</span>
+            <span>Genero</span>
+            <span>Duração</span>
+            <span></span>
+        </div>
+
+        <ul class="tracks-list">
+            @foreach (var m in musicas)
+            {
+                <li class="track" data-id="@m.Numero">
+                    <span>@m.Numero</span>
+                    <span class="track-title">@m.Titulo</span>
+                    <span>@m.Artista</span>
+                    <span>@m.Genero</span>
+                    <span>@m.Duracao</span>
+                    <button type="button" class="btn-like" aria-label="Curtir @m.Titulo">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </li>
+            }
+        </ul>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/playlist.js" asp-append-version="true"></script>
+}
