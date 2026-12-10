@@ -1,41 +1,47 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+@model Musichub_MVC.ViewModels.CadastroViewModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Cadastro";
+}
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Music Hub — Cadastro</title>
-    <link rel="stylesheet" href="cadastro.css" />
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastro.css" asp-append-version="true" />
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-
-<body>
-
-    <main class="container">
+<div class="cadastro-pagina">
+    <div class="cadastro-conteudo">
 
         <!-- Lado esquerdo: formulário -->
         <section class="form-card">
             <div class="logo-topo">
-                <img src="../../imgs/logo.cadastro.svg" alt="Music Hub" />
+                <img src="~/imgs/logo.cadastro.svg" alt="Music Hub" />
             </div>
 
             <h1>SEJA BEM-VINDO</h1>
 
-            <form id="form-cadastro">
+            <form id="form-cadastro" method="post" asp-controller="Cadastro" asp-action="Index">
+                <div asp-validation-summary="ModelOnly" class="erro-geral"></div>
+
                 <label for="nome">NOME COMPLETO</label>
-                <input type="text" id="nome" placeholder="Digite seu Nome" required />
+                <input asp-for="Nome" id="nome" type="text" placeholder="Digite seu Nome" maxlength="50" autocomplete="name" required />
+                <span asp-validation-for="Nome" class="erro-servidor"></span>
 
                 <label for="email">E-mail</label>
-                <input type="email" id="email" placeholder="email@gmail.com" required />
+                <input asp-for="Email" id="email" type="email" placeholder="email@gmail.com" maxlength="100" autocomplete="email" required />
+                <span asp-validation-for="Email" class="erro-servidor"></span>
 
                 <label for="telefone">TELEFONE</label>
-                <input type="tel" id="telefone" placeholder="+55 (  ) ____-____" required />
+                <input asp-for="Telefone" id="telefone" type="tel" placeholder="+55 (  ) _____-____" autocomplete="tel" required />
+                <span asp-validation-for="Telefone" class="erro-servidor"></span>
 
-                <label for="cpf">CPF</label>
-                <input type="text" id="cpf" placeholder="___.___.___-__" required />
+                <label for="senha">SENHA</label>
+                <input asp-for="Senha" id="senha" type="password" placeholder="Mínimo de 8 caracteres" autocomplete="new-password" required />
+                <span asp-validation-for="Senha" class="erro-servidor"></span>
+
+                <label for="confirmarSenha">CONFIRMAR SENHA</label>
+                <input asp-for="ConfirmarSenha" id="confirmarSenha" type="password" placeholder="Digite a senha novamente" autocomplete="new-password" required />
+                <span id="msg-confirmar" class="msg-erro">As senhas não coincidem</span>
+                <span asp-validation-for="ConfirmarSenha" class="erro-servidor"></span>
 
                 <button type="submit">CONTINUAR</button>
             </form>
@@ -43,14 +49,14 @@
 
         <!-- Lado direito: apresentação -->
         <section class="apresentacao">
-            <img src="../../imgs/IconeMusicHub_Transparente_vertical1.svg" alt="Music Hub" class="logo-lateral" />
+            <img src="~/imgs/IconeMusicHub_Transparente_vertical1.svg" alt="Music Hub" class="logo-lateral" />
             <h2>Seja Bem Vindo!</h2>
-            <p>Crie uma conta para acessar todos os nosso benefícios</p>
+            <p>Crie uma conta para acessar todos os nossos benefícios</p>
         </section>
 
-    </main>
+    </div>
+</div>
 
-    <script src="cadastro.js"></script>
-</body>
-
-</html>
+@section Scripts {
+    <script src="~/js/cadastro.js" asp-append-version="true"></script>
+}

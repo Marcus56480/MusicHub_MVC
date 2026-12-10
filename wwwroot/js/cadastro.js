@@ -2,9 +2,12 @@ const form = document.getElementById('form-cadastro');
 const inputNome = document.getElementById('nome');
 const inputEmail = document.getElementById('email');
 const inputTelefone = document.getElementById('telefone');
-const inputCpf = document.getElementById('cpf');
+const inputSenha = document.getElementById('senha');
+const inputConfirmar = document.getElementById('confirmarSenha');
+const msgConfirmar = document.getElementById('msg-confirmar');
 const botao = form.querySelector('button[type="submit"]');
 
+// ===== Máscara do telefone =====
 inputTelefone.addEventListener('input', (e) => {
   let valor = e.target.value.replace(/\D/g, '');
 
@@ -28,27 +31,7 @@ inputTelefone.addEventListener('input', (e) => {
   e.target.value = formatado;
 });
 
-inputCpf.addEventListener('input', (e) => {
-  let valor = e.target.value.replace(/\D/g, '');
-  valor = valor.slice(0, 11);
-
-  let formatado = '';
-  if (valor.length > 0) {
-    formatado = valor.slice(0, 3);
-  }
-  if (valor.length > 3) {
-    formatado += '.' + valor.slice(3, 6);
-  }
-  if (valor.length > 6) {
-    formatado += '.' + valor.slice(6, 9);
-  }
-  if (valor.length > 9) {
-    formatado += '-' + valor.slice(9, 11);
-  }
-
-  e.target.value = formatado;
-});
-
+// ===== Validações =====
 function validarNome(nome) {
   const partes = nome.trim().split(/\s+/);
   return partes.length >= 2 && partes.every(p => p.length >= 2);
@@ -65,32 +48,15 @@ function validarTelefone(telefone) {
   return semPais.length === 11;
 }
 
-function validarCpf(cpf) {
-  const numeros = cpf.replace(/\D/g, '');
-
-  if (numeros.length !== 11) return false;
-
-  if (/^(\d)\1{10}$/.test(numeros)) return false;
-
-  let soma = 0;
-  for (let i = 0; i < 9; i++) {
-    soma += parseInt(numeros[i]) * (10 - i);
-  }
-  let resto = (soma * 10) % 11;
-  if (resto === 10 || resto === 11) resto = 0;
-  if (resto !== parseInt(numeros[9])) return false;
-
-  soma = 0;
-  for (let i = 0; i < 10; i++) {
-    soma += parseInt(numeros[i]) * (11 - i);
-  }
-  resto = (soma * 10) % 11;
-  if (resto === 10 || resto === 11) resto = 0;
-  if (resto !== parseInt(numeros[10])) return false;
-
-  return true;
+function validarSenha(senha) {
+  return senha.length >= 8;
 }
 
+function validarConfirmacao(confirmacao) {
+  return confirmacao !== '' && confirmacao === inputSenha.value;
+}
+
+// ===== Feedback visual =====
 function marcarValido(input) {
   input.classList.remove('invalido');
   input.classList.add('valido');
@@ -102,54 +68,82 @@ function marcarInvalido(input) {
 }
 
 function limparFeedback(input) {
-  input.classList.remove('valido', 'invalido');
+  input.classList.remove('valido', 'invalido', 'input-validation-error');
+
+  // some com a mensagem de erro que veio do servidor para esse campo
+  const erroServidor = input.parentElement.querySelector(`[data-valmsg-for="${input.name}"]`);
+  if (erroServidor) {
+    erroServidor.textContent = '';
+  }
 }
 
-inputNome.addEventListener('blur', () => {
-  if (inputNome.value.trim() === '') {
-    limparFeedback(inputNome);
+function avaliarConfirmacao() {
+  if (inputConfirmar.value === '') {
+    limparFeedback(inputConfirmar);
+    msgConfirmar.classList.remove('visivel');
     return;
   }
-  validarNome(inputNome.value) ? marcarValido(inputNome) : marcarInvalido(inputNome);
-});
 
-inputEmail.addEventListener('blur', () => {
-  if (inputEmail.value.trim() === '') {
-    limparFeedback(inputEmail);
-    return;
+  if (validarConfirmacao(inputConfirmar.value)) {
+    marcarValido(inputConfirmar);
+    msgConfirmar.classList.remove('visivel');
+  } else {
+    marcarInvalido(inputConfirmar);
+    msgConfirmar.classList.add('visivel');
   }
-  validarEmail(inputEmail.value) ? marcarValido(inputEmail) : marcarInvalido(inputEmail);
-});
+}
 
-inputTelefone.addEventListener('blur', () => {
-  if (inputTelefone.value.trim() === '') {
-    limparFeedback(inputTelefone);
-    return;
-  }
-  validarTelefone(inputTelefone.value) ? marcarValido(inputTelefone) : marcarInvalido(inputTelefone);
-});
+// ===== Campos: validação ao sair do campo e ao digitar =====
+const campos = [
+  { input: inputNome, validar: validarNome },
+  { input: inputEmail, validar: validarEmail },
+  { input: inputTelefone, validar: validarTelefone },
+  { input: inputSenha, validar: validarSenha }
+];
 
-inputCpf.addEventListener('blur', () => {
-  if (inputCpf.value.trim() === '') {
-    limparFeedback(inputCpf);
-    return;
-  }
-  validarCpf(inputCpf.value) ? marcarValido(inputCpf) : marcarInvalido(inputCpf);
-});
+campos.forEach(({ input, validar }) => {
+  input.addEventListener('blur', () => {
+    if (input.value.trim() === '') {
+      limparFeedback(input);
+    } else {
+      validar(input.value) ? marcarValido(input) : marcarInvalido(input);
+    }
+    atualizarBotao();
+  });
 
-[inputNome, inputEmail, inputTelefone, inputCpf].forEach(input => {
   input.addEventListener('input', () => {
     limparFeedback(input);
     atualizarBotao();
   });
 });
 
+// Se a senha mudar depois de a confirmação já ter sido digitada, reavalia a confirmação
+inputSenha.addEventListener('input', () => {
+  if (inputConfirmar.value !== '') {
+    avaliarConfirmacao();
+  }
+  atualizarBotao();
+});
+
+inputConfirmar.addEventListener('blur', () => {
+  avaliarConfirmacao();
+  atualizarBotao();
+});
+
+inputConfirmar.addEventListener('input', () => {
+  limparFeedback(inputConfirmar);
+  msgConfirmar.classList.remove('visivel');
+  atualizarBotao();
+});
+
+// ===== Botão =====
 function formEstaValido() {
   return (
     validarNome(inputNome.value) &&
     validarEmail(inputEmail.value) &&
     validarTelefone(inputTelefone.value) &&
-    validarCpf(inputCpf.value)
+    validarSenha(inputSenha.value) &&
+    validarConfirmacao(inputConfirmar.value)
   );
 }
 
@@ -163,44 +157,15 @@ function atualizarBotao() {
   }
 }
 
-[inputNome, inputEmail, inputTelefone, inputCpf].forEach(input => {
-  input.addEventListener('input', atualizarBotao);
-  input.addEventListener('blur', atualizarBotao);
-});
-
 atualizarBotao();
 
+// ===== Envio =====
+// Se algo estiver inválido, bloqueia o envio.
+// Se estiver tudo certo, NÃO usamos preventDefault: o formulário é enviado
+// por POST para a Controller (antes os dados iam para o localStorage).
 form.addEventListener('submit', (e) => {
-  e.preventDefault();
-
   if (!formEstaValido()) {
+    e.preventDefault();
     alert('Por favor, preencha todos os campos corretamente.');
-    return;
   }
-
-  const usuario = {
-    nome: inputNome.value.trim(),
-    email: inputEmail.value.trim(),
-    telefone: inputTelefone.value,
-    cpf: inputCpf.value,
-    criadoEm: new Date().toISOString()
-  };
-
-  const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
-  usuarios.push(usuario);
-  localStorage.setItem('usuarios', JSON.stringify(usuarios));
-
-  botao.textContent = 'CADASTRANDO...';
-  botao.disabled = true;
-
-  setTimeout(() => {
-    botao.textContent = '✓ CADASTRADO';
-
-    setTimeout(() => {
-     window.location.href = '../../biblioteca/biblioteca.html';  
-    }, 1000);
-  }, 800);
-
-  console.log('Usuário cadastrado:', usuario);
-  console.log('Todos os usuários:', usuarios);
 });
