@@ -1,0 +1,192 @@
+/* Escopo: tudo dentro de .playlist-page para não conflitar com o resto do site */
+
+.playlist-page {
+  --bg: #0a1a1d;
+  --surface: #0f2326;
+  --surface-border: #1d3a3e;
+  --line: #3b5558;
+  --text: #ffffff;
+  --text-muted: #d6e2e3;
+  --green: #3fbf5f;
+
+  font-family: "Baloo 2", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  min-height: 100vh;
+}
+
+.playlist-page *,
+.playlist-page *::before,
+.playlist-page *::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a1a1d;
+}
+
+/* ===== Cabeçalho ===== */
+.playlist-header {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.playlist-cover {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.playlist-cover img {
+  display: block;
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+}
+
+.playlist-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-label {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.playlist-title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+}
+
+.playlist-meta {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ===== Botão play ===== */
+.btn-play {
+  margin: 16px 0 0 10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  color: var(--green);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-play:hover {
+  transform: scale(1.07);
+  background: #14303a;
+}
+
+.btn-play .fa-play {
+  margin-left: 3px; 
+}
+
+/* ===== Lista de músicas ===== */
+.tracks {
+  margin-top: 18px;
+}
+
+.tracks-head,
+.track {
+  display: grid;
+  grid-template-columns: 40px 2fr 1.5fr 1.5fr 1fr 60px;
+  align-items: center;
+  text-align: center;
+}
+
+.tracks-head {
+  font-size: 0.62rem;
+  padding: 0 18px 4px;
+}
+
+.tracks-list {
+  list-style: none;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  padding: 4px 18px 6px;
+}
+
+.track {
+  font-size: 0.62rem;
+  height: 26px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.track:last-child {
+  border-bottom: none;
+}
+
+.track:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.track.is-active .track-title {
+  color: var(--green);
+}
+
+.btn-like {
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.btn-like:hover {
+  transform: scale(1.2);
+}
+
+.btn-like.is-off {
+  color: var(--text-muted);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 640px) {
+  .playlist-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .playlist-title {
+    font-size: 2.2rem;
+  }
+
+  .tracks-head,
+  .track {
+    grid-template-columns: 28px 2fr 1.5fr 1fr 40px;
+  }
+
+  .tracks-head > :nth-child(4),
+  .track > :nth-child(4) {
+    display: none;
+  }
+}
