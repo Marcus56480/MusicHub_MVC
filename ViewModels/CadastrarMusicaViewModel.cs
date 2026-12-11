@@ -35,5 +35,6 @@ namespace Musichub_MVC.ViewModels
 
         [Required(ErrorMessage = "Informe o gênero da música.")]
         public string genero { get; set; } = string.Empty;
+
     }
 }

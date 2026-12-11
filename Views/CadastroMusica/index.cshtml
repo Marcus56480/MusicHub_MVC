@@ -34,10 +34,10 @@
                 <a asp-controller="CadastroMusica" asp-action="Index" class="menu-item ativo">
                     <i class="fa-solid fa-headphones"></i> Cadastrar Música
                 </a>
-                <a href="#" class="menu-item">
+                <a asp-controller="Usuario" asp-action="Cadastrar" class="menu-item">
                     <i class="fa-solid fa-user-plus"></i> Cadastrar Usuário
                 </a>
-                <a href="#" class="menu-item">
+                <a asp-controller="Usuario" asp-action="Index" class="menu-item">
                     <i class="fa-solid fa-user-group"></i> Listar Usuários
                 </a>
             </nav>
@@ -142,5 +142,11 @@
     </script>
 
 </body>
+
+<style>
+    .cabecalho {
+        display: none;
+    }
+</style>
 
 </html>
