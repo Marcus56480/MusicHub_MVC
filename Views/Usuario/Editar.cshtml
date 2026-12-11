@@ -11,6 +11,12 @@
     <link rel="stylesheet" href="~/css/editar-perfil.css" asp-append-version="true" />
 }
 
+<div class="perfil-decoracao" aria-hidden="true">
+    <span class="forma forma-circulo"></span>
+    <span class="forma forma-triangulo"></span>
+    <span class="forma forma-quadrado"></span>
+</div>
+
 <header class="perfil-cabecalho">
     <h1>Editar perfil</h1>
     <p>Atualize as informações</p>
@@ -23,9 +29,19 @@
 
 <section class="perfil-card">
 
-    <label class="perfil-avatar" for="Foto" title="Clique para trocar sua foto">
-        <img src="@foto" alt="Foto de perfil" id="foto-preview" />
-    </label>
+    <div class="perfil-avatar-area">
+        <label class="perfil-avatar" for="Foto" title="Clique para trocar sua foto">
+            <img src="@foto" alt="Foto de perfil" id="foto-preview" />
+            <span class="perfil-avatar-texto">Trocar foto</span>
+        </label>
+
+        <button type="button" class="perfil-avatar-camera" id="btn-foto" aria-label="Trocar foto de perfil">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+            </svg>
+        </button>
+    </div>
     <input asp-for="Foto" type="file" accept="image/*" form="form-editar" hidden />
     <span asp-validation-for="Foto" class="perfil-erro perfil-erro-foto"></span>
 
@@ -55,26 +71,50 @@
 
         <div class="perfil-campo">
             <label asp-for="Telefone">Celular</label>
-            <input asp-for="Telefone" type="tel" placeholder="celular" autocomplete="tel" />
+            <input asp-for="Telefone" type="tel" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000" autocomplete="tel" />
             <span asp-validation-for="Telefone" class="perfil-erro"></span>
         </div>
 
         <div class="perfil-campo">
             <label asp-for="Senha">Nova senha</label>
-            <input asp-for="Senha" type="password" placeholder="nova senha" autocomplete="new-password" />
+            <div class="perfil-senha">
+                <input asp-for="Senha" type="password" placeholder="nova senha" autocomplete="new-password" />
+                <button type="button" class="perfil-senha-toggle" aria-label="Mostrar senha" aria-pressed="false">
+                <span class="perfil-senha-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                        <line class="linha-cortada" x1="3" y1="3" x2="21" y2="21" />
+                    </svg>
+                </span>
+                </button>
+            </div>
             <span asp-validation-for="Senha" class="perfil-erro"></span>
         </div>
 
         <div class="perfil-campo">
             <label asp-for="ConfirmarSenha">Confirme sua senha</label>
-            <input asp-for="ConfirmarSenha" type="password" placeholder="confirme sua senha" autocomplete="new-password" />
+            <div class="perfil-senha">
+                <input asp-for="ConfirmarSenha" type="password" placeholder="confirme sua senha" autocomplete="new-password" />
+                <button type="button" class="perfil-senha-toggle" aria-label="Mostrar senha" aria-pressed="false">
+                <span class="perfil-senha-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                        <line class="linha-cortada" x1="3" y1="3" x2="21" y2="21" />
+                    </svg>
+                </span>
+                </button>
+            </div>
             <span asp-validation-for="ConfirmarSenha" class="perfil-erro"></span>
         </div>
     </form>
 </section>
 
 <div class="perfil-acoes">
-    <button type="submit" form="form-editar" class="perfil-btn-salvar">Salvar</button>
+    <button type="submit" form="form-editar" class="perfil-btn-salvar" id="btn-salvar">
+        <span class="perfil-btn-texto">Salvar</span>
+    </button>
 </div>
 
 @section Scripts {
@@ -86,6 +126,56 @@
             if (arquivo) {
                 document.getElementById("foto-preview").src = URL.createObjectURL(arquivo);
             }
+        });
+        document.getElementById("btn-foto").addEventListener("click", function () {
+            document.getElementById("Foto").click();
+        });
+        const formEditar = document.getElementById("form-editar");
+        const btnSalvar = document.getElementById("btn-salvar");
+
+        formEditar.addEventListener("submit", function () {
+            if (window.jQuery && !window.jQuery(formEditar).valid()) return;
+
+            btnSalvar.disabled = true;
+            btnSalvar.classList.add("carregando");
+            btnSalvar.querySelector(".perfil-btn-texto").textContent = "Salvando...";
+        });
+
+        window.addEventListener("pageshow", function () {
+            btnSalvar.disabled = false;
+            btnSalvar.classList.remove("carregando");
+            btnSalvar.querySelector(".perfil-btn-texto").textContent = "Salvar";
+        });
+
+        const mensagem = document.querySelector(".perfil-sucesso");
+        if (mensagem) {
+            setTimeout(function () { mensagem.classList.add("some"); }, 5000);
+        }
+        const campoTelefone = document.getElementById("Telefone");
+
+        function formatarTelefone(valor) {
+            const d = valor.replace(/\D/g, "").slice(0, 11);
+            if (d.length > 10) return d.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+            if (d.length > 6)  return d.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+            if (d.length > 2)  return d.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+            return d.length ? "(" + d : "";
+        }
+
+        campoTelefone.value = formatarTelefone(campoTelefone.value);
+        campoTelefone.addEventListener("input", function () {
+            this.value = formatarTelefone(this.value);
+        });
+        document.querySelectorAll(".perfil-senha-toggle").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                const caixa = botao.closest(".perfil-senha");
+                const campo = caixa.querySelector("input");
+                const mostrar = campo.type === "password";
+
+                campo.type = mostrar ? "text" : "password";
+                caixa.classList.toggle("visivel", mostrar);
+                botao.setAttribute("aria-pressed", mostrar);
+                botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
+            });
         });
     </script>
 }

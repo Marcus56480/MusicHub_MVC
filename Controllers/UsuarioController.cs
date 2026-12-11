@@ -30,6 +30,7 @@ namespace Musichub_MVC.Controllers
         {
             var consulta = _context.Usuario
                 .AsQueryable();
+
             if (!string.IsNullOrWhiteSpace(Busca))
             {
                 consulta = consulta.Where(u =>
@@ -112,6 +113,17 @@ namespace Musichub_MVC.Controllers
 
                 return View(model);
             }
+            var telefone = new string(model.Telefone.Where(char.IsDigit).ToArray());
+
+            if (telefone.Length is not (10 or 11))
+            {
+                ModelState.AddModelError(nameof(model.Telefone),
+                    "Informe um celular válido com DDD.");
+
+                return View(model);
+            }
+            string? fotoAntiga = null;
+
             if (model.Foto is { Length: > 0 })
             {
                 var extensoes = new[] { ".jpg", ".jpeg", ".png", ".webp" };
@@ -135,20 +147,51 @@ namespace Musichub_MVC.Controllers
                     await model.Foto.CopyToAsync(stream);
                 }
 
+                fotoAntiga = usuario.CaminhoFoto;
                 usuario.CaminhoFoto = $"uploads/usuarios/{nomeArquivo}";
             }
             if (!string.IsNullOrWhiteSpace(model.Senha))
             {
                 usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
             }
+
+            // Atualizar os dados
             usuario.Nome = model.Nome;
             usuario.Email = model.Email;
-            usuario.Telefone = model.Telefone;
+            usuario.Telefone = telefone;
 
             await _context.SaveChangesAsync();
+            ApagarFoto(fotoAntiga);
 
-            TempData["Sucesso"] = "Perfil atualizado com sucesso!"; 
+            TempData["Sucesso"] = "Perfil atualizado com sucesso!";
             return RedirectToAction(nameof(Editar), new { id = usuario.Id_Usuario });
+        }
+
+        private void ApagarFoto(string? caminhoRelativo)
+        {
+            if (string.IsNullOrWhiteSpace(caminhoRelativo))
+                return;
+
+            try
+            {
+                var pastaUploads = Path.GetFullPath(
+                    Path.Combine(_environment.WebRootPath, "uploads", "usuarios"));
+
+                var arquivo = Path.GetFullPath(
+                    Path.Combine(_environment.WebRootPath,
+                        caminhoRelativo.TrimStart('/', '\\')));
+
+        
+                if (arquivo.StartsWith(pastaUploads + Path.DirectorySeparatorChar)
+                    && System.IO.File.Exists(arquivo))
+                {
+                    System.IO.File.Delete(arquivo);
+                }
+            }
+            catch (IOException)
+            {
+                // Ignora erros de I/O (arquivo em uso, etc.)
+            }
         }
         [HttpPost]
         [ValidateAntiForgeryToken]

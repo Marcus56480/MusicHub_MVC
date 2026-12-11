@@ -1,7 +1,10 @@
 @{
     var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
     var acaoAtual = ViewContext.RouteData.Values["action"]?.ToString();
+
     bool emPerfil = controllerAtual == "Usuario" && acaoAtual == "Editar";
+    bool emMusicas = controllerAtual == "Musica";
+    bool emFavoritos = controllerAtual == "Favorito";
 }
 
 <aside class="menu-lateral">
@@ -11,7 +14,6 @@
     </div>
 
     <nav class="navegacao-menu">
-
         <a asp-controller="Usuario"
            asp-action="Editar"
            asp-route-id="1"
@@ -19,12 +21,15 @@
             <span class="icone-menu">♟</span>
             <span>PERFIL</span>
         </a>
-        <a href="#" class="item-menu">
+        <a asp-controller="Musica"
+           asp-action="Index"
+           class="item-menu @(emMusicas ? "ativo" : "")">
             <span class="icone-menu">♫</span>
             <span>MÚSICAS DISPONÍVEIS</span>
         </a>
-
-        <a href="#" class="item-menu">
+        <a asp-controller="Favorito"
+           asp-action="Index"
+           class="item-menu @(emFavoritos ? "ativo" : "")">
             <span class="icone-menu">♡</span>
             <span>FAVORITOS</span>
         </a>
