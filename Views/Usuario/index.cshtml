@@ -1,14 +1,57 @@
-
-
-
-
-
 @model List<Musichub_MVC.Models.Usuario>
 
 @{
     ViewData["Title"] = "Usuários";
 }
 
+<h1 class="mb-3">Usuários</h1>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["Sucesso"]</div>
+}
+
+@if (TempData["Erro"] != null)
+{
+    <div class="alert alert-danger">@TempData["Erro"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Nenhum usuário cadastrado.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Cadastro</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.Nome</td>
+                    <td>@usuario.Email</td>
+                    <td>@usuario.Telefone</td>
+                    <td>@(usuario.DataCadastro?.ToString("dd/MM/yyyy") ?? "-")</td>
+                    <td class="text-end">
+                        @* formulário POST: o asp-action já gera o token anti-falsificação sozinho *@
+                        <form asp-controller="Usuario" asp-action="Excluir" asp-route-id="@usuario.Id_Usuario" method="post"
+                              onsubmit="return confirm('Tem certeza que deseja excluir este usuário?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 <section class="conteudo-listagem">
 
     <div class="cabecalho-listagem">

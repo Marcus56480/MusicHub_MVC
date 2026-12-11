@@ -6,6 +6,33 @@
     box-sizing: border-box;
 }
 
+:root {
+    --preto: #07181D;
+    --verde-escuro: #102F1A;
+    --fundo-pagina: #18552C;
+    --verde-claro: #43A663;
+    --verde-agua: #58CF92;
+    --verde-acizentado: #A3BEAE;
+    --branco: #FFFFFF;
+    --texto: #000000;
+    --bordas: #aaaaaa4d;
+    --gradiente: linear-gradient(180deg, rgba(24, 85, 44, 1) 49%, rgba(53, 187, 97, 1) 100%);
+    --menu-gradiente: #18552C;
+    --botao-gradiente: #43A663;
+    --btn-gradiente: linear-gradient(180deg, rgba(67, 166, 99, 1) 12%, rgba(88, 207, 146, 1) 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+    
+}
+
+body {
+    font-family: "Baloo 2";
+    background-color: var(--branco);
+    color: var(--texto);
+}
+
 .cabecalho {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

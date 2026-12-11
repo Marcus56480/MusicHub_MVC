@@ -1,0 +1,375 @@
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.conteudo {
+    --margem-lateral: 5%;
+    --altura-campo: 52px;
+    --largura-card: clamp(480px, 32vw, 620px);
+    --largura-apresentacao: clamp(480px, 38vw, 720px);
+
+    background-image: url(../imgs/Fundo-Login.svg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    flex: 1;
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+
+    padding: 40px var(--margem-lateral);
+
+    font-family: 'Baloo 2', cursive;
+}
+
+.conteudo button,
+.conteudo input {
+    font-family: inherit;
+}
+
+.Apresentacao-login {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 100%;
+    max-width: var(--largura-apresentacao);
+}
+
+.Apresentacao-login > img {
+    width: 90%;
+    max-width: 560px;
+    height: auto;
+}
+
+.Apresentacao-login h1 {
+    font-size: clamp(1.9rem, 2.2vw, 2.75rem);
+    line-height: 1.2;
+}
+
+.Apresentacao-login p {
+    font-size: clamp(1.05rem, 1.1vw, 1.3rem);
+}
+
+.premium {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    width: 220px;
+    height: 56px;
+    margin-top: 24px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--verde-claro);
+    color: var(--branco);
+
+    font-size: 1.3em;
+    font-weight: 400;
+
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.premium:hover {
+    cursor: pointer;
+    background-color: var(--fundo-pagina);
+    transform: translateY(-3px);
+}
+
+.premium img {
+    width: 32px;
+    height: 32px;
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #f1f1f1;
+
+    width: 100%;
+    max-width: var(--largura-card);
+
+    border-radius: 30px;
+    padding: 26px 55px;
+
+    gap: 15px;
+}
+
+.img-cabecalho {
+    display: flex;
+    justify-content: center;
+}
+
+.img-cabecalho img {
+    width: 110px;
+    height: auto;
+}
+
+.categorias-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.categorias-login button {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    background-color: var(--branco);
+    color: var(--preto);
+
+    border: 1px solid var(--preto);
+    border-radius: 10px;
+
+    padding: 11px 12px;
+    font-size: 1.05em;
+    cursor: pointer;
+
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.categorias-login button:hover {
+    background-color: var(--branco);
+    color: var(--verde-claro);
+    transform: translateY(-3px);
+}
+
+.categorias-login button img {
+    width: 24px;
+    height: 24px;
+}
+
+.categorias-login button.active {
+    background-color: var(--branco) !important;
+    color: var(--verde-claro) !important;
+    border: 1px solid var(--verde-claro) !important;
+}
+
+.campo-login {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.caixas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    color: var(--preto);
+    font-size: 1.05em;
+    font-weight: 700;
+}
+
+.campo input {
+    width: 100%;
+    height: var(--altura-campo);
+    padding: 0 20px;
+
+    border: 1px solid var(--preto);
+    border-radius: 10px;
+
+    background-color: var(--branco);
+
+    font-size: 1.05em;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(67, 166, 99, 0.25);
+}
+
+.campo input::placeholder {
+    color: #00000050;
+    font-style: italic;
+    font-family: 'Baloo 2';
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.erro,
+.erro-geral {
+    color: #c0392b;
+    font-size: 0.9em;
+}
+
+.erro-geral ul {
+    list-style: none;
+}
+
+.abaixo-senha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+.lembrar-senha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1em;
+    font-weight: 400;
+}
+
+.lembrar-senha input[type="checkbox"] {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+
+    border: 1px solid var(--preto);
+    border-radius: 5px;
+    background-color: var(--branco);
+
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+
+    transition: 300ms;
+}
+
+.lembrar-senha input[type="checkbox"]:checked {
+    background-color: var(--verde-claro);
+}
+
+.campo-login a {
+    color: var(--verde-claro);
+    text-decoration: none;
+    font-size: 1em;
+    font-weight: 400;
+    text-align: right;
+}
+
+.botao-entrar {
+    width: 100%;
+    height: var(--altura-campo);
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--verde-claro);
+    color: var(--branco);
+
+    font-size: 1.25em;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.botao-entrar:hover {
+    cursor: pointer;
+    background-color: var(--fundo-pagina);
+    transform: translateY(-3px);
+}
+
+.ou {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+}
+
+.botao-google {
+    width: 100%;
+    height: var(--altura-campo);
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--branco);
+    color: var(--preto);
+
+    font-size: 1.25em;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    transition: transform 0.2s;
+
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.botao-google:hover {
+    cursor: pointer;
+    transform: translateY(-3px);
+}
+
+.botao-google img {
+    width: 30px;
+    height: 30px;
+}
+
+@media (max-width: 900px) {
+    .conteudo {
+        flex-direction: column;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .login {
+        padding: 25px 25px;
+    }
+}
+
+.campo-senha input {
+    padding-right: 56px;
+}
+
+.botao-olho {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+    border: none;
+    background: transparent;
+
+    color: #00000080;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.botao-olho:hover {
+    color: var(--verde-claro);
+}
+
+.botao-olho .oculto {
+    display: none;
+}
