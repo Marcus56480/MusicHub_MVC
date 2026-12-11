@@ -1,11 +1,15 @@
-/* Tela: Editar perfil
-   Usa as variáveis definidas em global.css (--btn-gradiente, --verde-agua etc.) */
-
-/* O menu lateral é fixo (250px), então o conteúdo precisa de margem */
 .conteudo-principal {
-    margin-left: 250px;
-    min-height: 100vh;
     padding: 40px 50px 50px;
+}
+
+.perfil-sucesso {
+    max-width: 760px;
+    margin: 24px auto 0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #e1f7e9;
+    color: #168653;
+    font-weight: 600;
 }
 
 .perfil-cabecalho h1 {
@@ -20,7 +24,6 @@
     color: #222;
 }
 
-/* ---------- Card ---------- */
 .perfil-card {
     max-width: 760px;
     margin: 45px auto 0;
@@ -31,9 +34,24 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }
 
-/* ---------- Avatar ---------- */
+.perfil-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 170px;
+    left: 50%;
+    width: 380px;
+    aspect-ratio: 505 / 543;
+    transform: translateX(-58%);
+    background: url("../imgs/marca-dagua.svg") no-repeat center / contain;
+    pointer-events: none;
+}
+
 .perfil-avatar {
     width: 150px;
     height: 150px;
@@ -58,8 +76,6 @@
 .perfil-avatar:focus-within {
     border-style: solid;
 }
-
-/* ---------- Formulário ---------- */
 .perfil-form {
     width: 100%;
     max-width: 420px;
@@ -119,7 +135,6 @@
     margin-bottom: 20px;
 }
 
-/* ---------- Botão salvar (fora do card) ---------- */
 .perfil-acoes {
     display: flex;
     justify-content: center;
@@ -152,10 +167,8 @@
     outline-offset: 3px;
 }
 
-/* ---------- Responsivo (menu vira topo abaixo de 1100px) ---------- */
 @media (max-width: 1100px) {
     .conteudo-principal {
-        margin-left: 0;
         padding: 30px 20px 40px;
     }
 }

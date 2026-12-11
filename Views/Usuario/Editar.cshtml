@@ -4,7 +4,7 @@
     ViewData["Title"] = "Editar perfil";
     var foto = string.IsNullOrWhiteSpace(Model.CaminhoFoto)
         ? Url.Content("~/imgs/Usuario-foto.svg")
-        : Model.CaminhoFoto;
+        : Url.Content("~/" + Model.CaminhoFoto.TrimStart('/'));
 }
 
 @section Styles {
@@ -15,6 +15,11 @@
     <h1>Editar perfil</h1>
     <p>Atualize as informações</p>
 </header>
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="perfil-sucesso" role="status">@TempData["Sucesso"]</div>
+}
 
 <section class="perfil-card">
 

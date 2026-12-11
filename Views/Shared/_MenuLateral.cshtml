@@ -1,7 +1,13 @@
+@{
+    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var acaoAtual = ViewContext.RouteData.Values["action"]?.ToString();
+    bool emPerfil = controllerAtual == "Usuario" && acaoAtual == "Editar";
+}
+
 <aside class="menu-lateral">
 
     <div class="logo-menu">
-        <h2>Music<span>Hub</span></h2>
+        <img src="~/imgs/logo-musichub.png" alt="MusicHub" />
     </div>
 
     <nav class="navegacao-menu">
@@ -9,11 +15,10 @@
         <a asp-controller="Usuario"
            asp-action="Editar"
            asp-route-id="1"
-           class="item-menu ativo">
+           class="item-menu @(emPerfil ? "ativo" : "")">
             <span class="icone-menu">♟</span>
             <span>PERFIL</span>
         </a>
-
         <a href="#" class="item-menu">
             <span class="icone-menu">♫</span>
             <span>MÚSICAS DISPONÍVEIS</span>

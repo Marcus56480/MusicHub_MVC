@@ -1,3 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+:root {
+    --preto: #07181D;
+    --verde-escuro: #102F1A;
+    --fundo-pagina: #18552C;
+    --verde-claro: #43A663;
+    --verde-agua: #58CF92;
+    --verde-acizentado: #A3BEAE;
+    --branco: #FFFFFF;
+    --texto: #000000;
+    --bordas: #aaaaaa4d;
+    --gradiente: linear-gradient(180deg, rgba(24, 85, 44, 1) 49%, rgba(53, 187, 97, 1) 100%);
+    --menu-gradiente: #18552C;
+    --botao-gradiente: #43A663;
+    --btn-gradiente: linear-gradient(180deg, rgba(67, 166, 99, 1) 12%, rgba(88, 207, 146, 1) 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Baloo 2", sans-serif;
+    background-color: var(--branco);
+    color: var(--texto);
+}
+
 .cabecalho {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -14,7 +48,7 @@
     justify-self: end;
     align-items: center;
     gap: 24px;
-    font-family: "baloo 2";
+    font-family: "Baloo 2", sans-serif;
     font-size: 1.2em;
     text-transform: uppercase;
 }
@@ -22,7 +56,7 @@
 .cabecalho .navegacao a {
     color: var(--branco);
     text-decoration: none;
-        transition: 200ms;
+    transition: 200ms;
 }
 
 .cabecalho a:hover {
@@ -79,53 +113,11 @@
     color: var(--verde-agua);
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-* {
-    padding: 0px;
-    margin: 0px;
-    box-sizing: border-box;
-}
-
-:root {
-    --preto: #07181D;
-    --verde-escuro: #102F1A;
-    --fundo-pagina: #18552C;
-    --verde-claro: #43A663;
-    --verde-agua: #58CF92;
-    --verde-acizentado: #A3BEAE;
-    --branco: #FFFFFF;
-    --texto: #000000;
-    --bordas: #aaaaaa4d;
-    --gradiente: linear-gradient(180deg, rgba(24, 85, 44, 1) 49%, rgba(53, 187, 97, 1) 100%);
-    --menu-gradiente: #18552C;
-    --botao-gradiente: #43A663;
-    --btn-gradiente: linear-gradient(180deg, rgba(67, 166, 99, 1) 12%, rgba(88, 207, 146, 1) 100%);
-}
-
-html {
-    scroll-behavior: smooth;
-    
-}
-
-body {
-    font-family: "Baloo 2";
-    background-color: var(--branco);
-    color: var(--texto);
-}
-
-/* Página */
 .pagina-perfil {
     display: grid;
     grid-template-columns: auto 1fr;
 }
-
-
-
-
-/* menu-lateral */
 .menu-lateral {
-
     background: var(--menu-gradiente);
     background: var(--gradiente);
 
@@ -141,21 +133,15 @@ body {
 
 .menu-lateral a {
     color: var(--branco);
-
-
 }
 
 .menu-lateral a:hover {
     color: var(--cor-destaque);
     padding-bottom: 10px;
     border-bottom: 4px solid var(--verde-claro);
-
-
 }
 
-/* menu-navegação */
 .menu-navegacao {
-
     margin-top: 100px;
     display: flex;
     flex-direction: column;
@@ -185,7 +171,6 @@ body {
 .item-menu i {
     width: 30px;
     font-size: 1.5em;
-
 }
 
 .item-menu:hover {
@@ -194,7 +179,6 @@ body {
     border-bottom: 4px solid var(--verde-claro);
 }
 
-/* Botão voltar */
 .botao-voltar {
     color: var(--branco);
 }
@@ -203,12 +187,8 @@ body {
     color: var(--cor-destaque);
     padding-bottom: 10px;
     border-bottom: 4px solid var(--verde-escuro);
-
 }
 
-
-
-/* Botao-sair */
 .botao-sair {
     display: flex;
     align-items: center;

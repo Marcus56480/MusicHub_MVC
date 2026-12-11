@@ -20,7 +20,6 @@
         #ffffff;
 }
 
-/* Formas decorativas */
 .conteudo-listagem::before {
     content: "";
     position: absolute;
@@ -45,10 +44,6 @@
     pointer-events: none;
 }
 
-/* ================================
-   CABEÇALHO
-================================ */
-
 .cabecalho-pagina {
     position: relative;
     z-index: 1;
@@ -67,10 +62,6 @@
     font-size: 15px;
 }
 
-/* ================================
-   CARD PRINCIPAL
-================================ */
-
 .card-listagem {
     position: relative;
     z-index: 1;
@@ -81,10 +72,6 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
     overflow-x: auto;
 }
-
-/* ================================
-   CABEÇALHO DAS COLUNAS
-================================ */
 
 .cabecalho-lista,
 .usuario {
@@ -107,10 +94,6 @@
     text-transform: uppercase;
 }
 
-/* ================================
-   USUÁRIOS
-================================ */
-
 .usuario {
     padding: 19px 10px;
     border-bottom: 1px solid #edf0ee;
@@ -127,7 +110,6 @@
     overflow-wrap: anywhere;
 }
 
-/* Identificação */
 
 .identificacao-usuario {
     display: flex;
@@ -165,10 +147,6 @@
     font-size: 14px;
 }
 
-/* ================================
-   STATUS
-================================ */
-
 .area-status {
     display: flex;
     align-items: center;
@@ -190,10 +168,6 @@
     background: #fde9e9;
     color: #c34545;
 }
-
-/* ================================
-   BOTÕES DE AÇÃO
-================================ */
 
 .acoes-usuario {
     display: flex;
@@ -241,10 +215,6 @@
     cursor: not-allowed;
 }
 
-/* ================================
-   MENSAGENS
-================================ */
-
 .mensagem-vazia {
     text-align: center;
     padding: 35px;
@@ -267,10 +237,6 @@
     background: #fde9e9;
     color: #c34545;
 }
-
-/* ================================
-   PAGINAÇÃO
-================================ */
 
 .paginacao {
     display: flex;
@@ -300,9 +266,6 @@
     background: #bcebd0;
 }
 
-/* ================================
-   RESPONSIVIDADE
-================================ */
 
 @media (max-width: 1100px) {
     .conteudo-listagem {
