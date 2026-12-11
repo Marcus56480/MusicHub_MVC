@@ -111,10 +111,6 @@ public partial class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Musica_Artista");
 
-            entity.HasOne(d => d.Id_GeneroNavigation).WithMany(p => p.Musica)
-                .HasForeignKey(d => d.Id_Genero)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Musica_Genero");
         });
 
         modelBuilder.Entity<Ouvinte>(entity =>

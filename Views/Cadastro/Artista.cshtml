@@ -1,0 +1,66 @@
+@model Musichub_MVC.ViewModels.CadastroArtistaViewModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "Cadastro de artista";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastro.css" asp-append-version="true" />
+}
+
+<div class="cadastro-pagina">
+    <div class="cadastro-conteudo">
+
+        <!-- Lado esquerdo: formulário -->
+        <section class="form-card">
+            <div class="logo-topo">
+                <img src="~/imgs/logo.cadastro.svg" alt="Music Hub" />
+            </div>
+
+            <h1>CADASTRO DE ARTISTA</h1>
+
+            <form id="form-cadastro" method="post" asp-controller="Cadastro" asp-action="Artista">
+                <div asp-validation-summary="ModelOnly" class="erro-geral"></div>
+
+                <label for="nome">NOME COMPLETO</label>
+                <input asp-for="Nome" id="nome" type="text" placeholder="Digite seu Nome" maxlength="50" autocomplete="name" required />
+                <span asp-validation-for="Nome" class="erro-servidor"></span>
+
+                <label for="nomeArtistico">NOME DO ARTISTA / BANDA</label>
+                <input asp-for="NomeArtistico" id="nomeArtistico" type="text" placeholder="Como você quer ser conhecido" maxlength="100" autocomplete="off" required />
+                <span asp-validation-for="NomeArtistico" class="erro-servidor"></span>
+
+                <label for="email">E-mail</label>
+                <input asp-for="Email" id="email" type="email" placeholder="email@gmail.com" maxlength="100" autocomplete="email" required />
+                <span asp-validation-for="Email" class="erro-servidor"></span>
+
+                <label for="telefone">TELEFONE</label>
+                <input asp-for="Telefone" id="telefone" type="tel" placeholder="+55 (  ) _____-____" autocomplete="tel" required />
+                <span asp-validation-for="Telefone" class="erro-servidor"></span>
+
+                <label for="senha">SENHA</label>
+                <input asp-for="Senha" id="senha" type="password" placeholder="Mínimo de 8 caracteres" autocomplete="new-password" required />
+                <span asp-validation-for="Senha" class="erro-servidor"></span>
+
+                <label for="confirmarSenha">CONFIRMAR SENHA</label>
+                <input asp-for="ConfirmarSenha" id="confirmarSenha" type="password" placeholder="Digite a senha novamente" autocomplete="new-password" required />
+                <span id="msg-confirmar" class="msg-erro">As senhas não coincidem</span>
+                <span asp-validation-for="ConfirmarSenha" class="erro-servidor"></span>
+
+                <button type="submit">CONTINUAR</button>
+            </form>
+        </section>
+
+        <!-- Lado direito: apresentação -->
+        <section class="apresentacao">
+            <img src="~/imgs/IconeMusicHub_Transparente_vertical1.svg" alt="Music Hub" class="logo-lateral" />
+            <h2>Seja Bem Vindo, Artista!</h2>
+            <p>Crie sua conta de artista para levar a sua música ao MusicHub</p>
+        </section>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/cadastro.js" asp-append-version="true"></script>
+}

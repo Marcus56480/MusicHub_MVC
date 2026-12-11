@@ -1,3 +1,276 @@
+/* =====================================================================
+   Cadastro — carregado só nesta página, por cima do global.css.
+   Tudo é escopado em .cadastro-pagina para não mexer no header/footer.
+   ===================================================================== */
+
+/* O body vira uma coluna: header, área do cadastro (ocupa o que sobra), footer */
+body.pagina-login {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header e footer mantêm a altura própria; só a área do cadastro cresce */
+body.pagina-login > .cabecalho,
+body.pagina-login > .rodape {
+  flex-shrink: 0;
+}
+
+/* ===== Área entre o header e o footer ===== */
+.cadastro-pagina {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vh, 56px) clamp(16px, 4vw, 64px);
+  background:
+    url('../imgs/fundo-cadastro.svg') no-repeat center center / cover,
+    linear-gradient(135deg, #0d5c3f 0%, #0a4a32 100%);
+}
+
+.cadastro-pagina *,
+.cadastro-pagina *::before,
+.cadastro-pagina *::after {
+  box-sizing: border-box;
+}
+
+.cadastro-pagina h1,
+.cadastro-pagina h2,
+.cadastro-pagina p,
+.cadastro-pagina form {
+  margin: 0;
+}
+
+/* Duas colunas iguais: o card no centro da metade esquerda, o texto no centro da metade direita */
+.cadastro-conteudo {
+  width: 100%;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+/* ===== Card do formulário ===== */
+.cadastro-pagina .form-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.cadastro-pagina .logo-topo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.cadastro-pagina .logo-topo img {
+  width: 56px;
+}
+
+.cadastro-pagina .form-card h1 {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.cadastro-pagina form {
+  display: flex;
+  flex-direction: column;
+}
+
+.cadastro-pagina form label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #333;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.5px;
+}
+
+.cadastro-pagina form input {
+  padding: 10px 14px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 0 0 14px 0;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+.cadastro-pagina form input:focus {
+  border-color: #1ed760;
+  box-shadow: 0 0 0 3px rgba(30, 215, 96, 0.15);
+}
+
+.cadastro-pagina form input::placeholder {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.cadastro-pagina form button {
+  background: linear-gradient(135deg, var(--verde-claro), var(--verde-agua));
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+
+.cadastro-pagina form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(76, 175, 125, 0.4);
+}
+
+.cadastro-pagina form button:active {
+  transform: translateY(0);
+}
+
+/* ===== Lado direito ===== */
+.cadastro-pagina .apresentacao {
+  color: #fff;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cadastro-pagina .logo-lateral {
+  width: clamp(240px, 24vw, 380px);
+  margin: 0 0 28px 0;
+}
+
+.cadastro-pagina .apresentacao h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.cadastro-pagina .apresentacao p {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: #d4f5e3;
+}
+
+/* ===== Telas menores: uma coluna, card primeiro ===== */
+@media (max-width: 900px) {
+  .cadastro-conteudo {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cadastro-pagina .apresentacao {
+    align-items: center;
+    text-align: center;
+  }
+
+  .cadastro-pagina .logo-lateral {
+    width: 200px;
+    margin: 0 0 20px 0;
+  }
+
+  .cadastro-pagina .apresentacao h2 {
+    font-size: 28px;
+  }
+}
+
+/* ===== Feedback de validação (JS) ===== */
+.cadastro-pagina input.valido {
+  border-color: #4CAF7D !important;
+  box-shadow: 0 0 0 2px rgba(76, 175, 125, 0.15);
+}
+
+.cadastro-pagina input.invalido,
+.cadastro-pagina input.input-validation-error {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15);
+}
+
+.cadastro-pagina .msg-erro {
+  display: none;
+  color: #e74c3c;
+  font-size: 11px;
+  margin: -8px 0 12px 14px;
+}
+
+.cadastro-pagina .msg-erro.visivel {
+  display: block;
+}
+
+/* ===== Erros vindos do servidor (Controller) ===== */
+.cadastro-pagina .erro-servidor {
+  color: #e74c3c;
+  font-size: 11px;
+  margin: -8px 0 12px 14px;
+}
+
+.cadastro-pagina .erro-servidor:empty {
+  display: none;
+}
+
+.cadastro-pagina .erro-geral {
+  color: #e74c3c;
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.cadastro-pagina .erro-geral ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cadastro-pagina .erro-geral.validation-summary-valid {
+  display: none;
+}
+
+/* ===== Botão ===== */
+.cadastro-pagina button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.cadastro-pagina button[type="submit"].pronto {
+  animation: pulseVerde 2s ease-in-out infinite;
+}
+
+@keyframes pulseVerde {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 125, 0.4); }
+  50%      { box-shadow: 0 0 0 8px rgba(76, 175, 125, 0); }
+}
+
+.link-sou-artista {
+    position: absolute;
+    top: 96px;
+    right: 40px;
+    z-index: 10;
+    padding: 8px 20px;
+    border-radius: 20px;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    text-decoration: none;
+    transition: 200ms;
+}
+
+.link-sou-artista:hover {
+    background-color: var(--verde-claro);
+}
 * {
   margin: 0;
   padding: 0;

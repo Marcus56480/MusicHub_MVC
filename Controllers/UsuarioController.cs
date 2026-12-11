@@ -1,91 +1,95 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Musichub_MVC.Data;
 using Musichub_MVC.Models;
-using System.Threading.Tasks;
 using Musichub_MVC.ViewModels;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Security.Claims;
-
 
 namespace Musichub_MVC.Controllers
 {
-    // [Authorize(Roles = "Administrador")]
     public class UsuarioController : Controller
     {
         private readonly AppDbContext _context;
         private readonly IPasswordHasher<Usuario> _passwordHasher;
-        private readonly IWebHostEnvironment _enviroment;
+        private readonly IWebHostEnvironment _environment;
 
-
-
-        public UsuarioController(AppDbContext context, IWebHostEnvironment environment, IPasswordHasher<Usuario> passwordHasher)
+        public UsuarioController(
+            AppDbContext context,
+            IWebHostEnvironment environment,
+            IPasswordHasher<Usuario> passwordHasher)
         {
             _context = context;
-            _enviroment = environment;
+            _environment = environment;
             _passwordHasher = passwordHasher;
         }
 
-        private async Task CarregarGeneros()
+       // Substitua os DOIS métodos Editar (GET e POST) do UsuarioController por estes.
+// Não esqueça do using no topo do arquivo:  using Musichub_MVC.ViewModels;  (já existe)
+
+// ABRIR FORMULÁRIO DE EDIÇÃO
+[HttpGet]
+public async Task<IActionResult> Editar(int id)
+{
+    var usuario = await _context.Usuario
+        .FirstOrDefaultAsync(u => u.Id_Usuario == id);
+
+    if (usuario == null)
+        return NotFound();
+
+    var model = new EditarUsuarioViewModel
+    {
+        Id_Usuario = usuario.Id_Usuario,
+        Nome = usuario.Nome,
+        Email = usuario.Email,
+        Telefone = usuario.Telefone,
+        CaminhoFoto = usuario.CaminhoFoto
+    };
+
+    return View(model);
+}
+
+// SALVAR ALTERAÇÕES
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Editar(EditarUsuarioViewModel model)
+{
+    if (!ModelState.IsValid)
+        return View(model);
+
+    var usuario = await _context.Usuario.FindAsync(model.Id_Usuario);
+
+    if (usuario == null)
+        return NotFound();
+
+    // E-mail já pertence a outro usuário?
+    bool emailExiste = await _context.Usuario.AnyAsync(u =>
+        u.Email == model.Email &&
+        u.Id_Usuario != model.Id_Usuario);
+
+    if (emailExiste)
+    {
+        ModelState.AddModelError(nameof(model.Email), "Este e-mail já está cadastrado.");
+        return View(model);
+    }
+
+    // Foto (opcional)
+    if (model.Foto is { Length: > 0 })
+    {
+        var extensoes = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+        var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+
+        if (!extensoes.Contains(extensao) || model.Foto.Length > 2 * 1024 * 1024)
         {
-            ViewBag.Genero = await _context.Genero
-                .OrderBy(c => c.Nome_Genero)
-                .ToListAsync();
+            ModelState.AddModelError(nameof(model.Foto),
+                "Envie uma imagem JPG, PNG ou WEBP de até 2 MB.");
+            return View(model);
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Cadastrar()
-        {
-            // carrega os cursos cadastrados
-            await CarregarGeneros();
+        var pasta = Path.Combine(_environment.WebRootPath, "uploads", "usuarios");
+        Directory.CreateDirectory(pasta);
 
-            return View(new CadastrarUsuarioViewModel());
-        }
-
-        public async Task<IActionResult> Editar(int id)
-        {
-            var usuario = await _context.Usuario.FindAsync(id);
-
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-
-            return View(usuario);
-        }
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(
-            [Bind("Id_Usuario,Nome,Email,Telefone")] Usuario dados)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(dados);
-            }
-
-            var usuario = await _context.Usuario
-                .FindAsync(dados.Id_Usuario);
-
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-
-            usuario.Nome = dados.Nome;
-            usuario.Email = dados.Email;
-            usuario.Telefone = dados.Telefone;
-
-            await _context.SaveChangesAsync();
-
-            return RedirectToAction("Editar",
-                new { id = usuario.Id_Usuario });
-        }
-
-
-        [HttpPost]
-        public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
+        var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+        using (var stream = new FileStream(Path.Combine(pasta, nomeArquivo), FileMode.Create))
         {
             if (model.TipoUsuario != "Artista" && model.TipoUsuario != "Administrador" && model.TipoUsuario != "Ouvinte")
             {
@@ -272,14 +276,9 @@ namespace Musichub_MVC.Controllers
                 consulta = consulta.Where(u => u.Administrador.Any());
             }
 
-            ViewBag.busca = Busca;
-            ViewBag.IdUsuario = IdUsuario;
-            ViewBag.TipoUsuario = tipoUsuario;
-            ViewBag.Excluido = Excluido;
+    await _context.SaveChangesAsync();
 
-            var usuarios = await consulta
-                .OrderBy(u => u.Nome)
-                .ToListAsync();
+    TempData["Sucesso"] = "Perfil atualizado com sucesso!";
 
             var viewModel = new ListarUsuariosViewModel
             {
@@ -321,6 +320,4 @@ namespace Musichub_MVC.Controllers
         }
     }
 }
-
-
 

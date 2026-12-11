@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 
@@ -25,7 +24,9 @@ public class EditarUsuarioViewModel
 
     public IFormFile? Foto { get; set; }
 
+    // Opcional: só altera a senha se for preenchida
     [DataType(DataType.Password)]
+    [MinLength(6, ErrorMessage = "A senha deve conter pelo menos 6 caracteres.")]
     public string? Senha { get; set; }
 
     [DataType(DataType.Password)]

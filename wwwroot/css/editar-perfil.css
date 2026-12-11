@@ -1,0 +1,175 @@
+/* Tela: Editar perfil
+   Usa as variáveis definidas em global.css (--btn-gradiente, --verde-agua etc.) */
+
+/* O menu lateral é fixo (250px), então o conteúdo precisa de margem */
+.conteudo-principal {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 40px 50px 50px;
+}
+
+.perfil-cabecalho h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.perfil-cabecalho p {
+    font-size: 1.1rem;
+    color: #222;
+}
+
+/* ---------- Card ---------- */
+.perfil-card {
+    max-width: 760px;
+    margin: 45px auto 0;
+    padding: 32px 24px 48px;
+    background: var(--branco);
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Avatar ---------- */
+.perfil-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px dashed var(--verde-agua);
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    flex-shrink: 0;
+    margin-bottom: 40px;
+    background: #f2f2f2;
+}
+
+.perfil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.perfil-avatar:hover,
+.perfil-avatar:focus-within {
+    border-style: solid;
+}
+
+/* ---------- Formulário ---------- */
+.perfil-form {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.perfil-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.perfil-campo label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding-left: 4px;
+}
+
+.perfil-campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.perfil-campo input::placeholder {
+    color: #555;
+}
+
+.perfil-campo input:focus {
+    border-color: var(--verde-claro);
+    box-shadow: 0 0 0 3px rgba(67, 166, 99, 0.3);
+}
+
+.perfil-campo input.input-validation-error {
+    border-color: #c34545;
+}
+
+.perfil-erro {
+    color: #c34545;
+    font-size: 0.8rem;
+    padding-left: 4px;
+}
+
+.perfil-erro-foto {
+    margin-top: -28px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Botão salvar (fora do card) ---------- */
+.perfil-acoes {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.perfil-btn-salvar {
+    width: 250px;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: var(--btn-gradiente);
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: filter 0.2s;
+}
+
+.perfil-btn-salvar:hover {
+    filter: brightness(0.95);
+}
+
+.perfil-btn-salvar:focus-visible {
+    outline: 3px solid var(--verde-claro);
+    outline-offset: 3px;
+}
+
+/* ---------- Responsivo (menu vira topo abaixo de 1100px) ---------- */
+@media (max-width: 1100px) {
+    .conteudo-principal {
+        margin-left: 0;
+        padding: 30px 20px 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .perfil-cabecalho h1 {
+        font-size: 1.9rem;
+    }
+
+    .perfil-card {
+        padding: 24px 16px 36px;
+    }
+
+    .perfil-btn-salvar {
+        width: 100%;
+    }
+}

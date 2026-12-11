@@ -1,0 +1,134 @@
+.bemVindo {
+  padding: 180px 100px;
+  min-height: calc(100vh - 80px);
+  background-image: url(../imgs/Banner.svg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+.bemVindo img {
+  width: 700px;
+  max-width: 100%;
+  height: auto;
+}
+
+
+
+.bemVindo .texto {
+  padding: 0 25px;
+  font-family: "baloo 2";
+  font-size: 1.6em;
+  font-weight: bold;
+}
+
+.botao {
+  padding: 15px 50px;
+
+  border-radius: 30px;
+  border: none;
+
+  background-color: var(--verde-claro);
+
+
+  font-family: "baloo 2";
+  font-size: 1.2em;
+  font-weight: bold;
+
+  text-transform: uppercase;
+
+  transition: 350ms;
+}
+
+.botao a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.botao:hover {
+  background-color: var(--verde-agua);
+}
+
+.botao a:hover {
+  color: var(--preto);
+
+}
+
+.posicaobotao {
+  padding: 50px 140px;
+}
+
+.apresentacaoSite {
+  min-height: 100vh;
+  background-image: url(../imgs/Fundo_home.svg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.apresentacao {
+  padding: 100px 150px;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.textoApresentacao {
+  font-family: 'baloo 2';
+  width: 800px;
+}
+
+.textoApresentacao h1 {
+  font-size: 3.2em;
+  font-weight: 800;
+  text-align: center;
+  color: var(--branco);
+}
+
+.textoApresentacao p {
+  padding: 20px;
+  font-size: 1.2em;
+  text-align: center;
+  font-weight: 650;
+  color: var(--branco);
+}
+
+/* Oculta o excedente da imagem */
+.carrossel {
+  width: 100%;
+  max-width: 2000px;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Faixa que agrupa as imagens em linha */
+.imagemCarrossel {
+  display: flex;
+  width: max-content;
+  animation: scroll 45s linear infinite;
+  /* 20s define a velocidade (menor = mais rápido) */
+}
+
+/* Estilo das imagens */
+.imagemCarrossel img {
+  width: 5500px;
+  /* Deve ter a mesma largura máxima do contêiner */
+  height: auto;
+  object-fit: cover;
+}
+
+/* Definição da animação de movimento contínuo */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+    /* Move exatamente a largura de uma imagem */
+  }
+}
+
+/** PEGUEI O CARROSSEL DO GOOGLE */
