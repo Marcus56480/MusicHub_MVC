@@ -207,11 +207,11 @@ namespace Musichub_MVC.Controllers
                 _context.Administrador.Add(administrador);
             }
 
-            await _context.SaveChangesAsync(); 
+            await _context.SaveChangesAsync();
 
             TempData["Sucesso"] = "Novo usuario cadastrado com sucesso";
 
-            return View("Cadastrar");   
+            return View("Cadastrar");
         }
 
         [HttpGet]
@@ -267,56 +267,93 @@ namespace Musichub_MVC.Controllers
             var usuario = await _context.Usuario
             .Include(u => u.Artista)
             .Include(u => u.Ouvinte)
-            .FirstOrDefaultAsync(u=> u.Id_Usuario == id);
+            .FirstOrDefaultAsync(u => u.Id_Usuario == id);
 
             //Verifica se usuário existe
 
-            if(usuario == null)
+            if (usuario == null)
             {
                 return NotFound();
             }
 
             // //Carrega as musicas Disponiveis
 
-       
-          
-      
+
+
+
             return View("Perfil");
         }
         [HttpGet]
 
         public async Task<IActionResult> ListarMusica(int id)
         {
-              var usuario = await _context.Usuario
-            .Include(u => u.Artista)
-            .Include(u => u.Ouvinte)
-            .FirstOrDefaultAsync(u=> u.Id_Usuario == id);
+            var usuario = await _context.Usuario
+          .Include(u => u.Artista)
+          .Include(u => u.Ouvinte)
+          .FirstOrDefaultAsync(u => u.Id_Usuario == id);
 
             //Verifica se usuário existe
 
-            if(usuario == null)
+            if (usuario == null)
             {
                 return NotFound();
             }
 
+            var viewModel = new ListarMusicaViewModels
+            {
+                Musica = await _context.Musica
+                .Include(u => u.Id_ArtistaNavigation)
+                .ToListAsync()
+            };
 
 
-
-            return View("ListarMusica");
+            return View("ListarMusica", viewModel);
         }
-        
+
         [HttpPost]
         public async Task<IActionResult> ListarMusica(ListarMusicaViewModels model)
         {
 
-            var musica = await _context.Musica.FirstAsync(u => u.Id_Musica == model.Id_Musica);
-            var artista = await _context.Musica.FirstAsync(u => u.Id_Artista == model.Id_Artista);
-            var genero = await _context.Musica.FirstAsync(u => u.Id_Genero == model.Id_Genero);
-            
-            
+            // var musica = await _context.Musica.FirstAsync(u => u.Id_Musica == model.Id_Musica);
+            // var artista = await _context.Musica.FirstAsync(u => u.Id_Artista == model.Id_Artista);
+            // var genero = await _context.Musica.FirstAsync(u => u.Id_Genero == model.Id_Genero);
 
-            return View(model);
-            
+
+
+            // return View(model);
+
+
+            var consulta = _context.Musica
+        .Include(m => m.Id_ArtistaNavigation)
+        .Include(m => m.Id_GeneroNavigation)
+        .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(model.Busca))
+            {
+                consulta = consulta.Where(m => m.NomeMusica.Contains(model.Busca)); // Ajuste "Titulo" para o nome da propriedade na sua Model Musica
+            }
+
+            if (model.Id_Musica > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Musica == model.Id_Musica);
+            }
+
+            if (model.Id_Artista > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Artista == model.Id_Artista);
+            }
+
+            if (model.Id_Genero > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Genero == model.Id_Genero);
+            }
+
+            model.Musica = await consulta.ToListAsync();
+
+            return View("ListarMusica", model);
+
+
+
         }
     }
 }

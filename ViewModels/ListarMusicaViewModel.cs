@@ -6,7 +6,7 @@ namespace Musichub_MVC.ViewModels;
     public class ListarMusicaViewModels
     {
         
-    public List<Musica> Musica { get; set; } = new();
+    public List<Musica> Musica { get; set; } = new List<Musica> ();
 
     // Filtros (mantidos entre as páginas)
     public string? Busca { get; set; }
