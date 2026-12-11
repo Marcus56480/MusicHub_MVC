@@ -1,36 +1,28 @@
-﻿<!DOCTYPE html>
+﻿
+
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Musichub_MVC</title>
-    <link rel="stylesheet" href="~/Musichub_MVC.styles.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/global.css">
 
-     @await RenderSectionAsync("Styles", required: false)
+    <title>@ViewData["Title"] - MusicHub</title>
+
+    <link rel="stylesheet" href="~/Musichub_MVC.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/menu-lateral.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
-        <header class="cabecalho">
 
-        <button class="botao-menu" id="menu" type="button" aria-label="Abrir menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+    @await Html.PartialAsync("_MenuLateral")
 
-        <a class="logo" href="" aria-label="MusicHub, página inicial">
-            <img src="~/imgs/MusicHubTexto.svg" alt="Logo MusicHub">
-        </a>
-
-        <nav class="navegacao">
-            <a href="../login/login.html">Entrar</a>
-            <a href="../Cadastro/Cadastro.usuario/cadastro.html">Cadastre-se</a>
-        </nav>
-    </header>
-
-            @RenderBody()
-   
+    <main class="conteudo-principal">
+        @RenderBody()
+    </main>
 
     <footer class="rodape">
 
@@ -46,6 +38,7 @@
     </footer>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 
 </html>
