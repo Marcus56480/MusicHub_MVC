@@ -36,6 +36,8 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.NIF, "UQ__Administ__C7DEC330018B6FAA").IsUnique();
 
+            entity.HasIndex(e => e.Nivel_Acesso, "UQ__Administ__FFF281CDF15A50B5").IsUnique();
+
             entity.Property(e => e.NIF)
                 .HasMaxLength(20)
                 .IsUnicode(false);
