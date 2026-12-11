@@ -9,6 +9,7 @@
 
      @await RenderSectionAsync("Styles", required: false)
 </head>
+
 <body>
         <header class="cabecalho">
 
@@ -31,6 +32,20 @@
             @RenderBody()
    
 
+    <footer class="rodape">
+
+        <p class="redes">Redes sociais: </p>
+        <img src="~/imgs/redes sociais.svg" alt="redes sociais">
+
+
+        <a href="#">Clientes</a>
+        <a href="#">Benefícios</a>
+        <a href="#">Suporte ao usuário</a>
+        <a href="#">Baixar aplicativo</a>
+
+    </footer>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>
