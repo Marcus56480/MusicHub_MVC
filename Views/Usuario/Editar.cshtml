@@ -1,0 +1,86 @@
+@model Musichub_MVC.ViewModels.EditarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Editar perfil";
+    var foto = string.IsNullOrWhiteSpace(Model.CaminhoFoto)
+        ? Url.Content("~/imgs/Usuario-foto.svg")
+        : Model.CaminhoFoto;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/editar-perfil.css" asp-append-version="true" />
+}
+
+<header class="perfil-cabecalho">
+    <h1>Editar perfil</h1>
+    <p>Atualize as informações</p>
+</header>
+
+<section class="perfil-card">
+
+    <label class="perfil-avatar" for="Foto" title="Clique para trocar sua foto">
+        <img src="@foto" alt="Foto de perfil" id="foto-preview" />
+    </label>
+    <input asp-for="Foto" type="file" accept="image/*" form="form-editar" hidden />
+    <span asp-validation-for="Foto" class="perfil-erro perfil-erro-foto"></span>
+
+    <form id="form-editar"
+          class="perfil-form"
+          asp-controller="Usuario"
+          asp-action="Editar"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div asp-validation-summary="ModelOnly" class="perfil-erro"></div>
+
+        <input type="hidden" asp-for="Id_Usuario" />
+        <input type="hidden" asp-for="CaminhoFoto" />
+
+        <div class="perfil-campo">
+            <label asp-for="Nome">Nome</label>
+            <input asp-for="Nome" placeholder="nome" autocomplete="name" />
+            <span asp-validation-for="Nome" class="perfil-erro"></span>
+        </div>
+
+        <div class="perfil-campo">
+            <label asp-for="Email">E-mail</label>
+            <input asp-for="Email" type="email" placeholder="e-mail" autocomplete="email" />
+            <span asp-validation-for="Email" class="perfil-erro"></span>
+        </div>
+
+        <div class="perfil-campo">
+            <label asp-for="Telefone">Celular</label>
+            <input asp-for="Telefone" type="tel" placeholder="celular" autocomplete="tel" />
+            <span asp-validation-for="Telefone" class="perfil-erro"></span>
+        </div>
+
+        <div class="perfil-campo">
+            <label asp-for="Senha">Nova senha</label>
+            <input asp-for="Senha" type="password" placeholder="nova senha" autocomplete="new-password" />
+            <span asp-validation-for="Senha" class="perfil-erro"></span>
+        </div>
+
+        <div class="perfil-campo">
+            <label asp-for="ConfirmarSenha">Confirme sua senha</label>
+            <input asp-for="ConfirmarSenha" type="password" placeholder="confirme sua senha" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmarSenha" class="perfil-erro"></span>
+        </div>
+    </form>
+</section>
+
+<div class="perfil-acoes">
+    <button type="submit" form="form-editar" class="perfil-btn-salvar">Salvar</button>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("Foto").addEventListener("change", function () {
+            const arquivo = this.files[0];
+            if (arquivo) {
+                document.getElementById("foto-preview").src = URL.createObjectURL(arquivo);
+            }
+        });
+    </script>
+}

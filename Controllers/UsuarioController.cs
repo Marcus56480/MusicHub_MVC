@@ -1,56 +1,118 @@
-using Musichub_MVC.Data;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
+using Musichub_MVC.Data;
+using Musichub_MVC.Models;
+using Musichub_MVC.ViewModels;
 
-namespace Musichub_MVC.Controllers;
-
-[Authorize(Roles = "Administrador")]
-public class UsuarioController : Controller
+namespace Musichub_MVC.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public UsuarioController(AppDbContext context)
+    public class UsuarioController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
+        private readonly IPasswordHasher<Usuario> _passwordHasher;
+        private readonly IWebHostEnvironment _environment;
 
-    [HttpGet]
-    public async Task<IActionResult> Index()
-    {
-        var usuarios = await _context.Usuario
-            .Where(u => u.Excluido != true)
-            .OrderBy(u => u.Nome)
-            .ToListAsync();
-
-        return View(usuarios);
-    }
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Excluir(int id)
-    {
-        string? idLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (idLogado == id.ToString())
+        public UsuarioController(
+            AppDbContext context,
+            IWebHostEnvironment environment,
+            IPasswordHasher<Usuario> passwordHasher)
         {
-            TempData["Erro"] = "Você não pode excluir a sua própria conta.";
-            return RedirectToAction(nameof(Index));
+            _context = context;
+            _environment = environment;
+            _passwordHasher = passwordHasher;
         }
 
-        var usuario = await _context.Usuario
-            .FirstOrDefaultAsync(u => u.Id_Usuario == id && u.Excluido != true);
+       // Substitua os DOIS métodos Editar (GET e POST) do UsuarioController por estes.
+// Não esqueça do using no topo do arquivo:  using Musichub_MVC.ViewModels;  (já existe)
 
-        if (usuario == null)
-        {
-            TempData["Erro"] = "Usuário não encontrado ou já excluído.";
-            return RedirectToAction(nameof(Index));
-        }
+// ABRIR FORMULÁRIO DE EDIÇÃO
+[HttpGet]
+public async Task<IActionResult> Editar(int id)
+{
+    var usuario = await _context.Usuario
+        .FirstOrDefaultAsync(u => u.Id_Usuario == id);
 
-        usuario.Excluido = true;
-        await _context.SaveChangesAsync();
+    if (usuario == null)
+        return NotFound();
 
-        TempData["Sucesso"] = $"Usuário \"{usuario.Nome}\" excluído com sucesso.";
-        return RedirectToAction(nameof(Index));
-    }
+    var model = new EditarUsuarioViewModel
+    {
+        Id_Usuario = usuario.Id_Usuario,
+        Nome = usuario.Nome,
+        Email = usuario.Email,
+        Telefone = usuario.Telefone,
+        CaminhoFoto = usuario.CaminhoFoto
+    };
+
+    return View(model);
 }
+
+// SALVAR ALTERAÇÕES
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Editar(EditarUsuarioViewModel model)
+{
+    if (!ModelState.IsValid)
+        return View(model);
+
+    var usuario = await _context.Usuario.FindAsync(model.Id_Usuario);
+
+    if (usuario == null)
+        return NotFound();
+
+    // E-mail já pertence a outro usuário?
+    bool emailExiste = await _context.Usuario.AnyAsync(u =>
+        u.Email == model.Email &&
+        u.Id_Usuario != model.Id_Usuario);
+
+    if (emailExiste)
+    {
+        ModelState.AddModelError(nameof(model.Email), "Este e-mail já está cadastrado.");
+        return View(model);
+    }
+
+    // Foto (opcional)
+    if (model.Foto is { Length: > 0 })
+    {
+        var extensoes = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+        var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+
+        if (!extensoes.Contains(extensao) || model.Foto.Length > 2 * 1024 * 1024)
+        {
+            ModelState.AddModelError(nameof(model.Foto),
+                "Envie uma imagem JPG, PNG ou WEBP de até 2 MB.");
+            return View(model);
+        }
+
+        var pasta = Path.Combine(_environment.WebRootPath, "uploads", "usuarios");
+        Directory.CreateDirectory(pasta);
+
+        var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+        using (var stream = new FileStream(Path.Combine(pasta, nomeArquivo), FileMode.Create))
+        {
+            await model.Foto.CopyToAsync(stream);
+        }
+
+        usuario.CaminhoFoto = $"/uploads/usuarios/{nomeArquivo}";
+    }
+
+    // Senha (só troca se foi preenchida)
+    if (!string.IsNullOrWhiteSpace(model.Senha))
+    {
+        usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+    }
+
+    usuario.Nome = model.Nome;
+    usuario.Email = model.Email;
+    usuario.Telefone = model.Telefone;
+
+    await _context.SaveChangesAsync();
+
+    TempData["Sucesso"] = "Perfil atualizado com sucesso!";
+
+    return RedirectToAction(nameof(Index));
+}
+}
+}
+
