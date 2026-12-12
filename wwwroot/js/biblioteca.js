@@ -1,10 +1,5 @@
-// ============================================
-// MUSIC HUB — BIBLIOTECA (JS PURO)
-// - 1ª fileira de PLAYLISTS: vem do banco (renderizada pelo Razor)
-// - Todo o resto: estático, vem do dados.js
-// ============================================
 
-// ===== MP3 POR TÍTULO (usado quando o item não traz data-arquivo) =====
+
 const musicas = {
   'Chico Buarque':           { arquivo: 'audio/chico-buarque.mp3' },
   'Pra sofrer de amor':      { arquivo: 'audio/pra-sofrer-de-amor.mp3' },
@@ -51,16 +46,14 @@ const tempoAtual = document.querySelector('.player-progresso span:first-child');
 const tempoTotal = document.querySelector('.player-progresso span:last-child');
 const volumeSlider = document.querySelector('.player-volume input');
 
-// Bloco da 1ª fileira (vem do banco) e container do conteúdo estático
+
 const playlistsServidor = document.getElementById('playlists-servidor');
 const containerConteudo = document.getElementById('conteudo-categoria');
 
 // ===== CATEGORIAS =====
 const CATEGORIAS_LISTA = ['musicas', 'episodios', 'downloads'];
 
-// ============================================
-// RENDERIZAÇÃO (conteúdo estático do dados.js)
-// ============================================
+
 
 function nomeBonito(cat) {
   const nomes = {
@@ -177,10 +170,7 @@ function filtrarBusca() {
 
 busca.addEventListener('input', filtrarBusca);
 
-// ============================================
-// CLIQUE NOS CARDS / ITENS (delegação de eventos:
-// funciona tanto para o conteúdo do banco quanto para o estático)
-// ============================================
+
 
 document.addEventListener('click', (e) => {
   const item = e.target.closest('.card, .item-lista');
@@ -225,9 +215,7 @@ document.addEventListener('click', (e) => {
   botao.textContent = '⏸';
 });
 
-// ============================================
-// PLAYER
-// ============================================
+
 
 function formatarTempo(segundos) {
   if (!segundos || isNaN(segundos)) return '0:00';
@@ -295,9 +283,7 @@ function tocarMusica(nomeMusica, imagemSrc, subtitulo, arquivo) {
     });
 }
 
-// ============================================
-// CONTROLES DO PLAYER
-// ============================================
+
 
 playerBotao.addEventListener('click', () => {
   if (!musicaAtual) return;
@@ -336,8 +322,6 @@ volumeSlider.addEventListener('input', (e) => {
   audio.volume = e.target.value / 100;
 });
 
-// ============================================
-// INICIALIZAÇÃO — começa na aba PLAYLISTS
-// ============================================
+
 
 mostrarCategoria('playlists');
