@@ -1,0 +1,75 @@
+@model Musichub_MVC.Models.PlaylistDetalheViewModel
+
+@{
+    ViewData["Title"] = "Playlist - " + Model.Nome;
+
+
+    string Img(string arquivo)
+    {
+        if (arquivo.StartsWith("~")) return Url.Content(arquivo);
+        if (arquivo.StartsWith("/")) return Url.Content("~" + arquivo);
+        if (arquivo.StartsWith("http")) return arquivo;
+        return Url.Content("~/imgs/imagens. biblioteca/" + arquivo);
+    }
+}
+
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="~/css/playlist.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/global.css">
+}
+
+<div class="playlist-page">
+
+    <section class="playlist-header">
+        <div class="playlist-cover">
+            <img src="@Img(Model.Capa)" alt="Capa da playlist @Model.Nome" />
+        </div>
+
+        <div class="playlist-info">
+            <span class="playlist-label">Playlist</span>
+            <h1 class="playlist-title">@Model.Nome</h1>
+            <p class="playlist-meta">@Model.TotalMusicas @(Model.TotalMusicas == 1 ? "música" : "músicas")</p>
+        </div>
+    </section>
+
+    <button type="button" class="btn-play" id="btnPlay" aria-label="Reproduzir">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <section class="tracks">
+        <div class="tracks-head">
+            <span>#</span>
+            <span>Título</span>
+            <span>Artista</span>
+            <span>Genero</span>
+            <span>Duração</span>
+            <span></span>
+        </div>
+
+        <ul class="tracks-list">
+            @foreach (var m in Model.Musicas)
+            {
+                <li class="track" data-id="@m.Numero">
+                    <span>@m.Numero</span>
+                    <span class="track-title">@m.Titulo</span>
+                    <span>@m.Artista</span>
+                    <span>@m.Genero</span>
+                    <span>@m.Duracao</span>
+                    <button type="button" class="btn-like" aria-label="Curtir @m.Titulo">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </li>
+            }
+        </ul>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/playlist.js" asp-append-version="true"></script>
+}
