@@ -25,6 +25,8 @@ public partial class Musica
     
     public virtual ICollection<Genero> Genero { get; set; } = null!;
 
+    public virtual Genero Id_GeneroNavigation { get; set; } = null!;
+
     public virtual ICollection<Playlist> Playlist { get; set; } = new List<Playlist>();
 
     public virtual ICollection<Usuario> Id_Usuario { get; set; } = new List<Usuario>();
