@@ -35,9 +35,9 @@
                 </header>
 
                 <section class="card">
-                    <label class="avatar" for="Foto" title="Clique para adicionar sua foto">
+                    <label class="avatar" for="Foto" id="campo-foto" title="Clique para adicionar sua foto">
                         <img src="~/imgs/Usuario-foto.svg" alt="Foto do usuário" class="avatar-user" id="foto-preview">
-                        <input asp-for="Foto" type="file" accept="image/*" form="form-usuario" hidden />
+                        <input asp-for="Foto" class="foto" type="file" accept="image/*" form="form-usuario" hidden />
                     </label>
                     <span asp-validation-for="Foto" class="erro erro-foto"></span>
 
@@ -123,6 +123,7 @@
 
         @section Scripts {
             <script src="~/js/cadastrar.js"></script>
+            <script src="~/js/pre-exibicao.js"></script>
         }
 
         <style>
