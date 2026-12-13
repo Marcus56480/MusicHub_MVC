@@ -428,11 +428,11 @@ GO
 
 Insert INTO Playlist (NomePlaylist, Id_Usuario, Id_Musica, CaminhoImagem)
 VALUES 
-       ('Travis Scott', 1, 13, 'Carrossel1.Vertical.jpg'),
-       ('Travis Scott', 1, 14, 'Carrossel1.Vertical.jpg'),
-       ('Travis Scott', 1, 15, 'Carrossel1.Vertical.jpg'),
-       ('Travis Scott', 1, 16, 'Carrossel1.Vertical.jpg'),
-       ('Travis Scott', 1, 17, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 13, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 1, 14, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 1, 15, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 1, 16, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 1, 17, 'Carrossel.Vertical.jpg'),
        ('Travis Scott', 1, 18, 'Carrossel1.Vertical.jpg'),
        ('Chico Buarque', 1, 6, 'Carrossel1.Chico-buarque.jpg'),
        ('Chico Buarque', 1, 2, 'Carrossel1.Chico-buarque.jpg'),
@@ -469,3 +469,49 @@ VALUES
        ('Marisa Monte', 1, 82, 'Carrossel1.Marisa-monte.jpg'),
        ('Marisa Monte', 1, 84, 'Carrossel1.Marisa-monte.jpg')
        GO
+
+       Insert INTO Playlist (NomePlaylist, Id_Usuario, Id_Musica, CaminhoImagem)
+VALUES 
+       ('Travis Scott', 41, 13, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 41, 14, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 41, 15, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 41, 16, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 41, 17, 'Carrossel.Vertical.jpg'),
+       ('Travis Scott', 41, 18, 'Carrossel.Vertical.jpg'),
+       ('Chico Buarque', 41, 6, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 41, 2, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 41, 3, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 41, 4, 'Carrossel1.Chico-buarque.jpg'),
+       ('Tim Maia', 41, 25, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 41, 26, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 41, 27, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 41, 28, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 41, 29, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 41, 30, 'Carrossel1.Tim-maia.jpg'),
+       ('Para Sofrer de Amor', 41, 7, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 41, 8, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 41, 9, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 41, 10, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 41, 11, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 41, 12, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Antigas', 41, 63, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 19, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 20, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 21, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 22, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 23, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 24, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 56, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 58, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 60, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 62, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 41, 64, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Meu Trem das Onze', 41, 66, 'Carrossel1.Meu-trem-das-onzes.jpg'),
+       ('Marisa Monte', 41, 76, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 41, 78, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 41, 80, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 41, 82, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 41, 84, 'Carrossel1.Marisa-monte.jpg')
+       GO
+
+    
