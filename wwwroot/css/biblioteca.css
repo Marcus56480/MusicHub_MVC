@@ -606,6 +606,99 @@ body::after {
   font-size: 14px;
 }
 
+.menu-lateral {
+    width: 250px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 28px 30px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--verde-escuro) 0%, var(--verde-escuro) 35%, var(--verde-medio) 70%, var(--verde-claro) 100%);
+    border-radius: 0 28px 28px 0;
+    height: 100vh;
+}
+
+.menu-lateral-logo img {
+    width: 140px;
+    height: auto;
+    display: block;
+}
+
+.menu-lateral-menu {
+    margin-top: 60px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: opacity .2s;
+}
+
+.menu-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.menu-item:hover {
+    opacity: .8;
+}
+
+.menu-item.ativo {
+    border-bottom-color: rgba(255, 255, 255, .7);
+}
+
+.menu-lateral-sair {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 90px;           
+  z-index: 90;               
+  background: #061810;      
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.menu-lateral.aberto {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .menu-lateral {
+    bottom: 160px;        
+  }
+}
+
 @media (max-width: 1024px) {
   .app {
     grid-template-columns: 125px 1fr;

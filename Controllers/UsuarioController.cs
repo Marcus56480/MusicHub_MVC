@@ -380,9 +380,8 @@ namespace Musichub_MVC.Controllers
             var viewModel = new ListarMusicaViewModels
             {
                 Musica = await _context.Musica
-                    .Include(m => m.Id_ArtistaNavigation)
-                    .Include(m => m.Id_GeneroNavigation)
-                    .ToListAsync()
+                .Include(u => u.Id_ArtistaNavigation)
+                .ToListAsync()
             };
 
             return View("ListarMusica", viewModel);

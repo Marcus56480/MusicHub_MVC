@@ -10,15 +10,21 @@
 </head>
 
 <body>
-    <header class="cabecalho">
+   <header class="cabecalho">
 
-        <a class="logo" href="" aria-label="MusicHub, página inicial">
+        <button class="botao-menu" id="menu" type="button" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a class="logo" asp-controller="Cadastro" asp-action="Index" aria-label="MusicHub, página inicial">
             <img src="~/imgs/music_hub_escrita_verde 2.svg" alt="Logo MusicHub">
         </a>
 
         <nav class="navegacao">
             <a href="../login">Entrar</a>
-            <a href="../cadastro">Cadastre-se</a>
+            <a href="../Cadastro">Cadastre-se</a>
         </nav>
     </header>
 

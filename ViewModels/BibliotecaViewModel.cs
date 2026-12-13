@@ -7,11 +7,11 @@ namespace Musichub_MVC.Models
         public string Titulo { get; set; } = "";
         public string Sub { get; set; } = "";
         public string? Duracao { get; set; }
-        public string Img { get; set; } = "";      // só o nome do arquivo, ex: "Carrossel1.Tim-maia.jpg"
-        public string? Arquivo { get; set; }       // caminho do mp3, ex: "audio/tim-maia.mp3"
+        public string Img { get; set; } = "";      
+        public string? Arquivo { get; set; }       
     }
 
-    // Uma seção de carrossel (ex: "Tocadas recentemente")
+
     public class SecaoCarrossel
     {
         public string Titulo { get; set; } = "";
