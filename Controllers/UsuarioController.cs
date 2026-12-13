@@ -360,7 +360,69 @@ namespace Musichub_MVC.Controllers
 
             return RedirectToAction("Index");
         }
-    
+
+        [HttpGet]
+
+        public async Task<IActionResult> ListarMusica(int id)
+        {
+            var usuario = await _context.Usuario
+          .Include(u => u.Artista)
+          .Include(u => u.Ouvinte)
+          .FirstOrDefaultAsync(u => u.Id_Usuario == id);
+
+            //Verifica se usuário existe
+
+            if (usuario == null)
+            {
+                return NotFound();
+            }
+
+            var viewModel = new ListarMusicaViewModels
+            {
+                Musica = await _context.Musica
+                    .Include(m => m.Id_ArtistaNavigation)
+                    .Include(m => m.Id_GeneroNavigation)
+                    .ToListAsync()
+            };
+
+            return View("ListarMusica", viewModel);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ListarMusica(ListarMusicaViewModels model)
+        {
+
+
+            var consulta = _context.Musica
+        .Include(m => m.Id_ArtistaNavigation)
+        .Include(m => m.Id_GeneroNavigation)
+        .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(model.Busca))
+            {
+                consulta = consulta.Where(m => m.NomeMusica.Contains(model.Busca)); // Ajuste "Titulo" para o nome da propriedade na sua Model Musica
+            }
+
+            if (model.Id_Musica > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Musica == model.Id_Musica);
+            }
+
+            if (model.Id_Artista > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Artista == model.Id_Artista);
+            }
+
+            if (model.Id_Genero > 0)
+            {
+                consulta = consulta.Where(m => m.Id_Genero == model.Id_Genero);
+            }
+
+            model.Musica = await consulta.ToListAsync();
+
+            return View("ListarMusica", model);
+
+        }
     }
 
 

@@ -1,0 +1,92 @@
+@model ListarMusicaViewModels
+
+@{
+    ViewData["Title"] = "ListarMusica";
+    ViewData["BodyClass"] = "pagina-ListarMusica";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ListarMusica.css">
+    <link rel="stylesheet" href="~/css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+}
+
+@* ---------- Menu lateral ---------- *@
+<aside class="menu-lateral">
+    <a class="menu-lateral-logo" asp-controller="Home" asp-action="Index">
+        <img src="~/imgs/MusicHubTexto.svg" alt="Logo MusicHub" />
+    </a>
+
+    <nav class="menu-lateral-menu">
+        <a asp-controller="Biblioteca" asp-action="Biblioteca" class="menu-item"><i class="fa-solid fa-microphone-lines"></i> Descubra Mais</a>
+        <a asp-controller="CadastroMusica" asp-action="Index" class="menu-item"><i class="fa-solid fa-headphones"></i> Cadastrar Música</a>
+        <a asp-controller="Usuario" asp-action="Cadastrar" class="menu-item"><i class="fa-solid fa-user-plus"></i> Cadastrar Usuário</a>
+        <a asp-controller="Usuario" asp-action="Index" class="menu-item"><i class="fa-solid fa-user-group"></i> Listar Usuários</a>
+    </nav>
+
+    <a asp-controller="Login" asp-action="Index" class="menu-lateral-sair"><i class="fa-solid fa-right-from-bracket"></i> sair</a>
+</aside>
+
+<main class="conteudo-perfil">
+    <section class="cabecalho-perfil">
+        <h1>Lista de Músicas</h1>
+        <p>Salve suas Músicas e ouça quando quiser</p>
+    </section>
+
+    <section class="card-perfil">
+        <div class="area-busca">
+            <img src="/imgs/fotoperfil01.png" class="img-perfil" alt="fotoPerfil">
+
+            <form asp-action="ListarMusica" method="post" class="campo-busca">
+                <input asp-for="Busca" type="text" placeholder="Buscar música..." />
+                <button type="submit" class="botao"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+
+            <div class="todas-lista">
+                <div class="lista">
+                    <ul class="lista-ul">
+                        <li>Música</li>
+                        <li>Artista</li>
+                        <li>Gênero</li>
+                        <li>Tocar</li>
+                    </ul>
+                </div>
+
+                @if (Model.Musica.Any())
+                {
+                    @foreach (var musica in Model.Musica)
+                    {
+                        <div class="lista">
+                            <ul class="linha-musica">
+                                <li>@musica.NomeMusica</li>
+                                <li>@musica.Id_ArtistaNavigation?.NomeArtistico</li>
+                                <li>@musica.Id_GeneroNavigation?.Nome_Genero</li>
+                                <li><i class="fa-solid fa-play"></i></li>
+                            </ul>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>Nenhuma música encontrada.</p>
+                }
+
+                <div class="btn-play">
+                    <ul class="lista5">
+                        <li><i class="fa-solid fa-backward"></i></li>
+                        <li><i class="fa-solid fa-play"></i></li>
+                        <li><i class="fa-solid fa-forward"></i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+    .cabecalho { display: none; }
+</style>
+
+@section Scripts {
+    <script src="~/js/pre-exibicao-foto.js"></script>
+}
