@@ -102,6 +102,11 @@ public class LoginController : Controller
             principal
         );
 
+        if (model.TipoUsuario == "Administrador")
+        {
+            return RedirectToAction("Index", "Usuario");
+        }
+
         return RedirectToAction("Biblioteca", "Biblioteca");
     }
 

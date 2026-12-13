@@ -3,8 +3,6 @@
 @{
     ViewData["Title"] = "MusicHub | " + Model.Nome;
 
-    // Se vier só o nome do arquivo, usa a pasta da biblioteca;
-    // se vier um caminho (ex: "/uploads/foto.jpg"), usa ele direto.
     string Img(string arquivo)
     {
         if (arquivo.StartsWith("~")) return Url.Content(arquivo);
@@ -15,7 +13,6 @@
 
     var capa = Img(Model.Capa);
 
-    // Botão voltar: volta para a playlist de onde veio (ou para a Biblioteca)
     var urlVoltar = string.IsNullOrEmpty(Model.Playlist)
         ? Url.Action("Biblioteca", "Biblioteca")
         : Url.Action("Playlist", "Biblioteca", new { nome = Model.Playlist });

@@ -1,6 +1,6 @@
 namespace Musichub_MVC.Models
 {
-    // Uma música dentro da tela de playlist
+
     public class FaixaPlaylist
     {
         public int Numero { get; set; }

@@ -18,7 +18,7 @@ namespace Musichub_MVC.Models
         public List<ItemBiblioteca> Itens { get; set; } = new();
     }
 
-    // Tudo que a tela Biblioteca precisa
+
     public class BibliotecaViewModel
     {
         public List<SecaoCarrossel> Playlists { get; set; } = new();

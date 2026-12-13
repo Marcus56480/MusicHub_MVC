@@ -23,7 +23,7 @@ namespace Musichub_MVC.Controllers
 
             var vm = new BibliotecaViewModel
             {
-                // ---------- PLAYLISTS do usuário (agrupadas pelo nome) ----------
+
                 Playlists = new List<SecaoCarrossel>
                 {
                     new SecaoCarrossel
@@ -33,7 +33,7 @@ namespace Musichub_MVC.Controllers
                     }
                 },
 
-                // ---------- ÁLBUNS (agrupados pelo nome + artista) ----------
+  
                 Albuns = new List<SecaoCarrossel>
                 {
                     new SecaoCarrossel
@@ -43,7 +43,7 @@ namespace Musichub_MVC.Controllers
                     }
                 },
 
-                // ---------- MÚSICAS (as favoritas do usuário) ----------
+
                 Musicas = await ObterMusicas(idUsuario)
 
             };

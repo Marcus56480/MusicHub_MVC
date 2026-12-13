@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Musichub_MVC.ViewModels
 {
-    // Reaproveita Nome, Email, Telefone, Senha e ConfirmarSenha do CadastroViewModel
+
     public class CadastroArtistaViewModel : CadastroViewModel
     {
         [Required(ErrorMessage = "Informe o nome do artista ou banda.")]

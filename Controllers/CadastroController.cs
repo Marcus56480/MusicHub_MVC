@@ -20,9 +20,6 @@ public class CadastroController : Controller
         _logger = logger;
     }
 
-    // =====================================================================
-    // OUVINTE  ->  /Cadastro
-    // =====================================================================
     [HttpGet]
     public IActionResult Index()
     {
@@ -45,8 +42,7 @@ public class CadastroController : Controller
             return View(model);
         }
 
-        // O perfil é definido pela tabela onde o usuário ganha uma linha: aqui, Ouvinte.
-        usuario.Ouvinte.Add(new Ouvinte());
+            usuario.Ouvinte.Add(new Ouvinte());
 
         if (!await SalvarAsync(usuario))
         {
@@ -56,9 +52,6 @@ public class CadastroController : Controller
         return RedirectToAction("Index", "Login");
     }
 
-    // =====================================================================
-    // ARTISTA  ->  /Cadastro/Artista
-    // =====================================================================
     [HttpGet]
     public IActionResult Artista()
     {
@@ -81,8 +74,7 @@ public class CadastroController : Controller
             return View(model);
         }
 
-        // Aqui o perfil é Artista. Músicas, álbuns etc. o próprio artista cadastra depois.
-        usuario.Artista.Add(new Artista { NomeArtistico = model.NomeArtistico.Trim() });
+         usuario.Artista.Add(new Artista { NomeArtistico = model.NomeArtistico.Trim() });
 
         if (!await SalvarAsync(usuario))
         {
@@ -92,12 +84,7 @@ public class CadastroController : Controller
         return RedirectToAction("Index", "Login");
     }
 
-    // =====================================================================
-    // Partes comuns aos dois cadastros
-    // =====================================================================
 
-    // Valida telefone, confere e-mail/telefone duplicados e monta o Usuario (senha com hash).
-    // Devolve null se algo estiver errado; os erros já ficam no ModelState.
     private async Task<Usuario?> CriarUsuarioAsync(CadastroViewModel model)
     {
         string email = model.Email.Trim();
@@ -109,7 +96,6 @@ public class CadastroController : Controller
             return null;
         }
 
-        // Não filtra por Excluido: os índices únicos do banco valem também para contas excluídas logicamente.
         if (await _context.Usuario.AnyAsync(u => u.Email == email))
         {
             ModelState.AddModelError(nameof(model.Email), "Este e-mail já está cadastrado.");
@@ -150,15 +136,14 @@ public class CadastroController : Controller
         }
         catch (DbUpdateException ex)
         {
-            // O erro real (inclusive a mensagem do SQL Server) aparece no terminal / janela Saída do Visual Studio
+        
             _logger.LogError(ex, "Falha ao salvar o cadastro.");
             ModelState.AddModelError("", "Não foi possível concluir o cadastro. Tente novamente.");
             return false;
         }
     }
 
-    // Guarda só os dígitos, com o código do país: "+55 (11) 91234-5678" -> "5511912345678"
-    private static string? NormalizarTelefone(string telefone)
+     private static string? NormalizarTelefone(string telefone)
     {
         string digitos = new string(telefone.Where(char.IsDigit).ToArray());
 

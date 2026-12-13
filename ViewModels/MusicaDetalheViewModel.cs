@@ -1,13 +1,13 @@
 namespace Musichub_MVC.Models
 {
-    // Item da lista "Mais do Artista"
+
     public class MusicaRelacionada
     {
         public int Id { get; set; }
         public string Nome { get; set; } = "";
     }
 
-    // Tudo que a tela da música precisa
+
     public class MusicaDetalheViewModel
     {
         public int Id { get; set; }

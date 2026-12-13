@@ -1,4 +1,4 @@
-/* ===== MusicHub - Listar Usuários ===== */
+
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +30,7 @@ body {
     min-height: 100vh;
 }
 
-/* ---------- Menu lateral ---------- */
+
 .sidebar {
     width: 250px;
     flex-shrink: 0;
@@ -96,7 +96,7 @@ body {
     font-weight: 600;
 }
 
-/* ---------- Conteúdo ---------- */
+
 
 .campo {
     display: flex;
@@ -175,7 +175,6 @@ body {
     cursor: pointer;
 }
 
-/* ---------- Tabela ---------- */
 .tabela {
     margin-top: 28px;
 }
@@ -296,7 +295,6 @@ body {
     font-size: 14px;
 }
 
-/* ---------- Rodapé / paginação ---------- */
 .rodape-tabela {
     display: flex;
     align-items: center;
@@ -371,7 +369,6 @@ body {
 }
 
 
-/* ---------- Responsivo ---------- */
 @media (max-width: 900px) {
     .layout {
         flex-direction: column;

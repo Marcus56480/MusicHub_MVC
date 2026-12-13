@@ -9,12 +9,12 @@ namespace Musichub_MVC.Controllers
 {
     public class CadastroMusicaController : Controller
     {
-        // Limites de upload
-        private const long TamanhoMaxAudio = 20 * 1024 * 1024;       // 20 MB
-        private const long TamanhoMaxCapa = 5 * 1024 * 1024;         // 5 MB
-        private const long TamanhoMaxRequisicao = 26 * 1024 * 1024;  // áudio + capa + campos do form
+ 
+        private const long TamanhoMaxAudio = 20 * 1024 * 1024;       
+        private const long TamanhoMaxCapa = 5 * 1024 * 1024;       
+        private const long TamanhoMaxRequisicao = 26 * 1024 * 1024; 
 
-        // Imagem usada quando a capa não é enviada (coloque o arquivo em wwwroot/imgs)
+   
         private const string CapaPadrao = "~/imgs/music_hub_icone.png";
 
         private static readonly string[] ExtensoesAudio = { ".mp3", ".wav", ".ogg", ".m4a", ".flac" };
@@ -31,7 +31,7 @@ namespace Musichub_MVC.Controllers
             _logger = logger;
         }
 
-        // GET: /Cadastro
+      
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -40,19 +40,19 @@ namespace Musichub_MVC.Controllers
             return View(model);
         }
 
-        // POST: /Cadastro
+    
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(TamanhoMaxRequisicao)]
         [RequestFormLimits(MultipartBodyLengthLimit = TamanhoMaxRequisicao)]
         public async Task<IActionResult> Index(CadastrarMusicaViewModel model)
         {
-            // Campos vazios chegam como null, por isso o "?? string.Empty"
+  
             var nomeMusica = (model.NomeMusica ?? string.Empty).Trim();
             var nomeAlbum = (model.Album ?? string.Empty).Trim();
             var nomeArtista = (model.NomeArtista ?? string.Empty).Trim();
 
-            // ---------- Artista (procurado pelo nome digitado) ----------
+     
             Artista? artista = null;
 
             if (nomeArtista.Length > 0)
@@ -84,7 +84,6 @@ namespace Musichub_MVC.Controllers
                 }
             }
 
-            // ---------- Arquivos ----------
             if (model.ArquivoAudio is null || model.ArquivoAudio.Length == 0)
             {
                 ModelState.AddModelError(nameof(model.ArquivoAudio), "Envie o arquivo de áudio da música.");
@@ -109,7 +108,7 @@ namespace Musichub_MVC.Controllers
                 return View(model);
             }
 
-            // ---------- Gravação ----------
+   
             string? caminhoAudio = null;
             string? caminhoCapa = null;
 
@@ -144,7 +143,6 @@ namespace Musichub_MVC.Controllers
             {
                 _logger.LogError(ex, "Erro ao cadastrar a música {NomeMusica}", nomeMusica);
 
-                // Não deixa arquivos órfãos no disco
                 RemoverArquivo(caminhoAudio);
                 if (caminhoCapa != CapaPadrao)
                     RemoverArquivo(caminhoCapa);
@@ -158,11 +156,11 @@ namespace Musichub_MVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // ---------- Auxiliares ----------
+   
 
         private async Task PreencherListasAsync(CadastrarMusicaViewModel model)
         {
-            // Sugestões de artistas para o campo de texto (datalist)
+      
             model.ArtistasSugeridos = await _context.Artista
                 .AsNoTracking()
                 .Where(a => a.NomeArtistico != null)
@@ -185,7 +183,7 @@ namespace Musichub_MVC.Controllers
             return null;
         }
 
-        // Salva em wwwroot/uploads/{subpasta} com nome único e devolve o caminho relativo (ex.: /uploads/audios/xxx.mp3)
+      
         private async Task<string> SalvarArquivoAsync(IFormFile arquivo, string subpasta)
         {
             var pasta = Path.Combine(_env.WebRootPath, "uploads", subpasta);

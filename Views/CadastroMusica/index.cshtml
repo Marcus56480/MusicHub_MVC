@@ -28,9 +28,7 @@
             </a>
 
             <nav class="sidebar-menu">
-                <a href="#" class="menu-item">
-                    <i class="fa-solid fa-microphone-lines"></i> Cadastrar Artista
-                </a>
+               <a asp-controller="Biblioteca" asp-action="Biblioteca" class="menu-item"><i class="fa-solid fa-microphone-lines"></i> Descubra Mais</a>
                 <a asp-controller="CadastroMusica" asp-action="Index" class="menu-item ativo">
                     <i class="fa-solid fa-headphones"></i> Cadastrar Música
                 </a>
@@ -42,7 +40,7 @@
                 </a>
             </nav>
 
-            <a href="#" class="sidebar-sair">
+            <a asp-controller="login" asp-action="Index" class="sidebar-sair">
                 <i class="fa-solid fa-right-from-bracket"></i> sair
             </a>
         </aside>

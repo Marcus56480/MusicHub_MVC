@@ -1,8 +1,4 @@
-/* ============================================
-   MUSIC HUB — BIBLIOTECA
-   ============================================ */
 
-/* ===== Reset & base ===== */
 * {
   margin: 0;
   padding: 0;
@@ -67,9 +63,7 @@ body::after {
   50%      { transform: translate(-140px, -100px) scale(1.15); }
 }
 
-/* ============================================
-   LAYOUT
-   ============================================ */
+
 .app {
   display: grid;
   grid-template-columns: 180px 1fr;
@@ -78,9 +72,7 @@ body::after {
   z-index: 1;
 }
 
-/* ============================================
-   SIDEBAR
-   ============================================ */
+
 .sidebar {
   background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(10px);
@@ -144,9 +136,6 @@ body::after {
   text-overflow: ellipsis;
 }
 
-/* ============================================
-   CONTEÚDO
-   ============================================ */
 .conteudo {
   padding: 24px 32px;
   overflow-x: hidden;
@@ -194,9 +183,7 @@ body::after {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* ============================================
-   FILTROS
-   ============================================ */
+
 .filtros {
   display: flex;
   gap: 10px;
@@ -230,9 +217,7 @@ body::after {
   font-weight: 700;
 }
 
-/* ============================================
-   SEÇÕES
-   ============================================ */
+
 .secao {
   margin-bottom: 32px;
 }
@@ -260,9 +245,7 @@ body::after {
   color: #1ed760;
 }
 
-/* ============================================
-   CARROSSEL
-   ============================================ */
+
 .carrossel {
   position: relative;
   mask-image: linear-gradient(to right, #000 85%, transparent 100%);
@@ -295,9 +278,7 @@ body::after {
   background: rgba(255, 255, 255, 0.3);
 }
 
-/* ============================================
-   CARD
-   ============================================ */
+
 .card {
   position: relative;
   background: rgba(0, 0, 0, 0.35);
@@ -368,9 +349,6 @@ body::after {
   transform: scale(0.95);
 }
 
-/* ============================================
-   LISTA VERTICAL
-   ============================================ */
 .lista {
   list-style: none;
   display: flex;
@@ -463,9 +441,6 @@ body::after {
   transform: scale(1.08);
 }
 
-/* ============================================
-   PLAYER
-   ============================================ */
 .player {
   position: fixed;
   bottom: 0;
@@ -624,9 +599,6 @@ body::after {
   accent-color: #1ed760;
 }
 
-/* ============================================
-   ESTADO VAZIO
-   ============================================ */
 .vazio {
   text-align: center;
   padding: 60px 20px;
@@ -634,9 +606,6 @@ body::after {
   font-size: 14px;
 }
 
-/* ============================================
-   RESPONSIVO — TABLET (até 1024px)
-   ============================================ */
 @media (max-width: 1024px) {
   .app {
     grid-template-columns: 125px 1fr;
@@ -662,9 +631,7 @@ body::after {
   }
 }
 
-/* ============================================
-   RESPONSIVO — MOBILE (até 768px)
-   ============================================ */
+
 @media (max-width: 768px) {
   body {
     padding-bottom: 160px;
@@ -890,9 +857,6 @@ body::after {
   }
 }
 
-/* ============================================
-   RESPONSIVO — MOBILE PEQUENO (até 480px)
-   ============================================ */
 @media (max-width: 480px) {
   .conteudo {
     padding: 12px;

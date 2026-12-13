@@ -24,10 +24,6 @@ namespace Musichub_MVC.Controllers
             _passwordHasher = passwordHasher;
         }
 
-        // Substitua os DOIS métodos Editar (GET e POST) do UsuarioController por estes.
-        // Não esqueça do using no topo do arquivo:  using Musichub_MVC.ViewModels;  (já existe)
-
-        // ABRIR FORMULÁRIO DE EDIÇÃO
         [HttpGet]
         public async Task<IActionResult> Editar(int id)
         {
@@ -49,7 +45,7 @@ namespace Musichub_MVC.Controllers
             return View(model);
         }
 
-        // SALVAR ALTERAÇÕES
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Editar(EditarUsuarioViewModel model)
@@ -62,7 +58,7 @@ namespace Musichub_MVC.Controllers
             if (usuario == null)
                 return NotFound();
 
-            // E-mail já pertence a outro usuário?
+
             bool emailExiste = await _context.Usuario.AnyAsync(u =>
                 u.Email == model.Email &&
                 u.Id_Usuario != model.Id_Usuario);
@@ -73,7 +69,6 @@ namespace Musichub_MVC.Controllers
                 return View(model);
             }
 
-            // Foto (opcional)
             if (model.Foto is { Length: > 0 })
             {
                 var extensoes = new[] { ".jpg", ".jpeg", ".png", ".webp" };
@@ -98,7 +93,6 @@ namespace Musichub_MVC.Controllers
                 usuario.CaminhoFoto = $"/uploads/usuarios/{nomeArquivo}";
             }
 
-            // Senha (só troca se foi preenchida)
             if (!string.IsNullOrWhiteSpace(model.Senha))
             {
                 usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);

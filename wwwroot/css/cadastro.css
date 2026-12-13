@@ -1,22 +1,16 @@
-/* =====================================================================
-   Cadastro — carregado só nesta página, por cima do global.css.
-   Tudo é escopado em .cadastro-pagina para não mexer no header/footer.
-   ===================================================================== */
 
-/* O body vira uma coluna: header, área do cadastro (ocupa o que sobra), footer */
 body.pagina-login {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* Header e footer mantêm a altura própria; só a área do cadastro cresce */
+
 body.pagina-login > .cabecalho,
 body.pagina-login > .rodape {
   flex-shrink: 0;
 }
 
-/* ===== Área entre o header e o footer ===== */
 .cadastro-pagina {
   flex: 1 0 auto;
   display: flex;
@@ -41,7 +35,6 @@ body.pagina-login > .rodape {
   margin: 0;
 }
 
-/* Duas colunas iguais: o card no centro da metade esquerda, o texto no centro da metade direita */
 .cadastro-conteudo {
   width: 100%;
   max-width: 1400px;
@@ -52,7 +45,7 @@ body.pagina-login > .rodape {
   gap: clamp(32px, 5vw, 96px);
 }
 
-/* ===== Card do formulário ===== */
+
 .cadastro-pagina .form-card {
   background: #ffffff;
   border-radius: 16px;
@@ -139,7 +132,6 @@ body.pagina-login > .rodape {
   transform: translateY(0);
 }
 
-/* ===== Lado direito ===== */
 .cadastro-pagina .apresentacao {
   color: #fff;
   max-width: 460px;
@@ -166,7 +158,6 @@ body.pagina-login > .rodape {
   color: #d4f5e3;
 }
 
-/* ===== Telas menores: uma coluna, card primeiro ===== */
 @media (max-width: 900px) {
   .cadastro-conteudo {
     grid-template-columns: 1fr;
@@ -188,7 +179,6 @@ body.pagina-login > .rodape {
   }
 }
 
-/* ===== Feedback de validação (JS) ===== */
 .cadastro-pagina input.valido {
   border-color: #4CAF7D !important;
   box-shadow: 0 0 0 2px rgba(76, 175, 125, 0.15);
@@ -211,7 +201,6 @@ body.pagina-login > .rodape {
   display: block;
 }
 
-/* ===== Erros vindos do servidor (Controller) ===== */
 .cadastro-pagina .erro-servidor {
   color: #e74c3c;
   font-size: 11px;
@@ -239,7 +228,7 @@ body.pagina-login > .rodape {
   display: none;
 }
 
-/* ===== Botão ===== */
+
 .cadastro-pagina button[type="submit"]:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -404,7 +393,6 @@ body {
   height: 110px;
 }
 
-/* Quando o usuário escolhe uma foto, ela preenche o círculo */
 .avatar-user.com-foto {
   width: 100%;
   height: 100%;
@@ -482,7 +470,7 @@ body {
   filter: brightness(0.95);
 }
 
-/* ---------- Responsivo ---------- */
+
 @media (max-width: 800px) {
   .layout {
     flex-direction: column;
