@@ -13,7 +13,7 @@ public partial class Musica
 
     public int Id_Genero { get; set; }
 
-    public string Letra { get; set; } = null!;
+    public string? Letra { get; set; } 
 
     public string CapaMusica { get; set; } = null!;
 

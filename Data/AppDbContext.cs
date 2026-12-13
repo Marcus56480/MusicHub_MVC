@@ -108,6 +108,9 @@ public partial class AppDbContext : DbContext
                 .HasMaxLength(255)
                 .IsUnicode(false);
 
+                entity.Property(e => e.Letra)
+                .IsUnicode(false);
+
             entity.HasOne(d => d.Id_ArtistaNavigation).WithMany(p => p.Musica)
                 .HasForeignKey(d => d.Id_Artista)
                 .OnDelete(DeleteBehavior.ClientSetNull)

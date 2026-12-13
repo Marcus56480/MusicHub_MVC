@@ -1,0 +1,471 @@
+/* 
+============================
+	DML - Data Manipulation Language
+============================
+*/
+
+
+INSERT INTO Usuario (Nome, Email, Telefone, Senha)
+VALUES
+
+-- =====================================
+-- 30 OUVINTES
+-- =====================================
+('Lucas Ferreira', 'lucas.ferreira@email.com', '11990000001', '12345678'),
+('Gabriel Santos', 'gabriel.santos@email.com', '11990000002', '12345678'),
+('Matheus Oliveira', 'matheus.oliveira@email.com', '11990000003', '12345678'),
+('Pedro Henrique', 'pedro.henrique@email.com', '11990000004', '12345678'),
+('Rafael Costa', 'rafael.costa@email.com', '11990000005', '12345678'),
+('Bruno Almeida', 'bruno.almeida@email.com', '11990000006', '12345678'),
+('Felipe Rodrigues', 'felipe.rodrigues@email.com', '11990000007', '12345678'),
+('Gustavo Martins', 'gustavo.martins@email.com', '11990000008', '12345678'),
+('Vinicius Lima', 'vinicius.lima@email.com', '11990000009', '12345678'),
+('Thiago Carvalho', 'thiago.carvalho@email.com', '11990000010', '12345678'),
+('Mariana Souza', 'mariana.souza@email.com', '11990000011', '12345678'),
+('Beatriz Pereira', 'beatriz.pereira@email.com', '11990000012', '12345678'),
+('Juliana Gomes', 'juliana.gomes@email.com', '11990000013', '12345678'),
+('Camila Ribeiro', 'camila.ribeiro@email.com', '11990000014', '12345678'),
+('Larissa Alves', 'larissa.alves@email.com', '11990000015', '12345678'),
+('Amanda Nascimento', 'amanda.nascimento@email.com', '11990000016', '12345678'),
+('Isabela Mendes', 'isabela.mendes@email.com', '11990000017', '12345678'),
+('Leticia Barbosa', 'leticia.barbosa@email.com', '11990000018', '12345678'),
+('Eduarda Rocha', 'eduarda.rocha@email.com', '11990000019', '12345678'),
+('Ana Clara Dias', 'ana.clara@email.com', '11990000020', '12345678'),
+('Daniel Moreira', 'daniel.moreira@email.com', '11990000021', '12345678'),
+('Leonardo Teixeira', 'leonardo.teixeira@email.com', '11990000022', '12345678'),
+('Igor Fernandes', 'igor.fernandes@email.com', '11990000023', '12345678'),
+('Diego Monteiro', 'diego.monteiro@email.com', '11990000024', '12345678'),
+('Renan Cardoso', 'renan.cardoso@email.com', '11990000025', '12345678'),
+('Sofia Araujo', 'sofia.araujo@email.com', '11990000026', '12345678'),
+('Bianca Correia', 'bianca.correia@email.com', '11990000027', '12345678'),
+('Luiza Castro', 'luiza.castro@email.com', '11990000028', '12345678'),
+('Nicole Vieira', 'nicole.vieira@email.com', '11990000029', '12345678'),
+('Caio Lopes', 'caio.lopes@email.com', '11990000030', '12345678'),
+
+-- =====================================
+-- 10 ARTISTAS
+-- =====================================
+('Francisco Buarque', 'francisco.buarque@email.com', '11990000031', '12345678'),
+('Djavan Caetano Viana', 'djan.caetano@email.com', '11990000032', '12345678'),
+('Jacques Bermon', 'jacques.bermon@email.com', '11990000033', '12345678'),
+('Rita Lee Jones', 'rita.lee@email.com', '11990000034', '12345678'),
+('Tim Maia', 'tim.maia@email.com', '11990000035', '12345678'),
+('Christopher Edwin', 'edwin@email.com', '11990000036', '12345678'),
+('Mauro Mateus dos Santos', 'santos@email.com', '11990000037', '12345678'),
+('Laurin Noelle Hill', 'Laurin@email.com', '11990000038', '12345678'),
+('George Kusunoki', 'joji@email.com', '11990000039', '12345678'),
+('Tyler Gregory Okonma', 'Tyler@email.com', '11990000040', '12345678'),
+
+-- =====================================
+-- 10 ADMINISTRADORES
+-- =====================================
+('Roberto Mendes', 'roberto.mendes@email.com', '11990000041', '12345678'),
+('Fernando Silva', 'fernando.silva@email.com', '11990000042', '12345678'),
+('Ricardo Pereira', 'ricardo.pereira@email.com', '11990000043', '12345678'),
+('Marcelo Costa', 'marcelo.costa@email.com', '11990000044', '12345678'),
+('Eduardo Martins', 'eduardo.martins@email.com', '11990000045', '12345678'),
+('Patricia Oliveira', 'patricia.oliveira@email.com', '11990000046', '12345678'),
+('Renata Almeida', 'renata.almeida@email.com', '11990000047', '12345678'),
+('Claudia Rodrigues', 'claudia.rodrigues@email.com', '11990000048', '12345678'),
+('Adriana Ferreira', 'adriana.ferreira@email.com', '11990000049', '12345678'),
+('Cristiane Santos', 'cristiane.santos@email.com', '11990000050', '12345678');
+GO
+
+
+INSERT INTO Genero (Nome_Genero)
+VALUES
+-- GÊNEROS INTERNACIONAIS
+('Pop'),
+('Rock'),
+('Hard Rock'),
+('Heavy Metal'),
+('Metal Alternativo'),
+('Indie Rock'),
+('Indie Pop'),
+('Hip Hop'),
+('Rap'),
+('R&B'),
+('Soul'),
+('Funk'),
+('Jazz'),
+('Blues'),
+('Reggae'),
+('Ska'),
+('Punk Rock'),
+('Grunge'),
+('Country'),
+('Folk'),
+('Disco'),
+('Electronic'),
+('House'),
+('Techno'),
+('Trance'),
+('Dubstep'),
+('Drum and Bass'),
+('K-Pop'),
+('J-Pop'),
+('Gospel'),
+
+-- GÊNEROS BRASILEIROS
+('Sertanejo'),
+('Sertanejo Universitário'),
+('MPB'),
+('Samba'),
+('Pagode'),
+('Bossa Nova'),
+('Forró'),
+('Piseiro'),
+('Funk Brasileiro'),
+('Axé'),
+('Baião'),
+('Maracatu'),
+('Frevo'),
+('Manguebeat'),
+('Choro'),
+('Samba-Enredo'),
+('Trap Brasileiro'),
+('Rap Nacional'),
+('Rock Nacional'),
+('Música Gospel Brasileira');
+GO
+
+
+INSERT INTO Artista (Id_Usuario, NomeArtistico, Id_Genero)
+SELECT
+    U.Id_Usuario,
+    A.NomeArtistico,
+    G.Id_Genero
+FROM (
+    VALUES
+    ('francisco.buarque@email.com', 'Chico Buarque', 'MPB'),
+    ('djan.caetano@email.com', 'Djavan', 'MPB'),
+    ('jacques.bermon@email.com', 'Travis Scott', 'Hip Hop'),
+    ('rita.lee@email.com', 'Rita Lee', 'Rock Nacional'),
+    ('tim.maia@email.com', 'Tim Maia', 'Soul'),
+    ('edwin@email.com', 'Frank Ocean', 'R&B'),
+    ('santos@email.com', 'Sabotage', 'Rap Nacional'),
+    ('Laurin@email.com', 'Lauryn Hill', 'R&B'),
+    ('joji@email.com', 'Joji', 'Indie Pop'),
+    ('Tyler@email.com', 'Tyler, The Creator', 'Hip Hop')
+) AS A(Email, NomeArtistico, Nome_Genero)
+INNER JOIN Usuario U
+    ON U.Email = A.Email
+INNER JOIN Genero G
+    ON G.Nome_Genero = A.Nome_Genero;
+GO
+
+
+INSERT INTO Ouvinte (Id_Usuario)
+SELECT U.Id_Usuario
+FROM Usuario U
+WHERE U.Email IN (
+    'lucas.ferreira@email.com',
+    'gabriel.santos@email.com',
+    'matheus.oliveira@email.com',
+    'pedro.henrique@email.com',
+    'rafael.costa@email.com',
+    'bruno.almeida@email.com',
+    'felipe.rodrigues@email.com',
+    'gustavo.martins@email.com',
+    'vinicius.lima@email.com',
+    'thiago.carvalho@email.com',
+    'mariana.souza@email.com',
+    'beatriz.pereira@email.com',
+    'juliana.gomes@email.com',
+    'camila.ribeiro@email.com',
+    'larissa.alves@email.com',
+    'amanda.nascimento@email.com',
+    'isabela.mendes@email.com',
+    'leticia.barbosa@email.com',
+    'eduarda.rocha@email.com',
+    'ana.clara@email.com',
+    'daniel.moreira@email.com',
+    'leonardo.teixeira@email.com',
+    'igor.fernandes@email.com',
+    'diego.monteiro@email.com',
+    'renan.cardoso@email.com',
+    'sofia.araujo@email.com',
+    'bianca.correia@email.com',
+    'luiza.castro@email.com',
+    'nicole.vieira@email.com',
+    'caio.lopes@email.com'
+);
+GO
+
+
+INSERT INTO Administrador (NIF, Id_Usuario)
+SELECT
+    A.NIF,
+    U.Id_Usuario
+FROM (
+    VALUES
+    ('12345678901', 'roberto.mendes@email.com'),
+    ('23456789012', 'fernando.silva@email.com'),
+    ('34567890123', 'ricardo.pereira@email.com'),
+    ('45678901234', 'marcelo.costa@email.com'),
+    ('56789012345', 'eduardo.martins@email.com'),
+    ('67890123456', 'patricia.oliveira@email.com'),
+    ('78901234567', 'renata.almeida@email.com'),
+    ('89012345678', 'claudia.rodrigues@email.com'),
+    ('90123456789', 'adriana.ferreira@email.com'),
+    ('01234567890', 'cristiane.santos@email.com')
+) AS A(NIF, Email)
+INNER JOIN Usuario U
+    ON U.Email = A.Email;
+GO
+
+
+INSERT INTO Usuario (Nome, Email, Telefone, Senha)
+VALUES
+('Antônio Carlos Belchior', 'belchior@email.com', '11990000051', '12345678'),
+('João Rubinato', 'adoniran@email.com', '11990000052', '12345678'),
+('Marisa Monte', 'marisa.monte@email.com', '11990000053', '12345678'),
+('Charlie Brown Jr.', 'charlie.brown@email.com', '11990000054', '12345678'),
+('Pink Floyd', 'pink.floyd@email.com', '11990000055', '12345678'),
+('Kendrick Lamar', 'kendrick.lamar@email.com', '11990000056', '12345678');
+GO
+
+
+INSERT INTO Artista (Id_Usuario, NomeArtistico, Id_Genero)
+SELECT
+    U.Id_Usuario,
+    A.NomeArtistico,
+    G.Id_Genero
+FROM (
+    VALUES
+    ('belchior@email.com', 'Belchior', 'MPB'),
+    ('adoniran@email.com', 'Adoniran Barbosa', 'Samba'),
+    ('marisa.monte@email.com', 'Marisa Monte', 'MPB'),
+    ('charlie.brown@email.com', 'Charlie Brown Jr.', 'Rock Nacional'),
+    ('pink.floyd@email.com', 'Pink Floyd', 'Rock'),
+    ('kendrick.lamar@email.com', 'Kendrick Lamar', 'Rap')
+) AS A(Email, NomeArtistico, Nome_Genero)
+INNER JOIN Usuario U
+    ON U.Email = A.Email
+INNER JOIN Genero G
+    ON G.Nome_Genero = A.Nome_Genero;
+GO
+
+
+INSERT INTO Musica
+    (NomeMusica, Id_Artista, Id_Genero, CapaMusica, ArquivoAudio, Letra)
+SELECT
+    M.NomeMusica,
+    A.Id_Artista,
+    G.Id_Genero,
+    CONCAT('/capas/', M.Arquivo, '.jpg'),
+    CONCAT('/audios/', M.Arquivo, '.mp3'),
+    M.Letra
+FROM (
+    VALUES
+
+    -- =====================================
+    -- CHICO BUARQUE (6)
+    -- =====================================
+    ('Chico Buarque', 'MPB', 'Construção', 'chico-construcao', 'A cidade desperta sob o peso da rotina.\nCada passo carrega uma história esquecida.\nEntre concreto e sonhos, alguém procura seu lugar.'),
+    ('Chico Buarque', 'MPB', 'Apesar de Você', 'chico-apesar-de-voce', 'Mesmo quando a noite parece não ter fim.\nExiste uma esperança esperando pelo amanhã.\nNenhuma tempestade consegue durar para sempre.'),
+    ('Chico Buarque', 'MPB', 'João e Maria', 'chico-joao-e-maria', 'Inventamos um mundo feito de imaginação.\nCastelos surgiam em cada brincadeira.\nE o tempo guardou nossa infância em segredo.'),
+    ('Chico Buarque', 'MPB', 'Cálice', 'chico-calice', 'Há palavras escondidas atrás do silêncio.\nVozes procuram espaço para existir.\nA verdade insiste em atravessar a escuridão.'),
+    ('Chico Buarque', 'MPB', 'O Que Será', 'chico-o-que-sera', 'Existe algo que ninguém consegue explicar.\nUm sentimento que atravessa gerações.\nUma pergunta que continua sem resposta.'),
+    ('Chico Buarque', 'MPB', 'A Banda', 'chico-a-banda', 'A rua inteira esqueceu suas preocupações.\nQuando a música começou a passar.\nPor alguns instantes todos voltaram a sorrir.'),
+
+    -- =====================================
+    -- DJAVAN (6)
+    -- =====================================
+    ('Djavan', 'MPB', 'Oceano', 'djavan-oceano', 'Meu pensamento atravessa mares distantes.\nProcurando o caminho de volta para você.\nComo ondas que nunca deixam de retornar.'),
+    ('Djavan', 'MPB', 'Flor de Lis', 'djavan-flor-de-lis', 'Uma flor nasceu no meio da saudade.\nCarregando lembranças de outro verão.\nE um amor que ainda procura explicação.'),
+    ('Djavan', 'MPB', 'Samurai', 'djavan-samurai', 'Teus olhos iluminam minha direção.\nComo estrelas desenhadas no horizonte.\nMeu coração encontra paz nessa imensidão.'),
+    ('Djavan', 'MPB', 'Sina', 'djavan-sina', 'O destino escreveu caminhos diferentes.\nMas nossos passos voltaram a se encontrar.\nComo duas melodias feitas para combinar.'),
+    ('Djavan', 'MPB', 'Lilás', 'djavan-lilas', 'O céu se veste de cores ao entardecer.\nE a brisa traz lembranças de você.\nMeu mundo ganha tons que nunca conheci.'),
+    ('Djavan', 'MPB', 'Meu Bem Querer', 'djavan-meu-bem-querer', 'Guardo teu sorriso em cada pensamento.\nMesmo quando a distância insiste em ficar.\nMeu carinho encontra formas de atravessar.'),
+
+    -- =====================================
+    -- TRAVIS SCOTT (6)
+    -- =====================================
+    ('Travis Scott', 'Hip Hop', 'Sicko Mode', 'travis-sicko-mode', 'Luzes atravessam a cidade durante a noite.\nMotores aceleram enquanto o grave domina.\nO palco transforma o silêncio em movimento.'),
+    ('Travis Scott', 'Hip Hop', 'Goosebumps', 'travis-goosebumps', 'O ambiente muda quando você aparece.\nCada batida provoca uma sensação diferente.\nA noite parece não querer terminar.'),
+    ('Travis Scott', 'Hip Hop', 'Highest in the Room', 'travis-highest-in-the-room', 'Acima das luzes encontro minha direção.\nO mundo parece pequeno lá de cima.\nMas ainda procuro um lugar para descansar.'),
+    ('Travis Scott', 'Hip Hop', 'FE!N', 'travis-fein', 'A multidão responde ao som repetido.\nAs luzes acompanham cada movimento.\nA energia cresce sem pedir permissão.'),
+    ('Travis Scott', 'Hip Hop', 'Butterfly Effect', 'travis-butterfly-effect', 'Pequenas escolhas mudaram minha trajetória.\nUm instante transformou todo o cenário.\nNada permanece exatamente como antes.'),
+    ('Travis Scott', 'Hip Hop', 'Antidote', 'travis-antidote', 'A madrugada esconde histórias pela cidade.\nO ritmo afasta qualquer preocupação.\nPor algumas horas esqueço o mundo lá fora.'),
+
+    -- =====================================
+    -- RITA LEE (6)
+    -- =====================================
+    ('Rita Lee', 'Rock Nacional', 'Ovelha Negra', 'rita-ovelha-negra', 'Nunca precisei seguir a mesma estrada.\nMinha liberdade não cabe em padrões.\nPrefiro descobrir meu próprio caminho.'),
+    ('Rita Lee', 'Rock Nacional', 'Lança Perfume', 'rita-lanca-perfume', 'A noite começa com um sorriso diferente.\nO salão inteiro acompanha a melodia.\nE a alegria toma conta do lugar.'),
+    ('Rita Lee', 'Rock Nacional', 'Mania de Você', 'rita-mania-de-voce', 'Existe uma atração difícil de explicar.\nUm encontro que muda a temperatura do ar.\nE uma lembrança que insiste em voltar.'),
+    ('Rita Lee', 'Rock Nacional', 'Saúde', 'rita-saude', 'Quero distância das preocupações.\nMais tempo para aquilo que me faz feliz.\nE liberdade para viver cada momento.'),
+    ('Rita Lee', 'Rock Nacional', 'Agora Só Falta Você', 'rita-agora-so-falta-voce', 'A vida abriu uma nova oportunidade.\nDeixei para trás aquilo que me prendia.\nAgora só falta você chegar.'),
+    ('Rita Lee', 'Rock Nacional', 'Erva Venenosa', 'rita-erva-venenosa', 'Nem todo sorriso revela boas intenções.\nExistem palavras que escondem armadilhas.\nAprendi a enxergar além das aparências.'),
+
+    -- =====================================
+    -- TIM MAIA (6)
+    -- =====================================
+    ('Tim Maia', 'Soul', 'Gostava Tanto de Você', 'tim-gostava-tanto-de-voce', 'Fotografias guardam momentos que passaram.\nAlgumas lembranças continuam presentes.\nMesmo quando os caminhos se separam.'),
+    ('Tim Maia', 'Soul', 'Azul da Cor do Mar', 'tim-azul-da-cor-do-mar', 'O horizonte encontra o azul do oceano.\nUma brisa atravessa meus pensamentos.\nE o coração encontra tranquilidade.'),
+    ('Tim Maia', 'Soul', 'Não Quero Dinheiro', 'tim-nao-quero-dinheiro', 'O que realmente importa não tem preço.\nUm abraço vale mais que qualquer riqueza.\nO amor transforma qualquer dia comum.'),
+    ('Tim Maia', 'Soul', 'Descobridor dos Sete Mares', 'tim-descobridor-dos-sete-mares', 'Parto sem medo de novos caminhos.\nO oceano guarda histórias desconhecidas.\nCada viagem revela um pouco de mim.'),
+    ('Tim Maia', 'Soul', 'Sossego', 'tim-sossego', 'Quero encontrar um lugar tranquilo.\nOnde o tempo não precise correr.\nE meus pensamentos possam descansar.'),
+    ('Tim Maia', 'Soul', 'Primavera', 'tim-primavera', 'Depois do inverno chega outra estação.\nAs flores anunciam novos começos.\nE a esperança volta a florescer.'),
+
+    -- =====================================
+    -- FRANK OCEAN (5)
+    -- =====================================
+    ('Frank Ocean', 'R&B', 'Thinkin Bout You', 'frank-thinkin-bout-you', 'A distância não apaga certas memórias.\nAinda encontro você em pensamentos.\nComo uma fotografia guardada no tempo.'),
+    ('Frank Ocean', 'R&B', 'Pink + White', 'frank-pink-white', 'O céu muda de cor lentamente.\nEnquanto observamos o mundo passar.\nAlguns momentos merecem durar para sempre.'),
+    ('Frank Ocean', 'R&B', 'Ivy', 'frank-ivy', 'Lembro dos dias em que tudo era novo.\nDas conversas que atravessavam a madrugada.\nE das promessas que ficaram pelo caminho.'),
+    ('Frank Ocean', 'R&B', 'Nights', 'frank-nights', 'A cidade divide a noite em capítulos.\nCada esquina revela outra história.\nE o amanhã parece distante daqui.'),
+    ('Frank Ocean', 'R&B', 'Lost', 'frank-lost', 'Procuramos respostas em lugares distantes.\nEnquanto esquecemos o que está perto.\nÀs vezes precisamos nos perder para voltar.'),
+
+    -- =====================================
+    -- SABOTAGE (5)
+    -- =====================================
+    ('Sabotage', 'Rap Nacional', 'Um Bom Lugar', 'sabotage-um-bom-lugar', 'Procuro um espaço onde exista respeito.\nOnde a esperança não seja privilégio.\nE todos possam construir um futuro melhor.'),
+    ('Sabotage', 'Rap Nacional', 'Rap é Compromisso', 'sabotage-rap-e-compromisso', 'Minha voz carrega histórias da rua.\nCada verso representa uma realidade.\nA música transforma vivências em mensagem.'),
+    ('Sabotage', 'Rap Nacional', 'Respeito é Pra Quem Tem', 'sabotage-respeito', 'Respeito se conquista com atitude.\nNão depende de aparência ou riqueza.\nA verdadeira força está no caráter.'),
+    ('Sabotage', 'Rap Nacional', 'Mun Rá', 'sabotage-mun-ra', 'A cidade ensina através das dificuldades.\nCada experiência deixa uma marca.\nE a caminhada continua apesar dos obstáculos.'),
+    ('Sabotage', 'Rap Nacional', 'Cabeça de Nego', 'sabotage-cabeca-de-nego', 'Minha história merece ser contada.\nMinha identidade não será apagada.\nCarrego minhas raízes com orgulho.'),
+
+    -- =====================================
+    -- LAURYN HILL (5)
+    -- =====================================
+    ('Lauryn Hill', 'R&B', 'Doo Wop (That Thing)', 'lauryn-doo-wop', 'A aparência não revela quem somos.\nA verdadeira beleza começa por dentro.\nO respeito precisa acompanhar nossas escolhas.'),
+    ('Lauryn Hill', 'R&B', 'Ex-Factor', 'lauryn-ex-factor', 'Tentamos encontrar equilíbrio entre dois mundos.\nMas nem todo sentimento encontra resposta.\nAlgumas despedidas também ensinam.'),
+    ('Lauryn Hill', 'R&B', 'To Zion', 'lauryn-to-zion', 'Uma nova vida transforma todos os planos.\nO futuro ganha um significado diferente.\nE o amor encontra outra dimensão.'),
+    ('Lauryn Hill', 'R&B', 'Everything Is Everything', 'lauryn-everything', 'O tempo revela aquilo que não enxergamos.\nCada dificuldade pode ensinar alguma coisa.\nO amanhã ainda guarda possibilidades.'),
+    ('Lauryn Hill', 'R&B', 'Lost Ones', 'lauryn-lost-ones', 'Nem todos compreendem nossas decisões.\nAlguns caminhos exigem coragem.\nA consciência precisa permanecer tranquila.'),
+
+    -- =====================================
+    -- JOJI (5)
+    -- =====================================
+    ('Joji', 'Indie Pop', 'Slow Dancing in the Dark', 'joji-slow-dancing', 'Dançamos enquanto a noite desaparece.\nSem saber o que virá depois.\nApenas tentando guardar o último instante.'),
+    ('Joji', 'Indie Pop', 'Sanctuary', 'joji-sanctuary', 'Encontro abrigo quando você está por perto.\nO mundo parece menos distante.\nE a solidão perde sua força.'),
+    ('Joji', 'Indie Pop', 'Glimpse of Us', 'joji-glimpse', 'Uma lembrança atravessa o presente.\nProcuro no agora aquilo que já passou.\nMas cada pessoa tem sua própria história.'),
+    ('Joji', 'Indie Pop', 'Run', 'joji-run', 'A estrada desaparece atrás de nós.\nNão sabemos onde termina essa viagem.\nMas continuamos seguindo em frente.'),
+    ('Joji', 'Indie Pop', 'YEAH RIGHT', 'joji-yeah-right', 'Nem tudo acontece como imaginamos.\nÀs vezes o silêncio responde melhor.\nDo que qualquer promessa vazia.'),
+
+    -- =====================================
+    -- TYLER, THE CREATOR (5)
+    -- =====================================
+    ('Tyler, The Creator', 'Hip Hop', 'EARFQUAKE', 'tyler-earfquake', 'Meu mundo muda quando você chega.\nTudo parece sair do lugar.\nMas talvez seja exatamente disso que preciso.'),
+    ('Tyler, The Creator', 'Hip Hop', 'See You Again', 'tyler-see-you-again', 'Imagino encontros que ainda não aconteceram.\nConversas que ficaram apenas na mente.\nE um futuro que quero conhecer.'),
+    ('Tyler, The Creator', 'Hip Hop', 'WUSYANAME', 'tyler-wusyaname', 'A cidade apresenta rostos desconhecidos.\nUm encontro desperta curiosidade.\nE a conversa começa sem planejamento.'),
+    ('Tyler, The Creator', 'Hip Hop', 'Who Dat Boy', 'tyler-who-dat-boy', 'Chego com ideias diferentes das demais.\nNão preciso seguir todas as regras.\nMinha criatividade escolhe a direção.'),
+    ('Tyler, The Creator', 'Hip Hop', 'NEW MAGIC WAND', 'tyler-new-magic-wand', 'Pensamentos atravessam minha cabeça.\nA intensidade transforma cada instante.\nE o silêncio parece impossível.'),
+
+    -- =====================================
+    -- BELCHIOR (5)
+    -- =====================================
+    ('Belchior', 'MPB', 'Apenas um Rapaz Latino-Americano', 'belchior-rapaz-latino', 'Carrego sonhos de uma terra distante.\nMinha identidade acompanha cada passo.\nE o futuro continua sendo construído.'),
+    ('Belchior', 'MPB', 'Como Nossos Pais', 'belchior-como-nossos-pais', 'O tempo muda nossas perspectivas.\nMas algumas perguntas permanecem.\nPrecisamos encontrar nossas próprias respostas.'),
+    ('Belchior', 'MPB', 'Sujeito de Sorte', 'belchior-sujeito-de-sorte', 'A vida apresenta caminhos inesperados.\nMesmo diante das dificuldades sigo adiante.\nAinda existe esperança para recomeçar.'),
+    ('Belchior', 'MPB', 'Velha Roupa Colorida', 'belchior-velha-roupa', 'O mundo não permanece igual.\nNovas ideias surgem a cada geração.\nÉ preciso coragem para mudar.'),
+    ('Belchior', 'MPB', 'Alucinação', 'belchior-alucinacao', 'A realidade ultrapassa a imaginação.\nCada pessoa enxerga um mundo diferente.\nE a verdade ganha muitas formas.'),
+
+    -- =====================================
+    -- ADONIRAN BARBOSA (5)
+    -- =====================================
+    ('Adoniran Barbosa', 'Samba', 'Trem das Onze', 'adoniran-trem-das-onze', 'O último trem anuncia a despedida.\nA cidade começa a ficar silenciosa.\nE alguém promete voltar no dia seguinte.'),
+    ('Adoniran Barbosa', 'Samba', 'Saudosa Maloca', 'adoniran-saudosa-maloca', 'Aquele lugar guardava nossa história.\nEntre risadas e dificuldades vivemos juntos.\nHoje restam apenas lembranças.'),
+    ('Adoniran Barbosa', 'Samba', 'Samba do Arnesto', 'adoniran-samba-arnesto', 'Os amigos combinaram uma reunião.\nMas alguém esqueceu de aparecer.\nE a conversa virou história na esquina.'),
+    ('Adoniran Barbosa', 'Samba', 'Tiro ao Álvaro', 'adoniran-tiro-ao-alvaro', 'Um olhar atravessa a multidão.\nE o coração perde completamente a direção.\nCertas paixões não pedem licença.'),
+    ('Adoniran Barbosa', 'Samba', 'Iracema', 'adoniran-iracema', 'Uma lembrança permanece na rua antiga.\nO tempo não apaga toda saudade.\nE algumas histórias nunca terminam.'),
+
+    -- =====================================
+    -- MARISA MONTE (5)
+    -- =====================================
+    ('Marisa Monte', 'MPB', 'Ainda Bem', 'marisa-ainda-bem', 'A vida surpreende quando menos esperamos.\nUm encontro pode mudar nossa direção.\nE transformar um dia comum em especial.'),
+    ('Marisa Monte', 'MPB', 'Vilarejo', 'marisa-vilarejo', 'Existe um lugar feito de tranquilidade.\nOnde as pessoas compartilham o que têm.\nE a simplicidade encontra seu valor.'),
+    ('Marisa Monte', 'MPB', 'Beija Eu', 'marisa-beija-eu', 'A proximidade revela novos sentimentos.\nUm gesto pode dizer muito mais que palavras.\nE o carinho transforma o ambiente.'),
+    ('Marisa Monte', 'MPB', 'Amor I Love You', 'marisa-amor-i-love-you', 'As palavras encontram diferentes idiomas.\nMas o sentimento permanece universal.\nO amor encontra sua própria linguagem.'),
+    ('Marisa Monte', 'MPB', 'Depois', 'marisa-depois', 'Depois da tempestade vem a calmaria.\nO coração aprende a seguir adiante.\nE o tempo apresenta novas possibilidades.'),
+
+    -- =====================================
+    -- CHARLIE BROWN JR. (5)
+    -- =====================================
+    ('Charlie Brown Jr.', 'Rock Nacional', 'Zóio de Lula', 'cbjr-zoio-de-lula', 'A praia desperta com o sol chegando.\nO vento acompanha o movimento das ondas.\nE a liberdade toma conta do dia.'),
+    ('Charlie Brown Jr.', 'Rock Nacional', 'Só os Loucos Sabem', 'cbjr-so-os-loucos', 'Nem sempre encontramos todas as respostas.\nMas cada experiência ensina alguma coisa.\nA vida continua surpreendendo.'),
+    ('Charlie Brown Jr.', 'Rock Nacional', 'Dias de Luta, Dias de Glória', 'cbjr-dias-de-luta', 'Cada conquista exige perseverança.\nOs obstáculos fazem parte da caminhada.\nE a vitória ganha outro significado.'),
+    ('Charlie Brown Jr.', 'Rock Nacional', 'Lugar ao Sol', 'cbjr-lugar-ao-sol', 'Procuro um espaço para ser quem sou.\nSem abandonar meus sonhos pelo caminho.\nAinda existe um lugar esperando por mim.'),
+    ('Charlie Brown Jr.', 'Rock Nacional', 'Proibida pra Mim', 'cbjr-proibida-pra-mim', 'Um sentimento aparece inesperadamente.\nMesmo quando tudo parece complicado.\nO coração insiste em continuar.'),
+
+    -- =====================================
+    -- PINK FLOYD (5)
+    -- =====================================
+    ('Pink Floyd', 'Rock', 'Wish You Were Here', 'pinkfloyd-wish-you-were-here', 'A ausência transforma os dias comuns.\nO silêncio ocupa lugares conhecidos.\nE a memória mantém tudo por perto.'),
+    ('Pink Floyd', 'Rock', 'Time', 'pinkfloyd-time', 'Os relógios continuam avançando.\nEnquanto adiamos nossos próprios sonhos.\nAté percebermos que o presente está passando.'),
+    ('Pink Floyd', 'Rock', 'Comfortably Numb', 'pinkfloyd-comfortably-numb', 'Entre pensamentos encontro um vazio.\nAs vozes parecem distantes demais.\nE procuro uma forma de sentir novamente.'),
+    ('Pink Floyd', 'Rock', 'Another Brick in the Wall', 'pinkfloyd-another-brick', 'Cada pessoa constrói sua própria parede.\nMas ninguém precisa viver isolado.\nA liberdade começa quando questionamos.'),
+    ('Pink Floyd', 'Rock', 'Money', 'pinkfloyd-money', 'A riqueza promete inúmeras possibilidades.\nMas não consegue comprar todos os momentos.\nExistem valores que não cabem em números.'),
+
+    -- =====================================
+    -- KENDRICK LAMAR (5)
+    -- =====================================
+    ('Kendrick Lamar', 'Rap', 'HUMBLE.', 'kendrick-humble', 'A confiança não precisa de aprovação.\nO respeito começa pelas próprias atitudes.\nE a humildade mantém os pés no chão.'),
+    ('Kendrick Lamar', 'Rap', 'DNA.', 'kendrick-dna', 'Minha história está presente em cada escolha.\nCarrego as marcas de quem veio antes.\nE construo meu próprio legado.'),
+    ('Kendrick Lamar', 'Rap', 'Alright', 'kendrick-alright', 'Mesmo quando o caminho parece difícil.\nA esperança continua acompanhando a jornada.\nAmanhã ainda podemos recomeçar.'),
+    ('Kendrick Lamar', 'Rap', 'Money Trees', 'kendrick-money-trees', 'Os sonhos crescem em terrenos difíceis.\nA cidade apresenta caminhos diferentes.\nE cada escolha possui consequências.'),
+    ('Kendrick Lamar', 'Rap', 'Swimming Pools (Drank)', 'kendrick-swimming-pools', 'A multidão esconde conflitos pessoais.\nNem toda celebração representa felicidade.\nÉ preciso reconhecer os próprios limites.'),
+
+    -- =====================================
+    -- KANYE WEST (5)
+    -- =====================================
+    ('Kanye West', 'Hip Hop', 'Stronger', 'kanye-stronger', 'Cada queda ensina uma nova maneira de levantar.\nA determinação transforma obstáculos em caminhos.\nE a força nasce da persistência.'),
+    ('Kanye West', 'Hip Hop', 'Gold Digger', 'kanye-gold-digger', 'As aparências podem esconder interesses.\nNem toda relação possui as mesmas intenções.\nÉ preciso enxergar além do brilho.'),
+    ('Kanye West', 'Hip Hop', 'Heartless', 'kanye-heartless', 'O inverno chegou sem avisar.\nAs palavras ficaram presas na memória.\nE o coração tenta encontrar calor.'),
+    ('Kanye West', 'Hip Hop', 'Flashing Lights', 'kanye-flashing-lights', 'As luzes iluminam uma noite agitada.\nA fama transforma a percepção do mundo.\nMas ainda procuro algo verdadeiro.'),
+    ('Kanye West', 'Hip Hop', 'POWER', 'kanye-power', 'O poder exige responsabilidade.\nCada decisão pode transformar muitas vidas.\nA verdadeira força precisa de propósito.')
+
+) AS M(NomeArtista, Nome_Genero, NomeMusica, Arquivo, Letra)
+
+INNER JOIN Artista A
+    ON A.NomeArtistico = M.NomeArtista
+
+INNER JOIN Genero G
+    ON G.Nome_Genero = M.Nome_Genero;
+GO
+
+Insert INTO Playlist (NomePlaylist, Id_Usuario, Id_Musica, CaminhoImagem)
+VALUES 
+       ('Travis Scott', 1, 13, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 14, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 15, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 16, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 17, 'Carrossel1.Vertical.jpg'),
+       ('Travis Scott', 1, 18, 'Carrossel1.Vertical.jpg'),
+       ('Chico Buarque', 1, 6, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 1, 2, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 1, 3, 'Carrossel1.Chico-buarque.jpg'),
+       ('Chico Buarque', 1, 4, 'Carrossel1.Chico-buarque.jpg'),
+       ('Tim Maia', 1, 25, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 1, 26, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 1, 27, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 1, 28, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 1, 29, 'Carrossel1.Tim-maia.jpg'),
+       ('Tim Maia', 1, 30, 'Carrossel1.Tim-maia.jpg'),
+       ('Para Sofrer de Amor', 1, 7, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 1, 8, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 1, 9, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 1, 10, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 1, 11, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Para Sofrer de Amor', 1, 12, 'Carrossel1.Pra-Sofrer-De-Amor.jpg'),
+       ('Antigas', 1, 63, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 19, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 20, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 21, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 22, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 23, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 24, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 56, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 58, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 60, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 62, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Antigas', 1, 64, 'Carrossel1.Eu-sou-do-Brasil.jpg'),
+       ('Meu Trem das Onze', 1, 66, 'Carrossel1.Meu-trem-das-onzes.jpg'),
+       ('Marisa Monte', 1, 76, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 1, 78, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 1, 80, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 1, 82, 'Carrossel1.Marisa-monte.jpg'),
+       ('Marisa Monte', 1, 84, 'Carrossel1.Marisa-monte.jpg')
+       GO

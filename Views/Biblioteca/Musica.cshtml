@@ -1,0 +1,136 @@
+@model Musichub_MVC.Models.MusicaDetalheViewModel
+
+@{
+    ViewData["Title"] = "MusicHub | " + Model.Nome;
+
+    // Se vier só o nome do arquivo, usa a pasta da biblioteca;
+    // se vier um caminho (ex: "/uploads/foto.jpg"), usa ele direto.
+    string Img(string arquivo)
+    {
+        if (arquivo.StartsWith("~")) return Url.Content(arquivo);
+        if (arquivo.StartsWith("/")) return Url.Content("~" + arquivo);
+        if (arquivo.StartsWith("http")) return arquivo;
+        return Url.Content("~/imgs/imagens. biblioteca/" + arquivo);
+    }
+
+    var capa = Img(Model.Capa);
+
+    // Botão voltar: volta para a playlist de onde veio (ou para a Biblioteca)
+    var urlVoltar = string.IsNullOrEmpty(Model.Playlist)
+        ? Url.Action("Biblioteca", "Biblioteca")
+        : Url.Action("Playlist", "Biblioteca", new { nome = Model.Playlist });
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/global.css" />
+    <link rel="stylesheet" href="~/css/musica.css" asp-append-version="true" />
+}
+
+<div class="pagina-musica">
+    <section class="pag-esquerda">
+        <a href="@urlVoltar" class="sair">
+            <i class="fa-solid fa-angle-left"></i>
+        </a>
+
+        <article class="infos card">
+            <img src="@capa" alt="Capa da faixa @Model.Nome de @Model.Artista">
+
+            <h2>@Model.Nome</h2>
+            <a href="#">
+                <h3>@Model.Artista</h3>
+            </a>
+        </article>
+
+        <article class="infos card">
+            <h2>Mais do Artista</h2>
+            <nav>
+                @foreach (var m in Model.MaisDoArtista)
+                {
+                    <a href="@Url.Action("Musica", "Biblioteca", new { id = m.Id, playlist = Model.Playlist })">
+                        <img src="@capa" alt="Capa da faixa @m.Nome de @Model.Artista">
+                        <h3 class="nome-musica">@m.Nome</h3>
+                    </a>
+                }
+            </nav>
+        </article>
+
+        <h2 id="titulo-fora">Ano de Lançamento</h2>
+        <article class="infos card">
+            <p>@(string.IsNullOrEmpty(Model.Ano) ? "—" : Model.Ano)</p>
+        </article>
+
+        <h2 id="titulo-fora">Compositor(a)</h2>
+        <article class="infos card">
+            <p>@Model.Compositor</p>
+        </article>
+    </section>
+
+    <section class="letras card">
+        <div class="letra">
+            <h2>Letra</h2>
+            <span></span>
+        </div>
+
+        <div class="letra-musica">
+            <p>@(string.IsNullOrWhiteSpace(Model.Letra) ? "Letra indisponível no momento." : Model.Letra)</p>
+        </div>
+
+        <article class="player card">
+            <div class="primeira-parte">
+                <button class="botao">
+                    <i class="fa-solid fa-backward"></i>
+                </button>
+
+                <button class="botao">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+
+                <button class="botao">
+                    <i class="fa-solid fa-forward"></i>
+                </button>
+            </div>
+
+            <div class="mini" id="mini-infos">
+
+                <img src="@capa" alt="Imagem da faixa em miniatura">
+
+                <div class="musica-info">
+                    <p>@Model.Nome</p>
+                    <p>@Model.Artista</p>
+                </div>
+
+                <button class="botao">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </button>
+
+                <button class="botao">
+                    <i class="fa-solid fa-headphones"></i>
+                </button>
+            </div>
+
+            <div class="segunda-parte">
+                <button class="botao">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                </button>
+
+                <button class="botao">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+
+                <button class="botao">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </article>
+    </section>
+</div>
+
+<style>
+    .cabecalho {
+        display: none;
+    }
+</style>

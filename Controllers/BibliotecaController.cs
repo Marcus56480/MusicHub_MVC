@@ -10,7 +10,6 @@ namespace Musichub_MVC.Controllers
     {
         private readonly AppDbContext _context;
 
-        // Imagem usada quando o artista não tem foto cadastrada (nome do arquivo em wwwroot/imgs/imagens. biblioteca/)
         private const string ImgPadrao = "Carrossel.Vertical.jpg";
 
         public BibliotecaController(AppDbContext context)
@@ -47,14 +46,12 @@ namespace Musichub_MVC.Controllers
                 // ---------- MÚSICAS (as favoritas do usuário) ----------
                 Musicas = await ObterMusicas(idUsuario)
 
-                // Podcasts, Episodios e Downloads ainda não têm tabela no banco,
-                // por isso ficam vazios (a tela mostra "Nada por aqui ainda.").
             };
 
             return View(vm);
         }
 
-        // Tela de detalhe: /Biblioteca/Playlist?nome=Rock Brasileiro
+
         public async Task<IActionResult> Playlist(string nome)
         {
             if (string.IsNullOrWhiteSpace(nome)) return NotFound();
@@ -67,6 +64,7 @@ namespace Musichub_MVC.Controllers
                 .Select(p => new
                 {
                     p.CaminhoImagem,
+                    IdMusica = p.Id_Musica,
                     Titulo = p.Id_MusicaNavigation.NomeMusica,
                     Artista = p.Id_MusicaNavigation.Id_ArtistaNavigation.NomeArtistico,
                     Genero = p.Id_MusicaNavigation.Id_GeneroNavigation.Nome_Genero
@@ -83,11 +81,64 @@ namespace Musichub_MVC.Controllers
                     .Select((l, i) => new FaixaPlaylist
                     {
                         Numero = i + 1,
+                        IdMusica = l.IdMusica,
                         Titulo = l.Titulo,
                         Artista = l.Artista ?? "Artista desconhecido",
                         Genero = l.Genero
                     })
                     .ToList()
+            };
+
+            return View(vm);
+        }
+        public async Task<IActionResult> Musica(int id, string? playlist)
+        {
+            var musica = await _context.Musica
+                .Where(m => m.Id_Musica == id)
+                .Select(m => new
+                {
+                    m.NomeMusica,
+                    m.Letra,
+                    m.Id_Artista,
+                    Artista = m.Id_ArtistaNavigation.NomeArtistico
+                })
+                .FirstOrDefaultAsync();
+
+            if (musica == null) return NotFound();
+
+            string capa = ImgPadrao;
+            if (!string.IsNullOrWhiteSpace(playlist))
+            {
+                int idUsuario = ObterIdUsuario();
+
+                var imgPlaylist = await _context.Playlist
+                    .Where(p => p.NomePlaylist == playlist
+                             && p.Id_Usuario == idUsuario
+                             && p.CaminhoImagem != null
+                             && p.CaminhoImagem != "")
+                    .Select(p => p.CaminhoImagem)
+                    .FirstOrDefaultAsync();
+
+                if (!string.IsNullOrEmpty(imgPlaylist)) capa = imgPlaylist;
+            }
+
+            var maisDoArtista = await _context.Musica
+                .Where(m => m.Id_Artista == musica.Id_Artista && m.Id_Musica != id)
+                .OrderBy(m => m.NomeMusica)
+                .Take(4)
+                .Select(m => new MusicaRelacionada { Id = m.Id_Musica, Nome = m.NomeMusica })
+                .ToListAsync();
+
+            var vm = new MusicaDetalheViewModel
+            {
+                Id = id,
+                Nome = musica.NomeMusica,
+                Artista = musica.Artista ?? "Artista desconhecido",
+                Capa = capa,
+                Playlist = playlist,
+                Compositor = musica.Artista ?? "Artista desconhecido",
+                Letra = musica.Letra,
+                MaisDoArtista = maisDoArtista
             };
 
             return View(vm);
@@ -162,12 +213,10 @@ namespace Musichub_MVC.Controllers
                 .ToList();
         }
 
-    
         private int ObterIdUsuario()
         {
             var claim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             return int.TryParse(claim, out var id) ? id : 0;
-
         }
     }
 }

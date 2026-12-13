@@ -4,13 +4,14 @@ namespace Musichub_MVC.Models
     public class FaixaPlaylist
     {
         public int Numero { get; set; }
+        public int IdMusica { get; set; }
         public string Titulo { get; set; } = "";
         public string Artista { get; set; } = "";
         public string Genero { get; set; } = "";
-        public string Duracao { get; set; } = "—";   // o banco ainda não tem coluna de duração
+        public string Duracao { get; set; } = "—";   
     }
 
-    // Tudo que a tela de detalhe da playlist precisa
+
     public class PlaylistDetalheViewModel
     {
         public string Nome { get; set; } = "";

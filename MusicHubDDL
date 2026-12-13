@@ -1,0 +1,107 @@
+CREATE DATABASE MusicHUBDb
+GO 
+
+USE MusicHUBDb
+GO 
+
+-- ===========================
+-- Tabelas
+-- ===========================
+
+CREATE TABLE Usuario (
+    Id_Usuario INT IDENTITY(1,1) PRIMARY KEY,
+    Nome VARCHAR(50) NOT NULL,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Telefone VARCHAR(30) NOT NULL,
+    Senha VARCHAR(255) NOT NULL,
+    DataCadastro DATETIME DEFAULT GETDATE(),
+    CaminhoFoto VARCHAR (255),
+    Excluido BIT DEFAULT 0
+
+); 
+GO 
+
+CREATE TABLE Genero(
+    Id_Genero INT IDENTITY (1,1) PRIMARY KEY,
+    Nome_Genero VARCHAR(100) NOT NULL
+);
+GO
+
+CREATE TABLE Artista (
+    Id_Artista INT IDENTITY(1,1) PRIMARY KEY,
+    Id_Usuario INT NOT NULL,
+    NomeArtistico VARCHAR(100) NOT NULL,
+    Id_Genero INT NOT NULL
+
+    CONSTRAINT FK_Usuario_Artista FOREIGN KEY (Id_Usuario) REFERENCES Usuario (Id_Usuario),
+    CONSTRAINT FK_Artista_Genero FOREIGN KEY (Id_Genero) REFERENCES Genero (Id_Genero)
+);
+GO 
+
+CREATE TABLE Ouvinte (
+    Id_Ouvinte INT IDENTITY(1,1) PRIMARY KEY,
+    Id_Usuario INT NOT NULL,
+
+    CONSTRAINT FK_Usuario_Ouvinte FOREIGN KEY (Id_Usuario) REFERENCES Usuario (Id_Usuario)
+);
+GO
+
+CREATE TABLE Administrador (
+    Id_Admin INT IDENTITY(1,1) PRIMARY KEY,
+    NIF VARCHAR(20) NOT NULL UNIQUE,
+    Nivel_Acesso INT NOT NULL CHECK (Nivel_Acesso >= 1),
+    Id_Usuario INT NOT NULL
+
+    CONSTRAINT FK_Usuario_Admin FOREIGN KEY (Id_Usuario) REFERENCES Usuario (Id_Usuario)
+);
+GO
+
+CREATE TABLE Musica(
+    Id_Musica INT IDENTITY (1,1) PRIMARY KEY,
+    NomeMusica VARCHAR (255) NOT NULL,
+    Id_Artista INT NOT NULL,
+    Id_Genero INT NOT NULL,
+    CapaMusica VARCHAR(500),
+    ArquivoAudio VARCHAR(500),
+    Letra VARCHAR(8000)
+
+    CONSTRAINT FK_Musica_Artista FOREIGN KEY (Id_Artista) REFERENCES Artista(Id_artista),
+    CONSTRAINT FK_Musica_Genero FOREIGN KEY (Id_Genero) REFERENCES Genero(Id_Genero)
+);
+GO
+
+CREATE TABLE Playlist (
+    Id_Playlist INT IDENTITY (1,1) PRIMARY KEY,
+    NomePlaylist VARCHAR(100) NOT NULL,
+    Id_Musica INT NOT NULL,
+    Id_Usuario INT NOT NULL,
+    CaminhoImagem VARCHAR(255) NULL
+
+    CONSTRAINT FK_Playlist_Musica FOREIGN KEY (Id_Musica) REFERENCES Musica(Id_Musica),
+    CONSTRAINT FK_Playlist_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario),
+);
+GO
+
+CREATE TABLE Album(
+    Id_Album INT IDENTITY (1,1) PRIMARY KEY,
+    NomeAlbum VARCHAR(200) NOT NULL,
+    Id_Artista INT NOT NULL,
+    Id_Musica INT NOT NULL,
+    Id_Genero INT NOT NULL
+
+    CONSTRAINT FK_Album_Artista FOREIGN KEY (Id_Artista) REFERENCES Artista(Id_artista),
+    CONSTRAINT FK_Album_Genero FOREIGN KEY (Id_Genero) REFERENCES Genero(Id_Genero),
+    CONSTRAINT FK_Album_Musica FOREIGN KEY (Id_Musica) REFERENCES Musica(Id_Musica)
+);
+GO
+
+CREATE TABLE FAVORITA (
+    Id_Usuario INT NOT NULL,
+    Id_Musica INT NOT NULL,
+
+    PRIMARY KEY (Id_Usuario, Id_Musica),
+
+    CONSTRAINT FK_Favorita_Usuario FOREIGN KEY (Id_Usuario) REFERENCES Usuario(Id_Usuario),
+    CONSTRAINT FK_Favorita_Musica FOREIGN KEY (Id_Musica) REFERENCES Musica(Id_Musica)
+);
+GO
