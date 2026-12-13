@@ -54,7 +54,7 @@ public class LoginController : Controller
             return View(model);
         }
 
-        if (resultadoSenha == PasswordVerificationResult.Success)
+        if (resultadoSenha == PasswordVerificationResult.SuccessRehashNeeded)
         {
             usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
 
@@ -102,7 +102,7 @@ public class LoginController : Controller
             principal
         );
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Biblioteca", "Biblioteca");
     }
 
     [HttpPost]
