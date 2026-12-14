@@ -193,23 +193,24 @@ WHERE U.Email IN (
 GO
 
 
-INSERT INTO Administrador (NIF, Id_Usuario)
+INSERT INTO Administrador (NIF, Id_Usuario, Nivel_Acesso)
 SELECT
     A.NIF,
-    U.Id_Usuario
+    U.Id_Usuario,
+    A.Nivel_Acesso
 FROM (
     VALUES
-    ('12345678901', 'roberto.mendes@email.com'),
-    ('23456789012', 'fernando.silva@email.com'),
-    ('34567890123', 'ricardo.pereira@email.com'),
-    ('45678901234', 'marcelo.costa@email.com'),
-    ('56789012345', 'eduardo.martins@email.com'),
-    ('67890123456', 'patricia.oliveira@email.com'),
-    ('78901234567', 'renata.almeida@email.com'),
-    ('89012345678', 'claudia.rodrigues@email.com'),
-    ('90123456789', 'adriana.ferreira@email.com'),
-    ('01234567890', 'cristiane.santos@email.com')
-) AS A(NIF, Email)
+    ('12345678901', 'roberto.mendes@email.com', 1),
+    ('23456789012', 'fernando.silva@email.com', 1),
+    ('34567890123', 'ricardo.pereira@email.com', 1),
+    ('45678901234', 'marcelo.costa@email.com', 1),
+    ('56789012345', 'eduardo.martins@email.com', 1),
+    ('67890123456', 'patricia.oliveira@email.com', 1),
+    ('78901234567', 'renata.almeida@email.com', 1),
+    ('89012345678', 'claudia.rodrigues@email.com', 1),
+    ('90123456789', 'adriana.ferreira@email.com', 1),
+    ('01234567890', 'cristiane.santos@email.com', 1)
+) AS A(NIF, Email, Nivel_Acesso)
 INNER JOIN Usuario U
     ON U.Email = A.Email;
 GO
